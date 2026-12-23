@@ -182,6 +182,13 @@
 	.writing-sidebar ul.papers { list-style: disc; padding-left: 1.25rem; margin: 0; }
 	.writing-sidebar ul.papers li { line-height: 1.5; margin-bottom: 0.55rem; }
 	@media (max-width: 900px) { .theme-figs { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+	/* Sketch at 70% width with publications on the right */
+	.sketch-row { display: grid; grid-template-columns: 70% 1fr; gap: 1.5rem; align-items: start; }
+	.writing-sidebar .sketch-row .sketch { color: #222; font-size: 0.95rem; line-height: 1.35; }
+	.sketch-row img { width: 100%; height: auto; display: block; margin-bottom: 0.4rem; }
+	.writing-sidebar .sketch-papers h3 { font-size: 1.1rem; margin: 0 0 0.6rem; }
+	.writing-sidebar .sketch-papers ul.papers { font-size: 0.95rem; padding-left: 1rem; }
+	@media (max-width: 900px) { .sketch-row { grid-template-columns: 1fr; } }
 	/* ---------- end Research page ---------- */
   </style>
 </head>
@@ -218,13 +225,22 @@
 	   <section class="theme">
 	     <h2>Low-Cost Devices for Nucleic Acid Delivery</h2>
 	     <p>DNA and mRNA need help getting into cells. Electroporation does this with short electric pulses and no chemical carrier, but conventional electroporators are expensive, bulky, and painful. <strong>We build low-cost, handheld electroporators, inspired by BBQ lighters, that deliver mRNA and DNA to skin cells through microneedle electrodes.</strong> The microneedles confine the electric field to the upper layers of the skin to limit nerve stimulation. In a study of 14 healthy adults, our ePatch was less painful than a hypodermic needle. Our newer RotoPatch devices deliver multiple pulses with a single rotary motion.</p>
-	     <div class="theme-figs">
-	       <a href="https://pankajrohilla.com/Projects/ePatch.html"><img src="Projects/ePatch_1.jpg" alt="Low-cost electroporators" />Low-cost electroporators</a>
-	     </div>
-	     <ul class="papers">
+	     <div class="sketch-row">
+	       <a class="sketch" href="https://pankajrohilla.com/Projects/ePatch.html">
+	         <picture>
+	           <source media="(max-width: 900px)" srcset="Projects/Electroporator_mRNA-EPO_sketch_phone.svg" />
+	           <img src="Projects/Electroporator_mRNA-EPO_sketch.svg" alt="Ink sketches: a low-cost electroporator held against an upper arm, its parts, and the path from mRNA-EPO delivery in skin to red blood cell production in bone marrow" />
+	         </picture>
+	         Low-cost electroporator, and how electroporated mRNA-EPO leads to new red blood cells
+	       </a>
+	       <div class="sketch-papers">
+	         <h3>Publications</h3>
+	         <ul class="papers">
 	       <li><a href="https://doi.org/10.1002/btm2.70070" target="_blank" rel="noopener noreferrer">Low-cost, handheld, multi-pulse electroporators for simplified nucleic acid delivery in skin</a>, <em>Bioengineering &amp; Translational Medicine</em> <strong>11</strong>, e70070 (2026)</li>
 	       <li><a href="https://doi.org/10.1002/btm2.10662" target="_blank" rel="noopener noreferrer">Tolerability of a piezoelectric microneedle electroporator in human subjects</a>, <em>Bioengineering &amp; Translational Medicine</em> <strong>9</strong>, e10662 (2024)</li>
 	     </ul>
+	       </div>
+	     </div>
 	   </section>
 
 	   <!-- Needle-Free Jet Injection and Microjets -->
