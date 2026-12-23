@@ -40,7 +40,7 @@
 	
 	.writing-sidebar {
 	  float: right;
-	  width: 1200px;
+	  width: 100%; max-width: 1200px;
 	  padding: 0 1rem;
 	}
 	.writing-sidebar h2 {
@@ -266,6 +266,14 @@
     }
 	
 	
+    /* ---------- Phone layout: fit content to the screen ---------- */
+    @media (max-width: 900px) {
+      .main-wrapper { box-sizing: border-box; width: 100%; }
+      .writing-sidebar { box-sizing: border-box; float: none; width: 100%; max-width: 100%; padding: 0; overflow-wrap: break-word; }
+      .writing-sidebar img { max-width: 100%; }
+      .writing-sidebar iframe { max-width: 100%; }
+    }
+    /* ---------- end Phone layout ---------- */
   </style>
 </head>
 <body>
@@ -312,9 +320,18 @@
 	   
 	   
 
-	  <h3>2025</h3>
+	  <h3>Preprints</h3>
+	  <ul>
+	    <li><a href="https://doi.org/10.64898/2026.10.27.762288" target="_blank" rel="noopener noreferrer">Viscoelastic liquid lassos extend the defensive reach of termite soldiers</a> (bioRxiv, 2026)</li>
+	  </ul>
+
+	  <h3>2026</h3>
 	  <ul>
 	    <li><span style="color: #3F7752	;">19.</span> <a href="https://pankajrohilla.com/Publications/Rotopatch.html">Low-cost, handheld, multi-pulse electroporators for simplified nucleic acid delivery in skin</a>  (BioTM)</li> 
+	  </ul>
+
+	  <h3>2025</h3>
+	  <ul>
 	    <li><span style="color: #3F7752 ;">18.</span> <a href="https://pankajrohilla.com/Publications/Flamingoes.html">Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture</a>  (PNAS)</li> 
 	    <li><span style="color: #3F7752	;">17.</span> <a href="https://pankajrohilla.com/Publications/Manu.html">Mastering the Manu—how humans create large splashes</a> (Royal Society - Interface Focus)</li> 
 		<li><span style="color: #3F7752	;">16.</span> <a href="https://pankajrohilla.com/Publications/vortex.html">Interfacial vortex recapture enhances thrust in tiny water skaters</a> (bioRxiv)</li> 

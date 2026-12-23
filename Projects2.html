@@ -26,7 +26,7 @@
    
 	.writing-sidebar {
 	  float: right;
-	  width: 1200px;
+	  width: 100%; max-width: 1200px;
 	  padding: 0 1rem;
 	}
 	.writing-sidebar h2 {
@@ -234,6 +234,14 @@
 	    }
 		
 		
+    /* ---------- Phone layout: fit content to the screen ---------- */
+    @media (max-width: 900px) {
+      .main-wrapper { box-sizing: border-box; width: 100%; }
+      .writing-sidebar { box-sizing: border-box; float: none; width: 100%; max-width: 100%; padding: 0; overflow-wrap: break-word; }
+      .writing-sidebar img { max-width: 100%; }
+      .writing-sidebar iframe { max-width: 100%; }
+    }
+    /* ---------- end Phone layout ---------- */
   </style>
 </head>
 <body>
