@@ -66,3 +66,18 @@
 
 /* Text size for the whole site: Libre Baskerville runs large, so scale it down. Change this one number to adjust. */
 html { font-size: 87.5%; }
+
+/* Page width for the whole site: menu and text stay together and centered on any screen.
+   Text column is at most 900px; narrower windows shrink it, phones stack it.
+   To change the width, edit 1237px (menu + gaps + 900px of text). */
+@media (min-width: 901px) {
+  .header-img-wrapper, .main-wrapper {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1237px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+  .writing-sidebar { min-width: 0; }
+  .writing-sidebar iframe { max-width: 100%; }
+}
