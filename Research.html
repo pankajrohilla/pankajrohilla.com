@@ -185,19 +185,33 @@
 	.fig-strip img { width: 100%; height: auto; display: block; }
 	.fig-strip.three { grid-template-columns: 612fr 760fr 760fr; gap: 2.5rem; padding: 0 0.5rem; }
 	/* Pond scene: one picture with a link over each animal */
-	.scene { position: relative; margin: 2.5rem 0; }
+	.scene { position: relative; container-type: inline-size; margin: 2.5rem 0; }
 	.scene img { width: 100%; height: auto; display: block; }
+	.scene .live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+	.scene .live-btn { position: absolute; right: 0.6rem; top: 0.6rem; z-index: 2; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: #2a211c; background: rgba(255,255,255,0.75); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+	.scene .live-btn:hover, .scene .live-btn:focus-visible { background: #fff; }
 	.scene .hot { position: absolute; top: 0; height: 100%; border-radius: 8px; }
 	.scene .hot:hover, .scene .hot:focus-visible { background: rgba(128, 0, 32, 0.06); }
-	.scene .microvelia { left: 0; width: 14.6%; }
-	.scene .flamingo { left: 14.6%; width: 16.1%; }
-	.scene .manu { left: 30.7%; width: 29.5%; }
-	.scene .elephant { left: 60.2%; width: 39.8%; }
+	.scene .tag { position: absolute; transform: translateX(-50%); box-sizing: border-box; padding: 0.45em 0.8em; border-radius: 8px; background: rgba(255,252,244,0.95); color: #1d1713; font-weight: 700; font-size: 12.5px; font-size: clamp(11px, 1.4cqw, 18px); line-height: 1.4; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+	.scene .hot:hover .tag, .scene .hot:focus-visible .tag { color: #800020; }
+	.scene .flamingo .tag { left: 52%; top: 28%; width: 13.2em; }
+	.scene .manu .tag { left: 1%; top: 3%; width: 12.8em; }
+	.scene .elephant .tag { left: 67%; top: 13%; width: 15em; }
+	.scene .flamingo { left: 0; width: 32.1%; }
+	.scene .manu { left: 32.1%; width: 26.6%; }
+	.scene .elephant { left: 58.7%; width: 41.3%; }
 	@media (max-width: 900px) {
-	  .scene .microvelia, .scene .flamingo { top: 0; height: 36.5%; }
-	  .scene .microvelia { left: 0; width: 47%; } .scene .flamingo { left: 47%; width: 53%; }
-	  .scene .manu { left: 0; width: 100%; top: 37.6%; height: 38.1%; }
-	  .scene .elephant { left: 0; width: 100%; top: 76.7%; height: 23.3%; }
+	  .scene .flamingo { left: 0; width: 100%; top: 0.0%; height: 26.3%; }
+	  .scene .manu { left: 0; width: 100%; top: 27.2%; height: 42.4%; }
+	  .scene .elephant { left: 0; width: 100%; top: 70.4%; height: 29.6%; }
+	  .scene .tag { font-size: 0.88rem; }
+	  .scene .flamingo .tag { left: 47%; top: 0.8rem; width: 14.5em; }
+	  .scene .manu .tag { left: 67%; top: 0.8rem; width: 13.6em; }
+	  .scene .elephant .tag { left: 66%; top: 0.8rem; width: 15.6em; }
+	}
+	@media (min-width: 901px) and (max-width: 1250px) {
+	  .scene { margin-bottom: 6.5rem; }
+	  .scene .flamingo .tag, .scene .manu .tag, .scene .elephant .tag { left: 50%; top: calc(100% + 0.5rem); width: 95%; font-size: 0.85rem; }
 	}
 	/* Publications box */
 	.pubs { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.5rem; }
@@ -301,16 +315,15 @@
 	   <!-- Fluid Dynamics of Living Systems -->
 	   <section class="theme">
 	     <h2>Fluid Dynamics of Living Systems</h2>
-	     <p>Animals move, feed, and defend themselves by controlling the fluid around them. <strong>We combine high-speed imaging, physical models, and simulations to learn how they do it, and what engineers can borrow.</strong> Flamingos use their beaks and feet to make vortices that trap prey. The tiny water strider <em>Microvelia</em> recaptures the vortices shed by its middle legs to gain thrust. Our review of fluid ejections connects organisms from fungi to whales. The same physics explains how people make big splashes in a pool.</p>
+	     <p>Animals move, feed, and defend themselves by controlling the fluid around them. <strong>We combine high-speed imaging, physical models, and simulations to learn how they do it, and what engineers can borrow.</strong> Flamingos use their beaks and feet to make vortices that trap prey. The tiny water strider <a href="https://pankajrohilla.com/Projects/Water_walking.html"><em>Microvelia</em></a> recaptures the vortices shed by its middle legs to gain thrust. Our review of fluid ejections connects organisms from fungi to whales. The same physics explains how people make big splashes in a pool.</p>
 	     <div class="scene">
 	       <picture>
-	         <source media="(max-width: 900px)" srcset="Projects/Living_systems_sketch_phone.svg" />
-	         <img src="Projects/Living_systems_sketch.svg" alt="Color ink sketch of one pond scene drawn to scale: a tiny Microvelia in the shallowest water by the shore with a magnified inset, two flamingos making vortices with their beaks, a person standing on a jetty with hands raised, then jumping into a V-shaped Manu jump, and an elephant spraying a jet of water" />
+	         <source media="(max-width: 900px)" srcset="Projects/Living_systems_scene_phone.webp" />
+	         <img src="Projects/Living_systems_scene.webp" width="2150" height="780" alt="AI-generated illustration of a pond seen from the side: two flamingos making vortices with their beaks in the shallows, a person jumping from a jetty into a V-shaped Manu jump, and an elephant spraying a large jet of water from its trunk" />
 	       </picture>
-	       <a class="hot flamingo" href="https://pankajrohilla.com/Projects/Flamingoes.html" title="Water bending in flamingos" aria-label="Water bending in flamingos"></a>
-	       <a class="hot microvelia" href="https://pankajrohilla.com/Projects/Water_walking.html" title="Walking on water" aria-label="Walking on water"></a>
-	       <a class="hot manu" href="https://pankajrohilla.com/Projects/Manu.html" title="Science of splashes" aria-label="Science of splashes"></a>
-	       <a class="hot elephant" href="https://pankajrohilla.com/Projects/fluid_ejections.html" title="Fluid ejections in nature" aria-label="Fluid ejections in nature"></a>
+	       <a class="hot flamingo" href="https://pankajrohilla.com/Projects/Flamingoes.html" title="Water bending in flamingos"><span class="tag">Flamingos make vortices to trap prey</span></a>
+	       <a class="hot manu" href="https://pankajrohilla.com/Projects/Manu.html" title="Science of splashes"><span class="tag">Manu jumping: How to create the largest splashes in water</span></a>
+	       <a class="hot elephant" href="https://pankajrohilla.com/Projects/fluid_ejections.html" title="Fluid ejections in nature"><span class="tag">Fluid ejections in nature</span></a>
 	     </div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
@@ -340,5 +353,6 @@
 	</aside>
  </div>
 
+<script defer src="Projects/living_scene.js"></script>
 </body>
 </html>
