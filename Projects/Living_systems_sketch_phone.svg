@@ -6793,10 +6793,6 @@
 <text x="740.0" y="672.0" text-anchor="middle" style="font-size:52px" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">to trap prey</text>
 <text x="1700.0" y="766.0" text-anchor="middle" style="font-size:52px" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Manu jump</text>
 <text x="2880.0" y="766.0" text-anchor="middle" style="font-size:52px" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">Elephant sprays a jet</text>
-<path d="M40.0 752.0L63.0 752.0L86.0 752.2L109.0 752.4L132.0 752.4L155.0 752.1L178.0 751.8L201.0 751.7L224.0 751.8L247.0 751.8L270.0 751.7" fill="none" stroke="#2a2724" stroke-width="3.40" stroke-opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M40.0 742.0L39.9 744.0L39.9 746.0L39.9 748.0L39.9 750.0L39.9 752.0L39.9 754.0L39.9 756.0L39.9 758.0L39.8 760.0L39.8 762.0" fill="none" stroke="#2a2724" stroke-width="3.40" stroke-opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M269.5 742.0L269.5 744.0L269.5 746.0L269.5 748.0L269.6 750.0L269.6 752.0L269.6 754.0L269.6 756.0L269.7 758.0L269.7 760.0L269.7 762.0" fill="none" stroke="#2a2724" stroke-width="3.40" stroke-opacity="1.00" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="155.0" y="738.0" text-anchor="middle" style="font-size:46px" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">1 meter</text>
 </g></defs>
 <rect width="900" height="2417" fill="#fff"/>
 <svg x="0" y="0.0" width="900" height="882.2" viewBox="0 -190 1010 990"><use href="#all"/></svg>
