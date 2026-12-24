@@ -174,12 +174,12 @@
 	.writing-sidebar .theme h2 { font-size: 1.5rem; margin: 0 0 0.75rem; }
 	.theme p { color: #333; margin: 0 0 1.25rem; }
 
-	.theme-figs { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1.25rem; margin-bottom: 1.25rem; }
-	.writing-sidebar .theme-figs a { color: #222; font-size: 0.95rem; line-height: 1.35; }
+	.theme-figs { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.25rem; margin: 2rem 0; }
+	.writing-sidebar .theme-figs a { flex: 0 0 calc((100% - 3.75rem) / 4); text-align: center; color: #222; font-size: 0.95rem; line-height: 1.35; }
 	.theme-figs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 0.4rem; transition: opacity 0.2s ease; }
 	.theme-figs a:hover img { opacity: 0.85; }
 
-	@media (max-width: 900px) { .theme-figs { grid-template-columns: repeat(2, 1fr); gap: 1rem; } }
+	@media (max-width: 900px) { .theme-figs { gap: 1rem; } .writing-sidebar .theme-figs a { flex-basis: calc((100% - 1rem) / 2); } }
 	/* Two sketches side by side at equal height, with white space around them */
 	.fig-strip { display: grid; grid-template-columns: 1.333fr 2.896fr; gap: 4rem; align-items: center; margin: 3rem 0; padding: 0 1.5rem; }
 	.fig-strip img { width: 100%; height: auto; display: block; }
