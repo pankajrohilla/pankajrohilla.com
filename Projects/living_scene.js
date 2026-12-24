@@ -5,9 +5,9 @@
   'use strict';
   var box = document.querySelector('.scene'), img = box && box.querySelector('img');
   if (!img || !window.requestAnimationFrame) return;
-  var W = 2150, H = 780, EY = 140, WL = 507, TAU = Math.PI * 2;
+  var W = 2630, H = 880, SHIFT = { f: [0, 100], m: [240, 100], e: [480, 100] }, off = SHIFT.f, EY = 140, WL = 507, TAU = Math.PI * 2;
   var phone = window.matchMedia('(max-width: 900px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var names = ['bg', 'neck0', 'neck1', 'swirl0', 'swirl1', 'crown'], A = {}, left = names.length;
+  var names = ['bg', 'neck0', 'neck1', 'trunk', 'swirl0', 'swirl1', 'crown'], A = {}, left = names.length;
   var base = 'Projects/scene/';
 
   // seeded random numbers, so every visit looks the same
@@ -16,6 +16,8 @@
   function gs() { return Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(TAU * rnd()); }
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
+
+  function patch(c, x, y, w, h) { c.drawImage(A.bg, x + off[0], y + off[1], w, h, x, y, w, h); }   // redraw a piece of the background, e.g. water in front of a body
 
   /* ---------- flamingos ---------- */
   var birds = [
@@ -63,7 +65,7 @@
     c.save(); c.translate(q[0], q[1]); c.rotate(ang); c.drawImage(im2, sx, sy, im2.width - sx, im2.height - sy, b.cx - e[0], b.cut - 2 - e[1], im2.width - sx, im2.height - sy); c.restore();
     c.restore();
     // the water surface passes in front of the head
-    c.globalAlpha = .6; c.drawImage(A.bg, b.cx - 12, WL - 6, 62, 9, b.cx - 12, WL - 6, 62, 9); c.globalAlpha = 1;
+    c.globalAlpha = .6; patch(c, b.cx - 12, WL - 6, 62, 9); c.globalAlpha = 1;
     var rx = q[0] + 4;
     for (i = 0; i < 3; i++) { var u = ((t * .8 + i / 3) % 1); c.globalAlpha = (1 - u) * .55; c.strokeStyle = '#fff'; c.lineWidth = 1.3; c.beginPath(); c.ellipse(b.spine[n - 1][0], WL - 5, 10 + 24 * u, 2 + 3.6 * u, 0, 0, TAU); c.stroke(); }
     if (p > 2.45 && p < 4) for (i = 0; i < 7; i++) {   // drops falling off the beak
@@ -189,7 +191,7 @@
     if (s < 1.6) crown(c, X, Y, .42 + .95 * (1 - Math.exp(-2.4 * s)), 1.7 * Math.pow(Math.sin(Math.PI * clamp(s / 1.6, 0, 1)), .7), (1 - ease((s - 1.15) / .45)) * .85);
     if (fade > 0) {
       figure(c, hx1, hipy + EY, P, fade);
-      c.save(); c.beginPath(); c.rect(1000, WL + 1, 330, 260); c.clip(); c.globalAlpha = .2 + .28 * ease((s - 1) / 1); c.drawImage(A.bg, 1000, WL + 1, 330, 260, 1000, WL + 1, 330, 260); c.restore();
+      c.save(); c.beginPath(); c.rect(1000, WL + 1, 330, 260); c.clip(); c.globalAlpha = .2 + .28 * ease((s - 1) / 1); patch(c, 1000, WL + 1, 330, 260); c.restore();
     }
     cavity(c, X - 4 - 16 * ease((s - .2) / .5), s, low, true);
     for (j = 0; j < bub.length; j++) { q = bub[j]; var bs = s - .25 - q[5]; if (bs < 0 || bs > 2.8) continue; var by = Math.min(Y + q[1], low) - q[2] * bs; if (by < WL + 3) continue; c.globalAlpha = .85 * (1 - bs / 2.8); c.strokeStyle = '#eefafc'; c.lineWidth = 1; c.beginPath(); c.arc(X + q[0] * 1.3 + 3 * Math.sin(bs * 5 + q[3]), by, q[4], 0, TAU); c.stroke(); }
@@ -217,16 +219,28 @@
   for (i = 0; i < 2400; i++) { var y1 = part(.72 + .3 * rnd()); y1.L = .06 + .85 * Math.pow(rnd(), 1.9); y1.c = i & 7; y1.r = .6 + 1.6 * rnd(); y1.d = .012 + .022 * rnd(); F.push(y1); }
   var PER = 6.4;
   function pump(t) { if (t - boost > -.05 && t - boost < 2.6) return 1.14; var p = (t % PER + PER) % PER; return p < .7 ? ease(p / .7) : p < 5 ? 1 - .06 * Math.sin(t * 7) : 1 - ease((p - 5) / .5); }
-  function where(z, age, s) { var v = z.v * (.3 + .7 * s), e = Math.exp(-z.k * age), vx = -v * Math.cos(z.a), vy = -v * Math.sin(z.a); return [OX + vx / z.k * (1 - e), OY + (vy - G / z.k) / z.k * (1 - e) + G * age / z.k]; }
+  // the trunk swings while it sprays: a wave of bending runs from the face to the tip
+  var TR = [[1626, 339, 40], [1606, 348, 36], [1585, 346, 33], [1570, 331, 28], [1564, 310, 23], [1568, 288, 21], [1578, 269, 19], [1590, 251, 17], [1595, 236, 17], [1592, 222, 18], [1580, 210, 18]];
+  var TB = [0, 1.2, 2.6, 3.6, 4, 4, 3.8, 3.2, 2, 0], OM = TAU * .62, TIP = [];
+  function swing(t) { var p = (t % PER + PER) % PER, a = p < .7 ? ease(p / .7) : p < 5.2 ? 1 : 1 - ease((p - 5.2) / 1), b = t - boost, e = b > 0 && b < 3.2 ? ease(b / .5) * (1 - ease((b - 2.4) / .8)) : 0; return .22 + .78 * Math.max(a, e); }
+  function bent(ph, amp) { var Q = [TR[0].slice()], ang = 0; for (var k = 0; k < TR.length - 1; k++) { ang += amp * TB[k] * Math.sin(ph - k * .16) * Math.PI / 180; var dx = TR[k + 1][0] - TR[k][0], dy = TR[k + 1][1] - TR[k][1], co = Math.cos(ang), si = Math.sin(ang); Q.push([Q[k][0] + dx * co - dy * si, Q[k][1] + dx * si + dy * co, TR[k + 1][2]]); } Q.a = ang; return Q; }
+  for (i = 0; i < 96; i++) { var q0 = bent(i / 96 * TAU, 1), e0 = q0[q0.length - 1]; TIP.push([e0[0] - 1580, e0[1] - 210, q0.a]); }
+  function side(P, w) { var L = [], R = []; for (var k = 0; k < P.length; k++) { var a = P[Math.max(0, k - 1)], b = P[Math.min(P.length - 1, k + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.sqrt(dx * dx + dy * dy); L.push([P[k][0] - dy / l * P[k][2], P[k][1] + dx / l * P[k][2]]); R.push([P[k][0] + dy / l * P[k][2], P[k][1] - dx / l * P[k][2]]); } return [L, R]; }
+  function trunk(c, t) {
+    var Q = bent(OM * t, swing(t)), a = side(TR), d = side(Q), o = function (q) { return [q[0] - 1536, q[1] - 200]; };
+    // carry the last piece past the tip so the finger is not cut off
+    for (var k = 0; k < TR.length - 1; k++) { tri(c, A.trunk, [o(a[0][k]), o(a[1][k]), o(a[0][k + 1])], [d[0][k], d[1][k], d[0][k + 1]]); tri(c, A.trunk, [o(a[1][k]), o(a[1][k + 1]), o(a[0][k + 1])], [d[1][k], d[1][k + 1], d[0][k + 1]]); }
+  }
+  function where(z, age, s, born) { var f = ((OM * born / TAU % 1 + 1) % 1) * 96, w = TIP[f | 0], w2 = TIP[(f + 1 | 0) % 96], u = f - (f | 0), am = swing(born), an = z.a + am * (w[2] + (w2[2] - w[2]) * u), v = z.v * (.3 + .7 * s), e = Math.exp(-z.k * age), vx = -v * Math.cos(an), vy = -v * Math.sin(an); return [OX + am * (w[0] + (w2[0] - w[0]) * u) + vx / z.k * (1 - e), OY + am * (w[1] + (w2[1] - w[1]) * u) + (vy - G / z.k) / z.k * (1 - e) + G * age / z.k]; }
   function jet(c, t, few) {
     var g, m, p, q, z, age, s, wet = 0; c.lineCap = 'round';
     for (g = 0; g < 8; g++) {
       c.strokeStyle = PAL[g]; c.globalAlpha = .48; c.lineWidth = .9 + (g % 3) * .55; c.beginPath();
-      for (m = g; m < F.length; m += few ? 16 : 8) { z = F[m]; age = (t + z.o) % z.L; s = pump(t - age); if (s < .06) continue; p = where(z, age, s); q = where(z, age + z.d, s); if (q[1] > WL - 4) continue; var o = z.u * Math.max(0, 1 - age * 3); c.moveTo(p[0] + o * .77, p[1] - o * .64); c.lineTo(q[0] + o * .77, q[1] - o * .64); }
+      for (m = g; m < F.length; m += few ? 16 : 8) { z = F[m]; age = (t + z.o) % z.L; s = pump(t - age); if (s < .06) continue; p = where(z, age, s, t - age); q = where(z, age + z.d, s, t - age); if (q[1] > WL - 4) continue; var o = z.u * Math.max(0, 1 - age * 3); c.moveTo(p[0] + o * .77, p[1] - o * .64); c.lineTo(q[0] + o * .77, q[1] - o * .64); }
       c.stroke();
     }
     c.globalAlpha = .95;
-    for (m = 0; m < D.length; m += few ? 2 : 1) { z = D[m]; age = .1 + (t + z.o) % z.L; s = pump(t - age); if (s < .06) continue; p = where(z, age, s); if (p[1] > WL - 3) { wet++; continue; } if (p[0] < 1262) continue; drop(c, p[0], p[1], z.r, z.c); }
+    for (m = 0; m < D.length; m += few ? 2 : 1) { z = D[m]; age = .1 + (t + z.o) % z.L; s = pump(t - age); if (s < .06) continue; p = where(z, age, s, t - age); if (p[1] > WL - 3) { wet++; continue; } if (p[0] < 1130 + (m % 60)) continue; drop(c, p[0], p[1], z.r, z.c); }
     var fo = clamp(pump(t - 1.25), 0, 1); c.strokeStyle = '#fff'; c.lineWidth = 1;
     for (m = 0; m < 34 * fo; m++) { var ph = (t * 1.7 + m * .37) % 1, hx = 1385 + 62 * Math.sin(m * 12.9 + Math.floor(t * 1.7 + m * .37) * 4.1); c.globalAlpha = (1 - ph) * .7; c.beginPath(); c.ellipse(hx, WL - 6 + (m % 7), 3 + 12 * ph, .8 + 2.4 * ph, 0, 0, TAU); c.stroke(); }
     c.globalAlpha = 1;
@@ -248,10 +262,13 @@
       var s = k * v.to[2] / v.r[2], top = v.to[1] * k, hh = v.r[3] * s, y0 = bb.top + top / can.height * bb.height, y1 = y0 + hh / can.height * bb.height;
       if (ph && draw.done && (y1 < -40 || y0 > vh + 40)) return;
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.beginPath(); ctx.rect(0, top, can.width, hh); ctx.clip(); ctx.setTransform(s, 0, 0, s, -v.r[0] * s, top - v.r[1] * s);
-      ctx.drawImage(A.bg, 0, 0);
-      if (v.who.indexOf('f') >= 0) birds.forEach(function (b) { bird(ctx, b, t); });
-      if (v.who.indexOf('e') >= 0) jet(ctx, t, ph || lite);
-      if (v.who.indexOf('m') >= 0) jumper(ctx, t);
+      var o1 = SHIFT[v.who]; ctx.drawImage(A.bg, o1 ? -o1[0] : 0, o1 ? -o1[1] : 0);
+      'fem'.split('').forEach(function (w) {
+        if (v.who.indexOf(w) < 0) return;
+        off = SHIFT[w]; ctx.save(); if (!o1) ctx.translate(off[0], off[1]);
+        if (w === 'f') birds.forEach(function (b) { bird(ctx, b, t); }); else if (w === 'e') { jet(ctx, t, ph || lite); trunk(ctx, t); } else jumper(ctx, t);
+        ctx.restore();
+      });
       ctx.restore();
     });
     draw.done = true;
