@@ -202,13 +202,12 @@
 	.epo .shot { aspect-ratio: 676 / 880; }
 	.epo .path .shot { aspect-ratio: 2186 / 880; }
 	.epo .path .shot img { object-fit: cover; }
-	.theme .epo .fine { grid-column: 1 / -1; margin: 0.5rem 0 0; text-align: right; font-size: 0.8rem; font-style: italic; color: #666; }
 	.strip .shot img { width: 100%; height: 100%; display: block; }
 	.strip .live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 	.strip a:hover .tag, .strip a:focus-visible .tag { color: #800020; }
 	.strip .live-btn { position: absolute; right: 0.5rem; top: 0.5rem; z-index: 2; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: #2a211c; background: rgba(255,255,255,0.85); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
 	@media (min-width: 701px) { .strip .live-btn { right: 0; top: auto; bottom: calc(100% + 0.4rem); } }
-	@media (max-width: 700px) { .jets { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .epo { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .theme .epo .fine { margin-top: -0.9rem; text-align: center; } .epo > a:not(.path) { width: 62%; margin: 0 auto; } .epo .path .shot { aspect-ratio: 1; } .jets > a { width: 62%; margin: 0 auto; } .strip .tag { font-size: 0.82rem; } .strip .live-btn { right: 0; top: 0; } }
+	@media (max-width: 700px) { .jets { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .epo { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .epo > a:not(.path) { width: 62%; margin: 0 auto; } .epo .path .shot { aspect-ratio: 1; } .jets > a { width: 62%; margin: 0 auto; } .strip .tag { font-size: 0.82rem; } .strip .live-btn { right: 0; top: 0; } }
 	/* Pond scene: one picture with a link over each animal */
 	.scene { position: relative; container-type: inline-size; margin: 2.5rem 0; }
 	.scene img { width: 100%; height: auto; display: block; }
@@ -282,9 +281,8 @@
 	     <h2>Low-Cost Devices for Nucleic Acid Delivery</h2>
 	     <p>DNA and mRNA need help getting into cells. Electroporation does this with short electric pulses and no chemical carrier, but conventional electroporators are expensive, bulky, and painful. <strong>We build low-cost, handheld electroporators, inspired by BBQ lighters, that deliver mRNA and DNA to skin cells through microneedle electrodes.</strong> The microneedles confine the electric field to the upper layers of the skin to limit nerve stimulation. In a study of 14 healthy adults, our ePatch was less painful than a hypodermic needle. Our newer RotoPatch devices deliver multiple pulses with a single rotary motion.</p>
 	     <div class="strip epo">
-	       <a data-epo="device" href="https://pankajrohilla.com/Projects/ePatch.html"><span class="shot"><img src="Projects/epo/device_still.webp?v=4" width="1014" height="1320" loading="lazy" alt="A gloved hand presses a handheld electroporator onto an upper arm and gives ten pulses" /></span><span class="tag">Low-cost electroporator</span></a>
-	       <a class="path" data-epo="path" href="Projects/mRNA-EPO_pathway_sketch.svg?v=3" target="_blank" rel="noopener noreferrer" title="Open the labeled sketch"><span class="shot"><img src="Projects/epo/path_still.webp?v=3" width="2186" height="880" loading="lazy" alt="One continuous scene. Seconds: microneedle electrodes pulse in skin, small pores open in a cell membrane, EPO mRNA enters and the membrane reseals. Hours: ribosomes on the rough ER translate the mRNA, and EPO is folded, glycosylated and released by exocytosis. Days: EPO travels to bone marrow and binds its receptors on erythroid progenitors (CFU-E), which become erythroblasts, lose their nuclei, enter the blood as reticulocytes and mature into red blood cells" /></span><span class="tag">Skin electroporation &rarr; EPO mRNA delivery &rarr; EPO expression &rarr; Enhanced erythropoiesis</span></a>
-	       <p class="fine">Biological timescales compressed for illustration.</p>
+	       <a data-epo="device" href="https://pankajrohilla.com/Projects/ePatch.html"><span class="shot"><img src="Projects/epo/device_still.webp?v=5" width="1014" height="1320" loading="lazy" alt="A gloved hand presses a handheld electroporator onto an upper arm and gives ten pulses" /></span><span class="tag">Low-cost electroporator</span></a>
+	       <a class="path" data-epo="path" href="Projects/mRNA-EPO_pathway_sketch.svg?v=4" target="_blank" rel="noopener noreferrer" title="Open the labeled sketch"><span class="shot"><img src="Projects/epo/path_still.webp?v=4" width="2186" height="880" loading="lazy" alt="One continuous scene: microneedle electrodes pulse in skin; small pores let EPO mRNA into a cell and then reseal; the mRNA is translated and the cell releases EPO; EPO reaches bone marrow, where erythroid progenitors mature into red blood cells that travel away in the blood" /></span><span class="tag">Skin electroporation &rarr; EPO mRNA delivery &rarr; EPO expression &rarr; Enhanced erythropoiesis</span></a>
 	     </div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
@@ -376,7 +374,7 @@
 	</aside>
  </div>
 
-<script defer src="Projects/epo.js?v=5"></script>
+<script defer src="Projects/epo.js?v=6"></script>
 <script defer src="Projects/jets.js?v=2"></script>
 <script defer src="Projects/living_scene.js"></script>
 </body>
