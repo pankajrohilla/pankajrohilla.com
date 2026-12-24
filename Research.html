@@ -183,13 +183,14 @@
 	/* Two sketches side by side at equal height, with white space around them */
 	.fig-strip { display: grid; grid-template-columns: 1.333fr 2.896fr; gap: 4rem; align-items: center; margin: 3rem 0; padding: 0 1.5rem; }
 	.fig-strip img { width: 100%; height: auto; display: block; }
+	.fig-strip.three { grid-template-columns: 612fr 760fr 760fr; gap: 2.5rem; padding: 0 0.5rem; }
 	/* Publications box */
 	.pubs { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.5rem; }
 	.writing-sidebar .pubs ul { list-style: none; margin: 0; padding: 0; }
 	.writing-sidebar .pubs li { display: grid; grid-template-columns: 3.2rem 1fr; line-height: 1.45; margin-bottom: 0.6rem; font-size: 0.95rem; }
 	.pubs .yr { color: #666; }
 	.pubs .jr { color: #444; font-size: 0.92em; }
-	@media (max-width: 900px) { .fig-strip { grid-template-columns: 1fr; gap: 2.5rem; margin: 2rem 0; padding: 0; } }
+	@media (max-width: 900px) { .fig-strip, .fig-strip.three { grid-template-columns: 1fr; gap: 2.5rem; margin: 2rem 0; padding: 0; } }
 	/* ---------- end Research page ---------- */
   </style>
 </head>
@@ -247,9 +248,10 @@
 	   <section class="theme">
 	     <h2>Needle-Free Jet Injection and Microjets</h2>
 	     <p>A hair-thin liquid jet moving at around 100 m/s can carry a drug through the skin without a needle. How much of the dose arrives, and at what depth, depends on the fluid mechanics. <strong>We study how fluid properties, standoff distance, applied load, and trapped air affect jet injection, with the goal of reliable delivery into the skin.</strong> We also generate microjets by cavitation, using laser pulses or low-voltage sparks to drive the liquid.</p>
-	     <div class="theme-figs">
-	       <a href="https://pankajrohilla.com/Projects/NFJI.html"><img src="Projects/NFJI.jpg" alt="Needle-free jet injection" />Needle-free jet injection</a>
-	       <a href="https://pankajrohilla.com/Projects/microjets.html"><img src="Projects/spark.gif" alt="Cavitation-induced microjets" />Cavitation-induced microjets</a>
+	     <div class="fig-strip three">
+	       <a href="https://pankajrohilla.com/Projects/NFJI.html"><img src="Projects/Jet_injector_sketch.svg" alt="Ink sketch of a jet injector standing on a skin patch, with a cutaway showing drug pushed through a narrow nozzle and spreading under the skin" /></a>
+	       <a href="https://pankajrohilla.com/Projects/NFJI.html"><img src="Projects/Jet_dynamics_sketch.svg" alt="Ink sketch of a steady jet, a jet scattered by trapped air, and a jet entering gelatin at 1, 6, 20 and 55 milliseconds" /></a>
+	       <a href="https://pankajrohilla.com/Projects/microjets.html"><img src="Projects/Microjets_sketch.svg" alt="Ink sketch of a laser pulse and an electric spark each driving a thin microjet out of a tube" /></a>
 	     </div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
