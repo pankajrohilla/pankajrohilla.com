@@ -186,15 +186,16 @@
 	.fig-strip img { width: 100%; height: auto; display: block; }
 	.fig-strip.three { grid-template-columns: 612fr 760fr 760fr; gap: 2.5rem; padding: 0 0.5rem; }
 	/* Four jet animations in a row */
-	.jets { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
-	.jets a { text-align: center; color: #222; font-size: 0.95rem; line-height: 1.35; }
-	.jets .shot { position: relative; display: block; aspect-ratio: 480 / 880; margin-bottom: 0.5rem; border-radius: 8px; overflow: hidden; }
+	.jets { position: relative; container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; margin: 2.5rem 0; }
+	.jets a { display: block; }
+	.jets .tag { display: block; box-sizing: border-box; padding: 0.45em 0.3em; border-radius: 8px; background: rgba(255,252,244,0.95); color: #1d1713; font-weight: 700; font-size: 12.5px; font-size: clamp(11px, 1.4cqw, 18px); line-height: 1.4; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+	.jets .shot { position: relative; display: block; aspect-ratio: 480 / 880; margin-bottom: 0.6rem; border-radius: 8px; overflow: hidden; }
 	.jets .shot img { width: 100%; height: 100%; display: block; }
 	.jets .live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-	.jets a:hover, .jets a:focus-visible { color: #800020; }
+	.jets a:hover .tag, .jets a:focus-visible .tag { color: #800020; }
 	.jets .live-btn { position: absolute; right: 0.5rem; top: 0.5rem; z-index: 2; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: #2a211c; background: rgba(255,255,255,0.85); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
-	@media (min-width: 701px) { .jets { width: 71%; margin-left: auto; margin-right: auto; } .writing-sidebar .jets a { font-size: 0.82rem; } .jets .live-btn { right: auto; left: calc(100% + 0.75rem); top: 0; } }
-	@media (max-width: 700px) { .jets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; } }
+	@media (min-width: 701px) { .jets { grid-template-columns: repeat(4, 16.4%); justify-content: space-between; gap: 0; } .jets .live-btn { right: 0; top: auto; bottom: calc(100% + 0.4rem); } }
+	@media (max-width: 700px) { .jets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; } .jets .tag { font-size: 0.88rem; } }
 	/* Pond scene: one picture with a link over each animal */
 	.scene { position: relative; container-type: inline-size; margin: 2.5rem 0; }
 	.scene img { width: 100%; height: auto; display: block; }
@@ -289,10 +290,10 @@
 	     <h2>Needle-Free Jet Injection and Microjets</h2>
 	     <p>A hair-thin liquid jet moving at around 100 m/s can carry a drug through the skin without a needle. How much of the dose arrives, and at what depth, depends on the fluid mechanics. <strong>We study how fluid properties, standoff distance, applied load, and trapped air affect jet injection, with the goal of reliable delivery into the skin.</strong> We also generate microjets by cavitation, using laser pulses or low-voltage sparks to drive the liquid.</p>
 	     <div class="jets">
-	       <a data-jet="skin" href="https://pankajrohilla.com/Projects/NFJI.html"><span class="shot"><img src="Projects/jets/skin_still.webp" width="720" height="1320" loading="lazy" alt="A spring-loaded injector drives a hair-thin jet into skin; dye spreads underneath and raises the surface" /></span>Jet injection into skin</a>
-	       <a data-jet="gel" href="https://pankajrohilla.com/Projects/NFJI.html"><span class="shot"><img src="Projects/jets/gel_still.webp" width="720" height="1320" loading="lazy" alt="A jet from an injector pressed on gelatin cuts a narrow channel, then spreads" /></span>Jet entering gelatin</a>
-	       <a data-jet="laser" href="https://pankajrohilla.com/Projects/microjets.html"><span class="shot"><img src="Projects/jets/laser_still.webp" width="720" height="1320" loading="lazy" alt="A laser pulse makes a bubble in a glass capillary, which drives a microjet onto skin" /></span>Laser-driven microjet</a>
-	       <a data-jet="spark" href="https://pankajrohilla.com/Projects/microjets.html"><span class="shot"><img src="Projects/jets/spark_still.webp" width="720" height="1320" loading="lazy" alt="A low-voltage spark makes a bubble in a tube, which drives a long, thin jet that breaks into drops" /></span>Spark-driven microjet</a>
+	       <a data-jet="skin" href="https://pankajrohilla.com/Projects/NFJI.html"><span class="shot"><img src="Projects/jets/skin_still.webp" width="720" height="1320" loading="lazy" alt="A spring-loaded injector drives a hair-thin jet into skin; dye spreads underneath and raises the surface" /></span><span class="tag">Jet injection<br />into skin</span></a>
+	       <a data-jet="gel" href="https://pankajrohilla.com/Projects/NFJI.html"><span class="shot"><img src="Projects/jets/gel_still.webp" width="720" height="1320" loading="lazy" alt="A jet from an injector pressed on gelatin cuts a narrow channel, then spreads" /></span><span class="tag">Jet entering<br />gelatin</span></a>
+	       <a data-jet="laser" href="https://pankajrohilla.com/Projects/microjets.html"><span class="shot"><img src="Projects/jets/laser_still.webp" width="720" height="1320" loading="lazy" alt="A laser pulse makes a bubble in a glass capillary, which drives a microjet onto skin" /></span><span class="tag">Laser-driven<br />microjet</span></a>
+	       <a data-jet="spark" href="https://pankajrohilla.com/Projects/microjets.html"><span class="shot"><img src="Projects/jets/spark_still.webp" width="720" height="1320" loading="lazy" alt="A low-voltage spark makes a bubble in a tube, which drives a long, thin jet that breaks into drops" /></span><span class="tag">Spark-driven<br />microjet</span></a>
 	     </div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
