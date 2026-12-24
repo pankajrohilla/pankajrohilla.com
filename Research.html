@@ -188,11 +188,14 @@
 	/* Four jet animations in a row */
 	.jets { position: relative; container-type: inline-size; display: grid; grid-template-columns: 700fr 1376fr 700fr; gap: 2.7%; margin: 2.5rem 0; }
 	.jets a { display: block; min-width: 0; }
-	.jets .duo { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-width: 0; }
-	.jets .duo .shot { grid-column: 1 / -1; aspect-ratio: 1376 / 880; }
+	.jets .duo { position: relative; min-width: 0; }
+	.jets .duo .tag { width: auto; }
+	.jets .duo .tag a { display: inline; color: inherit; font-size: inherit; }
+	.jets .duo .tag a:hover, .jets .duo .tag a:focus-visible { color: #800020; }
+	.jets .duo .shot { aspect-ratio: 1376 / 880; }
 	.jets .duo a::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 50%; height: 100%; }
 	.jets .duo a + a::before { left: 50%; }
-	.jets .tag { display: block; width: 15.5em; max-width: 97%; margin: 0 auto; box-sizing: border-box; padding: 0.45em 0.3em; border-radius: 8px; background: rgba(255,252,244,0.95); color: #1d1713; font-weight: 700; font-size: 12.5px; font-size: clamp(11px, 1.4cqw, 18px); line-height: 1.4; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+	.jets .tag { display: block; text-wrap: balance; box-sizing: border-box; padding: 0.45em 0.1em; border-radius: 8px; background: rgba(255,252,244,0.95); color: #1d1713; font-weight: 700; font-size: 12.5px; font-size: clamp(11px, 1.4cqw, 18px); line-height: 1.4; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
 	.jets .shot { position: relative; display: block; aspect-ratio: 700 / 880; margin-bottom: 0.6rem; border-radius: 8px; overflow: hidden; }
 	.jets .shot img { width: 100%; height: 100%; display: block; }
 	.jets .live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
@@ -294,11 +297,10 @@
 	     <h2>Needle-Free Jet Injection and Microjets</h2>
 	     <p>A hair-thin liquid jet moving at around 100 m/s can carry a drug through the skin without a needle. How much of the dose arrives, and at what depth, depends on the fluid mechanics. <strong>We study how fluid properties, standoff distance, applied load, and trapped air affect jet injection, with the goal of reliable delivery into the skin.</strong> We also generate microjets by cavitation, using laser pulses or low-voltage sparks to drive the liquid.</p>
 	     <div class="jets">
-	       <a data-jet="gel" href="https://pankajrohilla.com/Projects/NFJI.html"><span class="shot"><img src="Projects/jets/gel_still.webp?v=2" width="1050" height="1320" loading="lazy" alt="A jet from an injector pressed on gelatin cuts a narrow channel, then spreads" /></span><span class="tag">Jet entering gelatin</span></a>
+	       <a data-jet="gel" href="https://pankajrohilla.com/Projects/NFJI.html"><span class="shot"><img src="Projects/jets/gel_still.webp?v=2" width="1050" height="1320" loading="lazy" alt="A jet from an injector pressed on gelatin cuts a narrow channel, then spreads" /></span><span class="tag">Jet injection in skin phantom</span></a>
        <div class="duo" data-jet="duo"><span class="shot"><img src="Projects/jets/skin_pair_still.webp" width="1376" height="880" loading="lazy" alt="Two jets on one skin patch: a spring-loaded injector drives a hair-thin jet that spreads under the skin and raises the surface, and a laser pulse in a glass capillary drives a microjet" /></span>
-         <a href="https://pankajrohilla.com/Projects/NFJI.html"><span class="tag">Jet injection into skin</span></a>
-         <a href="https://pankajrohilla.com/Projects/microjets.html"><span class="tag">Laser-driven microjet</span></a></div>
-       <a data-jet="spark" href="https://pankajrohilla.com/Projects/microjets.html"><span class="shot"><img src="Projects/jets/spark_still.webp?v=2" width="1050" height="1320" loading="lazy" alt="A low-voltage spark makes a bubble in a tube, which drives a long, thin jet that breaks into drops" /></span><span class="tag">Spark-driven microjet</span></a>
+         <span class="tag"><a href="https://pankajrohilla.com/Projects/NFJI.html">Spring-driven</a> and <a href="https://pankajrohilla.com/Projects/microjets.html">laser-induced</a> jet injection in skin</span></div>
+       <a data-jet="spark" href="https://pankajrohilla.com/Projects/microjets.html"><span class="shot"><img src="Projects/jets/spark_still.webp?v=2" width="1050" height="1320" loading="lazy" alt="A low-voltage spark makes a bubble in a tube, which drives a long, thin jet that breaks into drops" /></span><span class="tag">Spark-induced jet ejection</span></a>
 	     </div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
