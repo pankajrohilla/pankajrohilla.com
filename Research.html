@@ -185,24 +185,27 @@
 	.fig-strip { display: grid; grid-template-columns: 1.333fr 2.896fr; gap: 4rem; align-items: center; margin: 3rem 0; padding: 0 1.5rem; }
 	.fig-strip img { width: 100%; height: auto; display: block; }
 	.fig-strip.three { grid-template-columns: 612fr 760fr 760fr; gap: 2.5rem; padding: 0 0.5rem; }
-	/* Four jet animations in a row */
-	.jets { position: relative; container-type: inline-size; display: grid; grid-template-columns: 700fr 1376fr 700fr; gap: 2.7%; margin: 2.5rem 0; }
-	.jets a { display: block; min-width: 0; }
-	.jets .duo { position: relative; min-width: 0; }
-	.jets .duo .tag { width: auto; }
-	.jets .duo .tag a { display: inline; color: inherit; font-size: inherit; }
-	.jets .duo .tag a:hover, .jets .duo .tag a:focus-visible { color: #800020; }
-	.jets .duo .shot { aspect-ratio: 1376 / 880; }
-	.jets .duo a::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 50%; height: 100%; }
-	.jets .duo a + a::before { left: 50%; }
-	.jets .tag { display: block; text-wrap: balance; box-sizing: border-box; padding: 0.45em 0.1em; border-radius: 8px; background: rgba(255,252,244,0.95); color: #1d1713; font-weight: 700; font-size: 12.5px; font-size: clamp(11px, 1.4cqw, 18px); line-height: 1.4; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
-	.jets .shot { position: relative; display: block; aspect-ratio: 700 / 880; margin-bottom: 0.6rem; border-radius: 8px; overflow: hidden; }
-	.jets .shot img { width: 100%; height: 100%; display: block; }
-	.jets .live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-	.jets a:hover .tag, .jets a:focus-visible .tag { color: #800020; }
-	.jets .live-btn { position: absolute; right: 0.5rem; top: 0.5rem; z-index: 2; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: #2a211c; background: rgba(255,255,255,0.85); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
-	@media (min-width: 701px) { .jets .live-btn { right: 0; top: auto; bottom: calc(100% + 0.4rem); } }
-	@media (max-width: 700px) { .jets { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .jets > a { width: 62%; margin: 0 auto; } .jets .tag { font-size: 0.82rem; } .jets .live-btn { right: 0; top: 0; } }
+	/* Rows of animations: electroporation and jets */
+	.strip { position: relative; container-type: inline-size; display: grid; gap: 2.7%; margin: 2.5rem 0; }
+	.jets { grid-template-columns: 700fr 1376fr 700fr; }
+	.epo { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.strip a { display: block; min-width: 0; }
+	.strip .duo { position: relative; min-width: 0; }
+	.strip .duo .tag { width: auto; }
+	.strip .duo .tag a { display: inline; color: inherit; font-size: inherit; }
+	.strip .duo .tag a:hover, .strip .duo .tag a:focus-visible { color: #800020; }
+	.strip .duo .shot { aspect-ratio: 1376 / 880; }
+	.strip .duo a::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 50%; height: 100%; }
+	.strip .duo a + a::before { left: 50%; }
+	.strip .tag { display: block; text-wrap: balance; box-sizing: border-box; padding: 0.45em 0.1em; border-radius: 8px; background: rgba(255,252,244,0.95); color: #1d1713; font-weight: 700; font-size: 12.5px; font-size: clamp(11px, 1.4cqw, 18px); line-height: 1.4; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+	.strip .shot { position: relative; display: block; aspect-ratio: 700 / 880; margin-bottom: 0.6rem; border-radius: 8px; overflow: hidden; }
+	.epo .shot { aspect-ratio: 676 / 880; }
+	.strip .shot img { width: 100%; height: 100%; display: block; }
+	.strip .live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+	.strip a:hover .tag, .strip a:focus-visible .tag { color: #800020; }
+	.strip .live-btn { position: absolute; right: 0.5rem; top: 0.5rem; z-index: 2; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: #2a211c; background: rgba(255,255,255,0.85); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+	@media (min-width: 701px) { .strip .live-btn { right: 0; top: auto; bottom: calc(100% + 0.4rem); } }
+	@media (max-width: 700px) { .jets { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .epo { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; } .jets > a { width: 62%; margin: 0 auto; } .strip .tag { font-size: 0.82rem; } .strip .live-btn { right: 0; top: 0; } }
 	/* Pond scene: one picture with a link over each animal */
 	.scene { position: relative; container-type: inline-size; margin: 2.5rem 0; }
 	.scene img { width: 100%; height: auto; display: block; }
@@ -275,14 +278,11 @@
 	   <section class="theme">
 	     <h2>Low-Cost Devices for Nucleic Acid Delivery</h2>
 	     <p>DNA and mRNA need help getting into cells. Electroporation does this with short electric pulses and no chemical carrier, but conventional electroporators are expensive, bulky, and painful. <strong>We build low-cost, handheld electroporators, inspired by BBQ lighters, that deliver mRNA and DNA to skin cells through microneedle electrodes.</strong> The microneedles confine the electric field to the upper layers of the skin to limit nerve stimulation. In a study of 14 healthy adults, our ePatch was less painful than a hypodermic needle. Our newer RotoPatch devices deliver multiple pulses with a single rotary motion.</p>
-	     <div class="fig-strip">
-	       <a href="https://pankajrohilla.com/Projects/ePatch.html"><img src="Projects/Electroporator_sketch.svg" alt="Ink sketch of a gloved hand holding a low-cost electroporator against an upper arm" /></a>
-	       <a href="Projects/mRNA-EPO_pathway_sketch.svg" target="_blank" rel="noopener noreferrer" title="Open full size">
-	       <picture>
-	         <source media="(max-width: 900px)" srcset="Projects/mRNA-EPO_pathway_sketch_phone.svg" />
-	         <img src="Projects/mRNA-EPO_pathway_sketch.svg" alt="Ink sketch of the path from mRNA-EPO delivery in skin, through EPO in the blood, to red blood cell production in bone marrow" />
-	       </picture>
-	     </a>
+	     <div class="strip epo">
+	       <a data-epo="device" href="https://pankajrohilla.com/Projects/ePatch.html"><span class="shot"><img src="Projects/epo/device_still.webp" width="1014" height="1320" loading="lazy" alt="A gloved hand presses a handheld electroporator onto an upper arm and gives ten pulses" /></span><span class="tag">Low-cost electroporator</span></a>
+	       <a data-epo="skin" href="Projects/mRNA-EPO_pathway_sketch.svg" target="_blank" rel="noopener noreferrer" title="Open the labeled sketch"><span class="shot"><img src="Projects/epo/skin_still.webp" width="1014" height="1320" loading="lazy" alt="Two microneedle electrodes in skin; each pulse drives mRNA toward the positive side and into cells" /></span><span class="tag">Electroporation in skin</span></a>
+	       <a data-epo="cell" href="Projects/mRNA-EPO_pathway_sketch.svg" target="_blank" rel="noopener noreferrer" title="Open the labeled sketch"><span class="shot"><img src="Projects/epo/cell_still.webp" width="1014" height="1320" loading="lazy" alt="Pores open in a cell membrane, mRNA enters, ribosomes read it into EPO, and the cell secretes the EPO" /></span><span class="tag">Delivery of mRNA-EPO</span></a>
+	       <a data-epo="marrow" href="Projects/mRNA-EPO_pathway_sketch.svg" target="_blank" rel="noopener noreferrer" title="Open the labeled sketch"><span class="shot"><img src="Projects/epo/marrow_still.webp" width="1014" height="1320" loading="lazy" alt="EPO reaches bone marrow, where stem cells become red blood cells that enter the blood" /></span><span class="tag">Enhanced RBC production</span></a>
 	     </div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
@@ -296,7 +296,7 @@
 	   <section class="theme">
 	     <h2>Needle-Free Jet Injection and Microjets</h2>
 	     <p>A hair-thin liquid jet moving at around 100 m/s can carry a drug through the skin without a needle. How much of the dose arrives, and at what depth, depends on the fluid mechanics. <strong>We study how fluid properties, standoff distance, applied load, and trapped air affect jet injection, with the goal of reliable delivery into the skin.</strong> We also generate microjets by cavitation, using laser pulses or low-voltage sparks to drive the liquid.</p>
-	     <div class="jets">
+	     <div class="strip jets">
 	       <a data-jet="gel" href="https://pankajrohilla.com/Projects/NFJI.html"><span class="shot"><img src="Projects/jets/gel_still.webp?v=2" width="1050" height="1320" loading="lazy" alt="A jet from an injector pressed on gelatin cuts a narrow channel, then spreads" /></span><span class="tag">Jet injection in skin phantom</span></a>
        <div class="duo" data-jet="duo"><span class="shot"><img src="Projects/jets/skin_pair_still.webp" width="1376" height="880" loading="lazy" alt="Two jets on one skin patch: a spring-loaded injector drives a hair-thin jet that spreads under the skin and raises the surface, and a laser pulse in a glass capillary drives a microjet" /></span>
          <span class="tag"><a href="https://pankajrohilla.com/Projects/NFJI.html">Spring-driven</a> and <a href="https://pankajrohilla.com/Projects/microjets.html">laser-induced</a> jet injection in skin</span></div>
@@ -373,6 +373,7 @@
 	</aside>
  </div>
 
+<script defer src="Projects/epo.js"></script>
 <script defer src="Projects/jets.js?v=2"></script>
 <script defer src="Projects/living_scene.js"></script>
 </body>
