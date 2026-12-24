@@ -40,7 +40,10 @@
     c.beginPath(); c.arc(x, y, r, 0, TAU); c.fillStyle = '#c9e6f9'; c.fill(); if (r < 1.1) return; c.strokeStyle = '#5b9bca'; c.lineWidth = Math.max(.6, r * .3); c.stroke();
     c.beginPath(); c.arc(x - r * .28, y - r * .32, r * .3, 0, TAU); c.fillStyle = 'rgba(255,255,255,.9)'; c.fill();
   }
-  function clock(c, txt) { c.font = '700 27px "Libre Baskerville", Georgia, serif'; var w = c.measureText(txt).width + 26; c.fillStyle = 'rgba(255,252,244,.94)'; c.beginPath(); c.moveTo(24, 816); c.lineTo(16 + w - 8, 816); c.quadraticCurveTo(16 + w, 816, 16 + w, 824); c.lineTo(16 + w, 856); c.quadraticCurveTo(16 + w, 864, 8 + w, 864); c.lineTo(24, 864); c.quadraticCurveTo(16, 864, 16, 856); c.lineTo(16, 824); c.quadraticCurveTo(16, 816, 24, 816); c.fill(); c.fillStyle = '#1d1713'; c.textAlign = 'left'; c.fillText(txt, 29, 850); }
+  function clock(c, txt) {   // the label keeps a readable size however small the panel is
+    var z = clamp(12.5 * W / (panels[0].box.clientWidth || 225), 27, 46), h = z * 1.75, w, y = H - 16 - h, r = 8; c.font = '700 ' + z + 'px "Libre Baskerville", Georgia, serif'; c.textAlign = 'left'; w = c.measureText(txt).width + z;
+    c.fillStyle = 'rgba(255,252,244,.94)'; c.beginPath(); c.moveTo(16 + r, y); c.arcTo(16 + w, y, 16 + w, y + h, r); c.arcTo(16 + w, y + h, 16, y + h, r); c.arcTo(16, y + h, 16, y, r); c.arcTo(16, y, 16 + w, y, r); c.closePath(); c.fill(); c.fillStyle = '#1d1713'; c.fillText(txt, 16 + z * .5, y + h * .69);
+  }
   function ms(v) { return (v < 1 ? v.toFixed(2) : v < 10 ? v.toFixed(1) : Math.round(v)) + ' ms'; }
 
   // dye spreading through tissue: each pixel knows when the front reaches it

@@ -193,6 +193,7 @@
 	.jets .live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 	.jets a:hover, .jets a:focus-visible { color: #800020; }
 	.jets .live-btn { position: absolute; right: 0.5rem; top: 0.5rem; z-index: 2; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: #2a211c; background: rgba(255,255,255,0.85); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+	@media (min-width: 701px) { .jets { width: 71%; margin-left: auto; margin-right: auto; } .writing-sidebar .jets a { font-size: 0.82rem; } .jets .live-btn { right: auto; left: calc(100% + 0.75rem); top: 0; } }
 	@media (max-width: 700px) { .jets { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem 1rem; } }
 	/* Pond scene: one picture with a link over each animal */
 	.scene { position: relative; container-type: inline-size; margin: 2.5rem 0; }
