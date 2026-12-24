@@ -8,7 +8,7 @@
   var strip = document.querySelector('.epo'); if (!strip || !window.requestAnimationFrame) return;
   var W = 676, H = 880, TAU = Math.PI * 2, base = 'Projects/epo/', PER = 10, T0 = 2, GAP = .45, N = 10;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var files = ['arm', 'hand', 'skin_zoom', 'marrow'], A = {}, left = files.length, seed = 23;
+  var files = ['arm', 'hand', 'skin_zoom', 'marrow_blood'], A = {}, left = files.length, seed = 23;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
@@ -24,11 +24,12 @@
   function glow(t) { var n = fired(t); if (!n) return 0; var s = t - T0 - (n - 1) * GAP; return s < .06 ? s / .06 : Math.exp(-(s - .06) * 7); }
 
   /* ---------- small actors ---------- */
-  function wave(n, len, amp, ph) { var P = [], i, u; for (i = 0; i <= n; i++) { u = i / n; P.push([(u - .5) * len, amp * Math.sin(u * 9 + ph) + amp * .5 * Math.sin(u * 4 - ph * .7)]); } return P; }
-  function strand(c, x, y, a, s, ph, al) {   // single-stranded mRNA: a backbone with bases
-    if (al <= 0) return; var P = wave(22, 120, 9, ph), i; c.save(); c.globalAlpha *= al; c.translate(x, y); c.rotate(a); c.scale(s, s); c.lineCap = 'round'; c.lineJoin = 'round';
-    c.lineWidth = 4.5; for (i = 1; i < 22; i++) { c.strokeStyle = ['#e2a33c', '#3f8fc4', '#c94f5b', '#58a36a'][(i * 7 + (i * i >> 2)) % 4]; c.beginPath(); c.moveTo(P[i][0], P[i][1]); c.lineTo(P[i][0] + 1.5, P[i][1] + 15); c.stroke(); }
-    [[8, '#0f4a55'], [4.5, '#2f8d9b'], [1.4, 'rgba(255,255,255,.55)']].forEach(function (q) { c.lineWidth = q[0]; c.strokeStyle = q[1]; c.beginPath(); P.forEach(function (p, k) { if (k) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke(); }); c.restore();
+  // mRNA: a stiff backbone with straight bases; its shape never changes, it only moves
+  var ROW = (function () { var P = [], i, u; for (i = 0; i <= 14; i++) { u = i / 14; P.push([(u - .5) * 124, 0]); } return P; })();
+  function strand(c, x, y, a, s, al) {
+    if (al <= 0) return; c.save(); c.globalAlpha *= al; c.translate(x, y); c.rotate(a); c.scale(s, s); c.lineCap = 'butt';
+    c.lineWidth = 4.6; for (var i = 0; i < 15; i++) { c.strokeStyle = ['#d9902a', '#2f7fb8', '#c23b4a', '#4a9a5c'][(i * 7 + (i * i >> 2)) % 4]; c.beginPath(); c.moveTo(ROW[i][0], ROW[i][1]); c.lineTo(ROW[i][0], ROW[i][1] + 19); c.stroke(); }
+    c.lineCap = 'round'; c.lineJoin = 'round'; c.lineWidth = 5; c.strokeStyle = '#17323d'; c.beginPath(); ROW.forEach(function (p, k) { if (k) c.lineTo(p[0], p[1]); else c.moveTo(p[0], p[1]); }); c.stroke(); c.restore();
   }
   function ball(c, x, y, r, a, b, e) { var g = c.createRadialGradient(x - r * .35, y - r * .4, r * .1, x, y, r); g.addColorStop(0, a); g.addColorStop(1, b); c.fillStyle = g; c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); if (e) { c.strokeStyle = e; c.lineWidth = Math.max(1, r * .08); c.stroke(); } }
   function epo(c, x, y, s, a) { c.save(); c.translate(x, y); c.rotate(a || 0); [[-9, -8], [8, -10], [-14, 5], [13, 5], [0, 13], [0, 0]].forEach(function (p) { ball(c, p[0] * s, p[1] * s, 10.5 * s, '#ffe9a6', '#d98a12', '#9c5c06'); }); c.restore(); }
@@ -42,8 +43,8 @@
 
   /* ---------- 1. the device on the arm (the photo's own pixels; 1 unit = 1.10 px of crop) ---------- */
   function pArm(c, t) {
-    c.drawImage(A.arm, 0, 0, W, H); var g = glow(t), d = 92 * (1 - press(t)) - 7, k = 880 / 1245, q = g * 1.4 * Math.sin(t * 90);
-    c.drawImage(A.hand, (260 - 434 - d * .855 + q) * k, (54 - d * .52) * k, 870 * k, 780 * k);
+    c.drawImage(A.arm, 0, 0, W, H); var g = glow(t), d = 92 * (1 - press(t)) - 7, k = 880 / 1245;
+    c.drawImage(A.hand, (260 - 434 - d * .855) * k, (54 - d * .52) * k, 870 * k, 780 * k);
     if (g > .01) { c.save(); c.globalCompositeOperation = 'lighter'; var x = 443, y = 471, a = c.createRadialGradient(x, y, 0, x, y, 95); a.addColorStop(0, 'rgba(255,240,190,' + .75 * g + ')'); a.addColorStop(.35, 'rgba(255,190,80,' + .32 * g + ')'); a.addColorStop(1, 'rgba(255,170,60,0)'); c.fillStyle = a; c.fillRect(x - 100, y - 100, 200, 200); c.restore(); }
     var n = fired(t); chip(c, t < 1.5 ? 'Press on skin' : n ? (t < 7.2 ? 'Pulse ' + n + ' of ' + N : 'Done') : 'Ready');
   }
@@ -52,17 +53,17 @@
   var SY = 225, NX = [123, 553], LEN = 430;
   function backdrop(c) { var g = c.createLinearGradient(0, 0, 0, 300); g.addColorStop(0, '#dfe5e9'); g.addColorStop(1, '#f7f9f9'); c.fillStyle = g; c.fillRect(0, 0, W, H); }
   function pSkin(c, t, S) {
-    var p = Math.pow(press(t), 3.2), top = SY + 14 - 465 * (1 - p), g = glow(t), n = fired(t), s = (t - T0) / GAP;
+    var p = Math.pow(press(t), 3.2), top = SY + 14 - 465 * (1 - p), g = glow(t), n = fired(t);
     backdrop(c); c.drawImage(A.skin_zoom, 0, SY, W, 656);
     if (g > .01) {   // field between the two electrodes, strongest near the needles
       c.save(); c.globalCompositeOperation = 'lighter'; var a = c.createLinearGradient(NX[0], 0, NX[1], 0); a.addColorStop(0, 'rgba(255,190,70,' + .20 * g + ')'); a.addColorStop(.5, 'rgba(255,200,90,' + .09 * g + ')'); a.addColorStop(1, 'rgba(255,190,70,' + .20 * g + ')'); c.fillStyle = a; c.fillRect(NX[0], SY + 16, NX[1] - NX[0], LEN - 30); c.restore();
     }
     if (g > .01) { c.save(); c.globalAlpha = Math.min(1, g * 1.1); c.lineCap = 'round'; for (var i = 0; i < 8; i++) { var y = SY + 60 + i * 52, bow = i < 7 ? (i - 2) * 6 : 95; if (i === 7) y = SY + LEN - 4; [[6, 'rgba(214,120,20,.35)'], [2.6, '#fff3c4']].forEach(function (q) { c.lineWidth = q[0]; c.strokeStyle = q[1]; c.beginPath(); c.moveTo(NX[0] + 10, y); c.quadraticCurveTo(338, y + bow, NX[1] - 10, y); c.stroke(); }); var ay = y + bow / 2; c.fillStyle = '#d67814'; c.beginPath(); c.moveTo(352, ay); c.lineTo(332, ay - 9); c.lineTo(332, ay + 9); c.fill(); } c.restore(); }
-    S.cells.forEach(function (q, k) { dendritic(c, q[0], q[1], q[2], q[3] + .04 * Math.sin(t * TAU / PER * 2 + k), 0, q[4] ? g : 0); });
+    S.cells.forEach(function (q, k) { dendritic(c, q[0], q[1], q[2], q[3], 0, q[4] ? g : 0); });
     var gone = 1 - ease((t - 9.2) / .7), come = ease(t / .7);
     S.rna.forEach(function (r) {   // mRNA is negatively charged: each pulse drives it toward the + side, into cells
-      var q = S.cells[r[4]], k = 0, j; for (j = 0; j < n; j++) k += ease((s - j) * 1.6) / N; k = q ? clamp(k * r[5], 0, 1) : 0; var e = ease(k);
-      var x = q ? mix(r[0], q[0], e) : r[0], y = q ? mix(r[1], q[1] + 6, e) : r[1]; strand(c, x + 3 * Math.sin(t * TAU / PER * 3 + r[3]), y, r[2] + e * .8, mix(.5, .34, e), t * TAU / PER * 4 + r[3], Math.min(gone, come));
+      var q = S.cells[r[4]], e = ease((t - T0) / (N * GAP) * r[5]);
+      strand(c, mix(r[0], q[0] + r[6], e), mix(r[1], q[1] + r[7], e), r[2], mix(.5, .36, e), Math.min(gone, come));
     });
     // needles
     NX.forEach(function (x, k) {
@@ -98,14 +99,13 @@
     var bud = 0, out = 1 - ease((t - 9.3) / .6), come = ease(t / .6); S.run.forEach(function (r) { bud = Math.max(bud, ease((t - r.v - 1.0) / .22) * (1 - ease((t - r.v - 1.5) / .35))); });
     membrane(c, t, o, bud);
     if (glow(t) > .01) { c.save(); c.globalCompositeOperation = 'lighter'; c.globalAlpha = .2 * glow(t); g = c.createLinearGradient(0, 210, 0, 390); g.addColorStop(0, 'rgba(255,200,90,0)'); g.addColorStop(.5, 'rgba(255,214,120,1)'); g.addColorStop(1, 'rgba(255,200,90,0)'); c.fillStyle = g; c.fillRect(0, 210, W, 180); c.restore(); }
-    S.idle.forEach(function (r) { strand(c, r[0] + 8 * Math.sin(t * TAU / PER + r[3]), r[1] + 6 * Math.cos(t * TAU / PER * 2 + r[3]), r[2], .8, t * TAU / PER * 3 + r[3], 1); });
+    S.idle.forEach(function (r) { strand(c, r[0], r[1], r[2], .95, 1); });
     S.run.forEach(function (r, k) {
-      var a = ease((t - r.t + .5) / .5), b = ease((t - r.t) / .75), d = ease((t - r.t - .7) / .8), px = PORE[r.p], x, y, an;
-      if (b < 1) { x = mix(mix(r.x, px, a), px, b); y = mix(mix(r.y, 175, a), 405, b); an = mix(r.a, 1.57, a); } else { x = mix(px, r.X, d); y = mix(405, r.Y, d); an = mix(1.57, r.A, d); }
-      strand(c, x, y, an, mix(.8, 1.12, d), 2 + k + t * TAU / PER * 2 * (1 - d) + d * 1, Math.min(out, come));
-      var j = ease((t - r.t - 1.4) / .4), m = clamp((t - r.t - 1.7) / (r.v - r.t - 1.7), 0, 1);
-      if (j > 0 && t < r.v + .5) { var rx = r.X + mix(-52, 52, m), ry = r.Y + 4; c.globalAlpha = j * (1 - ease((t - r.v - .1) / .4)); if (m > 0 && t < r.v + .05) { for (var q = 0, nq = Math.round(9 * m); q < nq; q++) ball(c, rx + 12 * Math.sin(q * 1.35 + 1) + q * 1.5, ry - 66 - (nq - q) * 7, 7, '#ffe9a6', '#d98a12', '#9c5c06'); } ribosome(c, rx, ry, .86); c.globalAlpha = 1; }
-      if (t > r.v - .05) { var u = ease((t - r.v) / 1.15), f = ease((t - r.v - 1.15) / 1.6), ex, ey; ex = mix(r.X + 58, EXIT, u); ey = mix(r.Y - 100, memY(EXIT) + 30, u); ey = mix(ey, 60 + k * 58, f); ex += f * (k - 2) * 34 + 6 * Math.sin(t * 2 + k) * f; var ve = ease((t - r.v) / .3) * (1 - ease((t - r.v - 1.1) / .25)); if (ve > .02) { c.globalAlpha = ve; c.beginPath(); c.arc(ex, ey, 37, 0, TAU); c.fillStyle = 'rgba(255,248,224,.75)'; c.fill(); c.strokeStyle = '#c0575a'; c.lineWidth = 6; c.stroke(); c.strokeStyle = '#f2b7a9'; c.lineWidth = 2; c.stroke(); c.globalAlpha = 1; } c.globalAlpha = out; epo(c, ex, ey, 1.05, t * .6 * (1 - u) + k); c.globalAlpha = 1; }
+      var x = PORE[r.p], y = mix(r.y, r.Y, ease((t - r.t) / 1.9)), an = Math.PI / 2;   // straight down, through its pore
+      strand(c, x, y, an, .95, Math.min(out, come));
+      var j = ease((t - r.t - 1.8) / .4), m = clamp((t - r.t - 2.1) / (r.v - r.t - 2.1), 0, 1);
+      if (j > 0 && t < r.v + .5) { c.save(); c.globalAlpha = j * (1 - ease((t - r.v - .1) / .4)); c.translate(x, y + mix(-44, 44, m)); c.rotate(an); if (m > 0 && t < r.v + .05) for (var q = 0, nq = Math.round(8 * m); q < nq; q++) ball(c, 9 * (q % 2 ? 1 : -1), -60 - (nq - q) * 9, 7.5, '#ffe9a6', '#d98a12', '#9c5c06'); ribosome(c, -4, 4, .82); c.restore(); }
+      if (t > r.v - .05) { var u = ease((t - r.v) / 1.15), f = ease((t - r.v - 1.15) / 1.6), ex, ey; ex = mix(PORE[r.p] + 105, EXIT, u); ey = mix(r.Y + 44, memY(EXIT) + 30, u); ey = mix(ey, 60 + k * 58, f); ex += f * (k - 2) * 34; var ve = ease((t - r.v) / .3) * (1 - ease((t - r.v - 1.1) / .25)); if (ve > .02) { c.globalAlpha = ve; c.beginPath(); c.arc(ex, ey, 37, 0, TAU); c.fillStyle = 'rgba(255,248,224,.75)'; c.fill(); c.strokeStyle = '#c0575a'; c.lineWidth = 6; c.stroke(); c.strokeStyle = '#f2b7a9'; c.lineWidth = 2; c.stroke(); c.globalAlpha = 1; } c.globalAlpha = out; epo(c, ex, ey, 1.05, t * .6 * (1 - u) + k); c.globalAlpha = 1; }
     });
     chip(c, t < T0 ? 'mRNA outside cell' : t < 4 ? 'Pores open' : t < 6.4 ? 'mRNA is translated' : t < 9.7 ? 'EPO is secreted' : 'mRNA outside cell');
   }
@@ -115,23 +115,32 @@
   function track(segs) { var P = [], L = [0], i, j; segs.forEach(function (s) { for (j = P.length ? 1 : 0; j <= 40; j++) P.push(bez(s, j / 40)); }); for (i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); var T = L[L.length - 1]; return function (u, off) { var s = clamp(u, 0, 1) * T, i = 1; while (i < L.length - 1 && L[i] < s) i++; var k = (s - L[i - 1]) / (L[i] - L[i - 1] || 1), a = P[i - 1], b = P[i], n = L[i] - L[i - 1] || 1; return [mix(a[0], b[0], k) - (b[1] - a[1]) / n * (off || 0), mix(a[1], b[1], k) + (b[0] - a[0]) / n * (off || 0)]; }; }
   var vessel = track([[330, 1010, 350, 850, 470, 760, 520, 560], [520, 560, 565, 380, 560, 180, 600, -90]]);
   var grow = track([[205, 235, 170, 330, 215, 420, 190, 520], [190, 520, 175, 620, 185, 715, 290, 728], [290, 728, 400, 735, 455, 690, 505, 560], [505, 560, 550, 380, 545, 180, 585, -90]]);
-  var arrive = track([[470, 960, 500, 800, 510, 640, 535, 470], [535, 470, 545, 300, 500, 120, 390, 130], [390, 130, 300, 135, 240, 170, 215, 225]]);
+  var arrive = track([[606, 706, 560, 700, 508, 690, 528, 545], [528, 545, 550, 380, 545, 130, 410, 128], [410, 128, 310, 128, 245, 170, 215, 262]]);
   var disc = [];
   function discs() { for (var k = 0; k < 6; k++) { var m = canvas(140, 140), c = m.getContext('2d'), f = [1, .85, .62, .42, .7, .95][k], g; c.translate(70, 70); c.scale(1, f); g = c.createRadialGradient(-16, -20, 6, 0, 0, 62); g.addColorStop(0, '#f06a5e'); g.addColorStop(.7, '#cf2a2c'); g.addColorStop(1, '#8e1118'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 60, 0, TAU); c.fill(); c.strokeStyle = '#7a0d14'; c.lineWidth = 2.5; c.stroke(); g = c.createRadialGradient(5, 9, 3, 0, 0, 34); g.addColorStop(0, '#d8443f'); g.addColorStop(.55, '#a8191f'); g.addColorStop(1, 'rgba(168,25,31,0)'); c.fillStyle = g; c.beginPath(); c.arc(0, 0, 34, 0, TAU); c.fill(); c.strokeStyle = 'rgba(255,190,176,.75)'; c.lineWidth = 5; c.beginPath(); c.arc(0, 0, 47, 3.6, 4.9); c.stroke(); disc.push(m); } }
   function rbc(c, x, y, r, a, k, al) { c.save(); c.globalAlpha *= al; c.translate(x, y); c.rotate(a); c.drawImage(disc[k % 6], -r * 1.167, -r * 1.167, r * 2.333, r * 2.333); c.restore(); }
-  var STAGE = ['Stem cell', 'Erythroblast', 'Reticulocyte', 'Red blood cell'];
-  function stage(u) { return u < .16 ? 0 : u < .34 ? 1 : u < .48 ? 2 : 3; }
+  function note(c, txt, x, y) { var z = 36, w; c.save(); c.font = '700 ' + z + 'px "Libre Baskerville", Georgia, serif'; c.textAlign = 'center'; w = c.measureText(txt).width + 22; c.fillStyle = 'rgba(255,252,244,.92)'; c.fillRect(x - w / 2, y - 37, w, 50); c.fillStyle = '#1d1713'; c.fillText(txt, x, y); c.restore(); }
+  function maturing(c, x, y, s, k) {   // s: stage; k: how far through it
+    c.save(); c.shadowColor = 'rgba(60,8,12,.45)'; c.shadowBlur = 14;
+    if (s === 0) { ball(c, x, y, 41, '#efd8f0', '#a873b4', '#6c3f7c'); c.shadowBlur = 0; ball(c, x - 2, y + 1, 27, '#9a5fae', '#582a70'); }
+    else if (s === 1) { ball(c, x, y, mix(40, 34, k), '#e6d2ee', '#a07fc2', '#5f417f'); c.shadowBlur = 0; ball(c, x + 3, y - 1, mix(25, 15, k), '#7d4f9b', '#43205f'); }
+    else { ball(c, x, y, 31, '#fbd3cc', '#dc7f7d', '#a54246'); c.shadowBlur = 0; c.fillStyle = 'rgba(112,58,140,.75)'; for (var j = 0; j < 9; j++) { c.beginPath(); c.arc(x + 18 * Math.sin(j * 2.4) * (j % 3 + 1) / 3, y + 18 * Math.cos(j * 2.4) * (j % 3 + 1) / 3, 3.2, 0, TAU); c.fill(); } }
+    c.restore();
+  }
+  var GO = 4, WAIT = [[205, 262], [170, 345], [235, 345], [172, 430], [226, 432]];
+  // skin cell with mRNA-EPO -> EPO in blood -> marrow -> new red blood cells, in that order
   function pMarrow(c, t, S) {
-    c.drawImage(A.marrow, 0, 0, W, H); var fade = ease((t - 9) / .9), i;
-    S.blood.forEach(function (b, k) { var u = (b[0] + t / PER * 2) % 1, p = vessel(u, b[1]), al = k < 11 ? 1 : ease((t - 1 - (k - 11) * .42) / .8) * (1 - fade); if (al > .01) rbc(c, p[0], p[1], 27, b[2] + t * TAU / PER * b[3], b[4], al); });
-    for (i = 0; i < 7; i++) { var u = (i / 7 + t / PER) % 1, p = arrive(u, 8 * Math.sin(u * 30 + i)); c.globalAlpha = Math.min(1, u * 9, (1 - u) * 12); epo(c, p[0], p[1], .92, u * 9 + i); c.globalAlpha = 1; }
+    c.drawImage(A.marrow_blood, 0, 0, W, H); var out = 1 - ease((t - 9.3) / .6), come = ease(t / .5), life = Math.min(out, come), i, p, u;
+    S.blood.forEach(function (b, k) { var u = (b[0] + t / PER) % 1, p = vessel(u, b[1]), al = k < 7 ? 1 : ease((t - 6 - (k - 7) * .13) / .6) * out; if (al > .01) rbc(c, p[0], p[1], 23, b[2] + t * TAU / PER * b[3], b[4], al); });
+    dendritic(c, 602, 706, 1.36, .2, 0, 0); strand(c, 602, 737, 0, .62, 1);
     for (i = 4; i >= 0; i--) {
-      u = (i / 5 + t / PER) % 1; p = grow(u); var s = stage(u), al = Math.min(1, u * 18), x = p[0], y = p[1]; c.globalAlpha = al;
-      if (s < 3) { c.save(); c.shadowColor = 'rgba(60,8,12,.45)'; c.shadowBlur = 14; if (s === 0) { ball(c, x, y, 45, '#efd8f0', '#a873b4', '#6c3f7c'); c.shadowBlur = 0; ball(c, x - 2, y + 1, 30, '#9a5fae', '#582a70'); } else if (s === 1) { ball(c, x, y, mix(43, 36, (u - .16) / .18), '#e6d2ee', '#a07fc2', '#5f417f'); c.shadowBlur = 0; ball(c, x + 3, y - 1, mix(27, 17, (u - .16) / .18), '#7d4f9b', '#43205f'); } else { ball(c, x, y, 34, '#fbd3cc', '#dc7f7d', '#a54246'); c.shadowBlur = 0; c.fillStyle = 'rgba(112,58,140,.75)'; for (var j = 0; j < 9; j++) { c.beginPath(); c.arc(x + 20 * Math.sin(j * 2.4) * (j % 3 + 1) / 3, y + 20 * Math.cos(j * 2.4) * (j % 3 + 1) / 3, 3.2, 0, TAU); c.fill(); } } c.restore(); }
-      else rbc(c, x, y, 32, u * 9, 0, 1);
-      if (!i) { c.strokeStyle = '#fffbe9'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, s ? 47 : 54, 0, TAU); c.stroke(); } c.globalAlpha = 1;
+      var g = t - GO - i * .5; u = clamp(g / 4.6, 0, 1); p = grow(u); var h = ease(g / .7), x = mix(WAIT[i][0], p[0], h), y = mix(WAIT[i][1], p[1], h), s = g < .5 ? 0 : u < .34 ? 1 : u < .5 ? 2 : 3; c.globalAlpha = life;
+      if (s < 3) maturing(c, x, y, s, clamp((u - .1) / .24, 0, 1)); else rbc(c, x, y, 27, u * 6, 0, 1);
+      if (!i) { c.strokeStyle = '#fffbe9'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, s === 3 ? 38 : 50, 0, TAU); c.stroke(); } c.globalAlpha = 1;
     }
-    chip(c, STAGE[stage((t / PER) % 1)]);
+    for (i = 0; i < 9; i++) { u = (t - .85 - i * .34) / 3; if (u <= 0 || u >= 1) continue; p = arrive(ease(u) * .35 + u * .65, 9 * Math.sin(i * 2.4) * Math.min(1, u * 5)); c.globalAlpha = Math.min(1, u * 14, (1 - u) * 9); epo(c, p[0], p[1], 1.12, i); c.globalAlpha = 1; }
+    note(c, 'Skin cell', 578, 606); var e = ease((t - .6) / .4) * (1 - ease((t - 5.4) / .5)); if (e > 0) { c.globalAlpha = e; note(c, 'EPO', 612, 300); c.globalAlpha = 1; }
+    var hu = (t - GO) / 4.6; chip(c, t < 1 ? 'Skin cell has mRNA-EPO' : t < 2.4 ? 'Cell releases EPO' : t < GO ? 'EPO reaches marrow' : t < GO + .5 ? 'Stem cell' : hu < .34 ? 'Erythroblast' : hu < .5 ? 'Reticulocyte' : t < 7.6 ? 'Red blood cell' : 'More red blood cells');
   }
 
   /* ---------- running ---------- */
@@ -149,11 +158,11 @@
   function start() {
     var i, dots = [], blood = []; discs();
     for (i = 0; i < 34; i++) dots.push([rnd() * W, i < 10 ? 20 + rnd() * 200 : 400 + rnd() * 440, 3 + rnd() * 7, .3 + rnd() * .3]);
-    for (i = 0; i < 28; i++) blood.push([((i < 11 ? i / 11 : (i - 11) / 17 + .03) + rnd() * .03) % 1, ((i * 37 % 5) - 2) * 25 + (rnd() - .5) * 10, rnd() * 6, i % 2 ? 1 : -1, i % 6]);
+    for (i = 0; i < 28; i++) blood.push([((i < 7 ? i / 7 : (i - 7) / 21 + .03) + rnd() * .03) % 1, ((i * 37 % 5) - 2) * 19 + (rnd() - .5) * 8, rnd() * 6, i % 2 ? 1 : -1, i % 6]);
     var defs = {
       device: [pArm, {}],
-      skin: [pSkin, { cells: [[232, 455, .92, .3, 1], [418, 560, .98, 1.1, 1], [270, 655, .9, 2, 1], [628, 640, .8, .6, 0], [48, 590, .78, 1.7, 0]], rna: [[330, 420, .3, 0, 0, 1.5], [300, 510, -.5, 2, 0, 1.25], [492, 500, .7, 4, 1, 1.6], [500, 610, -.3, 1, 1, 1.2], [370, 660, .2, 3, 2, 1.5], [345, 590, -.8, 5, 2, 1.1], [420, 440, 1, 2.5, 0, 1.02]] }],
-      cell: [pCell, { dots: dots, idle: [[95, 78, .3, 0], [330, 62, -.25, 2]], run: [{ p: 0, t: 2.1, x: 120, y: 180, a: .4, X: 205, Y: 545, A: .08, v: 5.6 }, { p: 1, t: 2.55, x: 320, y: 165, a: -.3, X: 440, Y: 560, A: -.1, v: 6.2 }, { p: 2, t: 3.0, x: 520, y: 150, a: .2, X: 395, Y: 715, A: .06, v: 6.8 }] }],
+      skin: [pSkin, { cells: [[232, 455, .92, .3, 1], [418, 560, .98, 1.1, 1], [270, 655, .9, 2, 1], [628, 640, .8, .6, 0], [48, 590, .78, 1.7, 0]], rna: [[330, 420, 0, 0, 0, 1.5, 6, -10], [335, 505, 0, 0, 0, 1.2, -4, 14], [492, 490, 0, 0, 1, 1.6, 4, -12], [500, 625, 0, 0, 1, 1.2, 0, 14], [385, 680, 0, 0, 2, 1.5, 2, 12], [360, 590, 0, 0, 2, 1.15, 0, -12]] }],
+      cell: [pCell, { dots: dots, idle: [[70, 60, 0], [255, 60, 0], [440, 60, 0]], run: [{ p: 0, t: 2.1, y: 165, Y: 560, v: 5.7 }, { p: 1, t: 2.5, y: 165, Y: 640, v: 6.3 }, { p: 2, t: 2.9, y: 165, Y: 560, v: 6.9 }] }],
       marrow: [pMarrow, { blood: blood }]
     };
     [].forEach.call(strip.querySelectorAll('[data-epo]'), function (a) { var d = defs[a.getAttribute('data-epo')], can = document.createElement('canvas'), box = a.querySelector('.shot'); can.className = 'live'; can.setAttribute('aria-hidden', 'true'); can.style.display = 'none'; box.appendChild(can); panels.push({ box: box, can: can, f: d[0], S: d[1] }); });
