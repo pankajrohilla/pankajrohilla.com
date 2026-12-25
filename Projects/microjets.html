@@ -177,6 +177,87 @@
       .writing-sidebar iframe { max-width: 100%; }
     }
     /* ---------- end Phone layout ---------- */
+    /* ---------- Article: text and pictures share one 600 px column ---------- */
+    .article { max-width: 600px; }
+    .article p { line-height: 1.5; margin: 0 0 0.75em; }
+    .article h1 { font-size: 1.5rem; line-height: 28px; margin: 0 0 0.5rem; }
+    .article h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.8rem 0 0.6em; }
+    .article .deck { color: #5a5a5a; margin-bottom: 1.1rem; }
+    .article .opening::first-letter { float: left; font-size: 2.95em; line-height: 0.83; padding: 0.06em 0.1em 0 0; margin-bottom: -0.05em; color: #800020; }
+    .article figure { position: relative; margin: 2rem 0; }
+    .article figcaption, .article .note { margin: 0.6em 0 0; font-size: 12px; line-height: 1.45; color: #5a5a5a; }
+    .article .ct { font-weight: 700; margin: 0 0 0.6rem; }
+    .cutfig canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #f2b632; }
+    .cut-btn { position: absolute; right: 10px; top: 10px; padding: 0.25rem 0.7rem; font: 12px 'Libre Baskerville', Georgia, serif; color: #2a211c; background: rgba(255,252,244,0.9); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+    /* opening picture */
+    .hero { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #f3ead9; }
+    .hero > * { position: absolute; will-change: transform; }
+    .hero img { max-width: none; height: auto; filter: drop-shadow(3px 5px 4px rgba(30,18,10,0.35)); }
+    .hero .sun { width: 58%; aspect-ratio: 1; border-radius: 50%; background: #f0b9a0; left: 24%; top: 9%; }
+    .hero .dots { inset: -20%; background: radial-gradient(rgba(200,110,60,0.35) 28%, transparent 30%) 0 0 / 11px 11px; -webkit-mask: linear-gradient(transparent 45%, #000); mask: linear-gradient(transparent 45%, #000); }
+    /* sticky scenes */
+    .stick { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 8px; }
+    .stick::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 34px; background: linear-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
+    .step { min-height: 42vh; padding-top: 40px; }
+    .step .tx { position: sticky; top: calc(var(--sh, 300px) + 40px); padding-bottom: 24px; opacity: 0; transition: opacity 0.25s; }
+    .step.on .tx { opacity: 1; }
+    .step:last-child { min-height: 24vh; }
+    .dive canvas { display: block; width: 100%; height: min(60vh, 540px); }
+    .dive .step { min-height: 62vh; } .dive .step:nth-child(4) { min-height: 100vh; } .dive .step:last-child { min-height: 48vh; }
+    .roto .parts { aspect-ratio: 895 / 215; margin: 14px 0; }
+    .roto .parts svg, .roto .parts img { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
+    .roto .part { transition: opacity 0.35s, transform 0.12s linear; transform-box: fill-box; transform-origin: 100% 50%; }
+    /* charts */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+    .article button { font-family: 'Libre Baskerville', Georgia, serif; }
+    .tabs button, .race button, .guess button { font-size: 13px; line-height: 1.3; padding: 0 14px; min-height: 40px; color: #1d1713; background: #fff; border: 1px solid #b9b2aa; border-radius: 6px; cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: #800020; border-color: #800020; color: #fff; }
+    .article button:focus-visible, .guess input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .row { display: grid; grid-template-columns: 8.6rem 1fr; align-items: center; gap: 0 10px; margin: 0 0 9px; font-size: 13px; }
+    .row b { font-weight: 400; } .row.ours b { font-weight: 700; }
+    .row .track { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 6.4rem; }
+    .row .bar { flex: none; height: 20px; min-width: 1px; background: #a39b92; transform-origin: 0 50%; transition: width 0.6s; }
+    .row.ours .bar { background: #800020; }
+    .row .val { white-space: nowrap; }
+    .grow .bar { transform: scaleX(0); transition: transform 0.9s, width 0.6s; } .grow.in .bar { transform: none; }
+    .row[hidden] { display: none; }
+    .race .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .race .two > div { background: #f7f5f2; padding: 14px; }
+    .race h3, .people h3 { font-size: 14px; margin: 0 0 10px; }
+    .race button { width: 100%; background: #800020; border-color: #800020; color: #fff; } .race button:disabled { background: #cbbfc2; border-color: #cbbfc2; color: #4b3a3f; cursor: default; }
+    .race .do-0 { width: auto; margin-top: 10px; background: #fff; color: #1d1713; border-color: #b9b2aa; }
+    .dots10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 12px 0; } .dots10 i { aspect-ratio: 1; border-radius: 50%; background: #ddd6cd; } .dots10 i.on { background: #f2b632; box-shadow: 0 0 0 2px #d6771c; }
+    .race output { display: block; font-size: 12px; line-height: 1.45; min-height: 4.4em; }
+    .guess { background: #f7f5f2; padding: 16px; }
+    .guess label { display: block; }
+    .scale { position: relative; height: 46px; } .scale input { position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; margin: 0; accent-color: #800020; cursor: pointer; }
+    .ends { display: flex; justify-content: space-between; font-size: 12px; color: #5a5a5a; margin-bottom: 12px; }
+    .guess output { font-weight: 700; } .guess .msg { font-weight: 700; margin: 12px 0; }
+    .guess button { background: #800020; border-color: #800020; color: #fff; }
+    .pain div { display: grid; grid-template-columns: 9.4rem 1fr; gap: 10px; align-items: center; font-size: 13px; line-height: 1.3; margin-bottom: 8px; }
+    .pain .ax { position: relative; height: 28px; background: linear-gradient(#c9c2ba, #c9c2ba) 0 50% / 100% 1px no-repeat; }
+    .pain .sd { position: absolute; top: 12px; height: 4px; background: rgba(120,110,100,0.4); left: calc((var(--m) - var(--s)) * 10%); width: calc(var(--s) * 20%); }
+    .pain .pt { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6d655d; left: 0; transition: left 0.9s; } .pain.in .pt { left: calc(var(--m) * 10%); }
+    .pain .hot .pt { background: #800020; } .pain .hot { font-weight: 700; }
+    .pain em { position: absolute; top: 5px; font-style: normal; font-weight: 400; left: calc((var(--m) + var(--s)) * 10% + 8px); }
+    .people .grp { margin-bottom: 14px; } .people h3 { margin: 0 0 6px; } .people h3 span { font-weight: 400; }
+    .heads { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; max-width: 460px; } .heads i { aspect-ratio: 0.62; background: #ddd6cd; clip-path: path('M0 0'); clip-path: polygon(50% 0, 72% 6%, 76% 20%, 68% 34%, 92% 42%, 100% 60%, 92% 100%, 8% 100%, 0 60%, 8% 42%, 32% 34%, 24% 20%, 28% 6%); transition: background 0.3s; } .heads i.on { background: #800020; }
+    .days .row .track { padding-right: 7.4rem; }
+    .papers { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.4rem; margin: 2.8rem 0 1rem; }
+    .papers h2 { margin: 0 0 0.8rem; font-size: 1.1rem; } .papers p { margin-bottom: 0.9rem; } .papers small { font-size: 12px; color: #444; line-height: 1.45; display: block; }
+    @media (max-width: 480px) { .row { grid-template-columns: 6.9rem 1fr; } .row .track { padding-right: 5.9rem; } .days .row .track { padding-right: 8.2rem; } .pain div { grid-template-columns: 7.4rem 1fr; } .race .two { grid-template-columns: 1fr; } .race output { min-height: 0; } .guess { padding: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .article * { transition: none !important; } }
+    /* microjets */
+    .hero { background: #14293a; } .hero .dots { background: radial-gradient(rgba(70,110,140,0.45) 28%, transparent 30%) 0 0 / 11px 11px; }
+    .hero .sun { background: #ef5a34; width: 56%; left: 1%; top: 7%; } .hero svg { overflow: visible; height: auto; filter: drop-shadow(3px 6px 5px rgba(0,0,0,0.4)); }
+    .hero .jet { left: 49.5%; width: 47%; top: 46.4%; transform-origin: 0 50%; } .hero .hbub { left: 17%; width: 21%; top: 43.9%; transform-origin: 40% 50%; } .hero .flash { left: 13.5%; width: 21%; top: 34.2%; transform-origin: 50% 50%; }
+    .shot1 canvas { display: block; width: 100%; height: min(36vh, 270px, 58vw); } .shot1 .step { min-height: 58vh; } .shot1 .step:first-of-type { min-height: 42vh; } .shot1 .step:last-child { min-height: 44vh; }
+    .spark canvas { display: block; width: 100%; height: auto; } .read { display: flex; align-items: baseline; gap: 12px; margin: 12px 0 0; } .read .big { font-size: 1.7rem; font-weight: 700; color: #800020; } .read .sub { font-size: 13px; font-weight: 700; }
+    .spark .ctl { display: grid; grid-template-columns: 1fr auto; gap: 0 18px; align-items: center; margin-top: 12px; } .spark .vv { font-weight: 700; } .spark input { width: 100%; height: 34px; margin: 0; accent-color: #800020; cursor: pointer; } .spark input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .spark .fire { font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 22px; border: 0; border-radius: 6px; background: #800020; color: #fff; cursor: pointer; } .spark .fire:hover { background: #5a0016; } .spark .note { min-height: 3em; }
+    .range .row { grid-template-columns: 10.4rem 1fr; } .range .bar { margin-left: var(--a); width: var(--w); } .range .row .track { padding-right: 5.6rem; } .range .need .bar { background: repeating-linear-gradient(45deg, #1d1713 0 3px, #fff 3px 7px); outline: 1px solid #1d1713; }
+    .dose { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; margin: 12px 0 0; } .dose i { aspect-ratio: 1; border-radius: 50%; background: #ddd6cd; } .dose i.on { background: #3f97c6; } .dose i.may { background: #b9dcee; }
+    @media (max-width: 480px) { .range .row { grid-template-columns: 7rem 1fr; } .range .row .track { padding-right: 5.8rem; } .spark .note { min-height: 4.5em; } }
   </style>
 </head>
 <body>
@@ -200,41 +281,59 @@
    </nav>
 
     <!-- Center: Bio text -->
-	<aside class="writing-sidebar">
-	   
-	  <h3> <img src="PNAS.jpg" alt="Example Image" width="100" /> </h3>
-	  
-	  <h2>Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture</h2>  
-		  
- 	 <p>Victor M. Ortega-Jimenez, Tien Yee,  <span class="highlight"><em>Pankaj Rohilla</em></span>, Benjamin Seleb, Jake Belair, and Saad Bhamla</p>
-	 
-	 <p>Flamingos feature one of the most sophisticated filter-feeding systems among birds, characterized by upside-down feeding, comb-like lamellae, and a piston-like tongue. However, the hydrodynamic functions of their L-shaped chattering beak, S-curved neck, and distinct behaviors such as stomping and feeding against the flow remain a mystery. Combining live flamingo experiments with live brine shrimp and passive particles, bioinspired physical models, and 3D CFD simulations, we show that flamingos generate self-induced vortical traps using their heads, beaks, and feet to capture agile planktonic prey in harsh fluid environments. When retracting their heads rapidly (~40 cm/s), flamingos generate tornado-like vortices that stir up and upwell bottom sediments and live shrimp aided by their L-shaped beak. Remarkably, they also induce directional flows (~7 cm/s) through asymmetric beak chattering underwater (~12 Hz). Their morphing feet create horizontal eddies during stomping, lifting, and concentrating sediments and brine shrimp, while trapping fast-swimming invertebrates, as confirmed by using a 3D-printed morphing foot model. During interfacial skimming, flamingos produce a vortical recirculation zone at the beak’s tip, aiding in prey capture. Experiments using a flamingo-inspired particle collection system indicate that beak chattering improves capture rates by ~7×. These findings offer design principles for bioinspired particle collection systems that may be applied to remove pollutants and harmful microorganisms from water bodies. </p>
-	 
-	  <p> Read the paper <a href="flamingo_paper.pdf">here</a>.</p>
-	 
-	 <h3 style="margin-bottom: 0rem;">Media </h3>
-	 
-	 <p> 
-	<a href="https://greekreporter.com/2025/05/14/flamingos-water-tornadoes-capture-prey/" target="_blank">
-	   <img src="Greek_rep.jpg" alt="Example Image" width="100" />  <a href="https://www.sciencedaily.com/releases/2025/05/250512172601.htm" target="_blank">
-	   <img src="sd-logo.png" alt="Example Image" width="100" />
-	 </a> 
-	 </p>
-	 
-	 
-	 <h3>Comics </h3>
-	 
-	 <div class="image-pair">
-	   <img src="flamingos_comic_p1.png" alt="Flamingo p1" />
-	   <img src="flamingos_comic_p2.png" alt="Flamingo p2" />
-	 </div>
-	   
-	  <!-- Continue similarly for earlier years… -->
-	</aside>
-	
-    
+	<aside class="writing-sidebar"><article class="article">
+	  <h1>Microjets: pushing with a bubble</h1>
+	  <p class="deck">A flash of laser light or a small electric spark boils a speck of liquid in a thin tube. The bubble it makes shoots out a jet.</p>
 
-  
+	  <figure class="open"><div class="hero" role="img" aria-label="Paper cutout of a glass tube: a flash inside makes a bubble, and a thin jet of liquid shoots out">
+	    <span class="sun" data-d="0.12"></span><span class="dots" data-d="0.05"></span>
+	    <svg data-d="0.3" viewBox="0 0 320 150" style="width:54%;left:-4%;top:31.5%" aria-hidden="true"><polygon points="-5,4 160,2 318,5 317,146 150,148 -5,145" fill="#a9c9d6" stroke="#fbf5e9" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/><rect x="-5" y="14" width="318" height="9" fill="#fff" opacity=".45"/><polygon points="-5,50 318,49 318,101 -5,100" fill="#3f97c6" stroke="#fbf5e9" stroke-width="6" paint-order="stroke"/></svg>
+	    <svg class="flash" data-d="0.3" viewBox="0 0 200 200" aria-hidden="true"><polygon points="199.1,100.0 148.5,112.0 179.0,138.1 137.4,133.2 141.8,178.1 117.7,146.8 110.7,197.3 94.0,149.6 69.6,192.0 71.6,141.1 38.3,165.9 55.7,123.2 5.7,120.8 50.0,100.0 11.7,77.1 55.7,76.8 40.3,39.4 71.6,58.9 64.7,23.2 94.0,50.4 112.0,5.0 117.7,53.2 157.3,30.5 137.4,66.8 167.8,53.8 148.5,88.0" fill="#f2b632" stroke="#fbf5e9" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/><polygon points="158.4,100.0 126.6,108.7 136.4,127.6 116.5,122.7 117.1,146.3 100.0,128.0 81.1,151.7 83.5,122.7 62.0,132.7 73.4,108.7 50.0,100.0 73.4,91.3 51.1,68.9 83.5,77.3 82.9,46.4 100.0,72.0 118.1,41.4 116.5,77.3 135.4,70.6 126.6,91.3" fill="#fff3c9"/></svg>
+	    <svg class="hbub" data-d="0.3" viewBox="0 0 200 74" aria-hidden="true"><polygon points="196.7,37.0 191.9,46.5 179.7,55.9 154.9,63.3 129.3,66.5 100.0,67.8 70.9,68.5 42.8,61.6 20.8,54.9 9.8,47.3 3.2,37.0 9.5,27.2 24.4,17.3 45.3,11.3 69.8,6.9 100.0,5.8 130.6,5.4 157.1,10.1 177.4,17.6 193.2,27.1" fill="#fbf5e9" stroke="#fff" stroke-width="3"/></svg>
+	    <svg class="jet" data-d="0.3" viewBox="0 -16 300 32" aria-hidden="true"><polygon points="0.0,-13.0 30.0,-12.0 70.0,-9.0 110.0,-7.5 150.0,-4.5 210.0,-3.4 300.0,-2.4 292.0,0.0 300.0,2.0 210.0,3.2 150.0,4.8 110.0,7.8 70.0,9.0 30.0,12.5 0.0,13.0" fill="#8fd0ee" stroke="#fbf5e9" stroke-width="4" stroke-linejoin="round" paint-order="stroke"/></svg>
+	    <svg data-d="0.45" viewBox="-5 -3 70 84" style="width:6%;left:66%;top:20%" aria-hidden="true"><g transform="rotate(-90 30 40)"><polygon points="30,3 38,20 50,37 55,52 48,67 32,75 15,70 6,56 9,40 20,22" fill="#8fd0ee" stroke="#fbf5e9" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/><polygon points="22,44 30,40 28,56 20,58" fill="#d9f1fb"/></g></svg><svg data-d="0.75" viewBox="-5 -3 70 84" style="width:9%;left:84%;top:27%" aria-hidden="true"><g transform="rotate(-90 30 40)"><polygon points="30,3 38,20 50,37 55,52 48,67 32,75 15,70 6,56 9,40 20,22" fill="#8fd0ee" stroke="#fbf5e9" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/><polygon points="22,44 30,40 28,56 20,58" fill="#d9f1fb"/></g></svg><svg data-d="1.2" viewBox="-5 -3 70 84" style="width:14%;left:72%;top:63%" aria-hidden="true"><g transform="rotate(-90 30 40)"><polygon points="30,3 38,20 50,37 55,52 48,67 32,75 15,70 6,56 9,40 20,22" fill="#8fd0ee" stroke="#fbf5e9" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/><polygon points="22,44 30,40 28,56 20,58" fill="#d9f1fb"/></g></svg><svg data-d="0.95" viewBox="-5 -3 70 84" style="width:10%;left:7%;top:79%" aria-hidden="true"><g transform="rotate(-90 30 40)"><polygon points="30,3 38,20 50,37 55,52 48,67 32,75 15,70 6,56 9,40 20,22" fill="#8fd0ee" stroke="#fbf5e9" stroke-width="7" stroke-linejoin="round" paint-order="stroke"/><polygon points="22,44 30,40 28,56 20,58" fill="#d9f1fb"/></g></svg>
+	  </div></figure>
 
+	  <p class="opening">Most needle-free injectors push liquid with a spring and a plunger. We tried something much smaller: a bubble that lives for less than a thousandth of a second.</p>
+	  <p>The jets it makes are tiny. That could suit drugs and vaccines meant for the top of the skin, where many immune cells sit. We studied two ways to make the bubble: with a laser, and with a spark.</p>
+
+	  <h2>How a bubble makes a jet</h2>
+	  <section class="shot1"><div class="stick"><canvas role="img" aria-label="Side view of a glass tube. A laser flash makes a bubble in the liquid, and a thin jet shoots out of the open end, followed by a thicker, slower column."></canvas></div>
+	    <div class="step"><div class="tx"><p>This glass tube is filled with water. The channel inside is half a millimeter wide. At its open end, the water&rsquo;s surface curves inward like a tiny bowl.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The flash.</strong> A laser pulse six billionths of a second long heats one spot. The water there turns to vapor at once and sends out a pressure wave.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The tip.</strong> The curved surface focuses the push at its center. A thread of water shoots out, about as thin as a hair.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The follow-up.</strong> Behind it, the bubble keeps growing and shoves out more water. This part is thicker and slower.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The end.</strong> The bubble collapses and pulls back, and the jet breaks up. The whole shot has taken about 0.2 milliseconds.</p><p class="note">Tube, jet tip and distances are to scale. Times and speed, about 75 meters per second, follow one filmed shot. Rohilla and Marston, 2020.</p></div></div>
+	  </section>
+
+	  <h2>Narrower tube, faster jet</h2>
+	  <p>With the laser, the size of the channel matters most. At the same low laser energy, the narrowest tube fired a jet at about the speed of sound in air.</p>
+	  <figure class="range grow"><p class="ct">Top jet speed by channel width, in meters per second</p><div class="row ours"><b>0.15 mm</b><div class="track"><span class="bar" style="--a:0.0%;--w:100.0%"></span><span class="val">about 350</span></div></div><div class="row ours"><b>0.3 mm</b><div class="track"><span class="bar" style="--a:0.0%;--w:28.6%"></span><span class="val">about 100</span></div></div><div class="row ours"><b>0.5 mm</b><div class="track"><span class="bar" style="--a:0.0%;--w:14.3%"></span><span class="val">about 50</span></div></div><p class="note">Water, 2.1 millijoules. For the narrowest and widest channels, the laser was focused 0.5 millimeters behind the surface; the middle one hardly changed with focus. Rohilla and Marston, 2020.</p></figure>
+	  <p>There is a catch. A narrow channel holds less liquid. Every laser shot was smaller than 0.9 microliters, about a fiftieth of a drop. It would take more than 100 of them to match the 0.1 milliliters of our spring injector.</p>
+
+	  <h2>Swap the laser for a spark</h2>
+	  <p>Our laser is large and powerful, so it is not something you would take to a clinic. We also built a small 3D-printed device that charges a capacitor and releases it between two brass wires inside the tube. The spark makes the bubble. Try it.</p>
+	  <figure class="spark"><div class="tabs"><button type="button" data-v="w">Water</button><button type="button" data-v="g">50% glycerol</button><button type="button" data-v="h">80% glycerol</button></div><canvas role="img" aria-label="The spark device firing a jet downward"></canvas>
+	    <div class="ctl"><label for="sv">Voltage: <span class="vv"></span></label><button class="fire" type="button">Fire</button></div><input id="sv" type="range" min="0" max="2" step="1" value="0"><div class="ends"><span>30 volts</span><span>60 volts</span></div>
+	    <div class="read"><span class="big"></span><span class="sub"></span></div><p class="note" aria-live="polite"></p><figcaption>Speeds are averages of five shots; two were read from the published graph (50% glycerol at 45 and 60 volts). Shapes are illustrative, slowed 1,000 times. Rohilla and Marston, 2023.</figcaption></figure>
+	  <p>Thicker liquids gave faster jets, the opposite of what happens in <a href="https://pankajrohilla.com/Projects/NFJI.html">spring-powered injectors</a>. Glycerol lets the spark through more easily than water does, so it probably makes a bigger bubble.</p>
+	  <p>Faster isn&rsquo;t always better, though. Above about 45 volts, the bubble collapses so hard that it tears the jet apart. The best results came at 45 volts or less, with a liquid roughly ten times thicker than water.</p>
+
+	  <h2>Is it enough to get through skin?</h2>
+	  <figure class="range grow"><p class="ct">Jet speed, in meters per second</p><div class="row ours"><b>Spark</b><div class="track"><span class="bar" style="--a:2.0%;--w:15.7%"></span><span class="val">7&ndash;62</span></div></div><div class="row ours"><b>Laser</b><div class="track"><span class="bar" style="--a:2.9%;--w:97.1%"></span><span class="val">10&ndash;350</span></div></div><div class="row need"><b>Needed to break skin</b><div class="track"><span class="bar" style="--a:42.9%;--w:14.3%"></span><span class="val">150&ndash;200</span></div></div><p class="note">Ranges cover all the settings we tried. Rohilla and Marston, 2020 and 2023.</p></figure>
+	  <p>The spark jets are too slow for skin, at least for now. They may be more useful for printing or for coating surfaces with thick liquids. Laser jets do get in, so we tested them on pig tissue.</p>
+	  <figure><p class="ct">Of every 100 parts of liquid, 5 to 30 went in</p><div class="dose" role="img" aria-label="100 dots: 5 dark blue, 25 light blue, 70 gray"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i class="may"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><p class="note">Dark blue: went in at the least effective settings. Light blue: extra at the best settings. Gray: never went in. Water into pig tissue. Rohilla and Marston, 2020.</p></figure>
+	  <p>The rest splashed back. The thin tip opens a hole, but the thicker liquid behind it is wider than that hole, so it bounces off. What did go in stayed less than about a millimeter deep and spread sideways, which is a good shape for reaching immune cells.</p>
+
+	  <h2>What we still need to learn</h2>
+	  <p>The biggest problem is splashback. Moving the tube closer or stretching the skin first might help. We also need a way to fire many shots in a row, since leftover bubbles can spoil the next one.</p>
+	  <p>Heat is another question. The flash is very hot for an instant, and we haven&rsquo;t tested whether that harms a drug. In the spark device, high voltages also left specks of brass from the wires in the liquid. That would have to be solved before any medical use.</p>
+
+	  <div class="papers"><h2>The papers</h2>
+	    <p><a href="https://doi.org/10.1007/s00348-023-03625-8" target="_blank" rel="noopener noreferrer">Focused, high-speed liquid jets induced via low-voltage sparks in capillary tubes</a><small><em>Experiments in Fluids</em> <strong>64</strong>, 90 (2023)</small></p>
+	    <p><a href="https://doi.org/10.1016/j.ijpharm.2020.119714" target="_blank" rel="noopener noreferrer">Feasibility of laser induced jets in needle free jet injections</a><small><em>International Journal of Pharmaceutics</em> <strong>589</strong>, 119714 (2020)</small></p>
+	    <p><small>Funding: National Science Foundation (CBET-1749382). The authors declared no competing interests.</small></p></div>
+	</article></aside>
+  <script src="microjets/story.js" defer></script>
 </body>
 </html>
