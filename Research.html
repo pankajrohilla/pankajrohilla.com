@@ -207,6 +207,11 @@
 	.epo .shot { aspect-ratio: 676 / 880; }
 	.epo .path .shot { aspect-ratio: 2186 / 880; }
 	.epo .path .shot img { object-fit: cover; }
+	.needles { grid-template-columns: 1fr 1fr; align-items: start; } .needles .shot { aspect-ratio: 1080 / 880; } .needles > div { min-width: 0; }
+	.modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 0.6rem; } .modes button { min-height: 36px; padding: 4px 6px; font: inherit; font-size: 0.8rem; line-height: 1.25; color: #1d1713; background: #fff; border: 1px solid #b9b0a6; border-radius: 6px; cursor: pointer; } .modes button[aria-pressed="true"] { background: #800020; border-color: #800020; color: #fff; } .modes button:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+	.yield { display: inline-flex; align-items: flex-end; gap: 2px; height: 13px; margin-left: 7px; vertical-align: -1px; } .yield i { width: 4px; height: 5px; background: currentColor; opacity: 0.25; } .yield i:nth-child(2) { height: 13px; } .y1 i:first-child, .y2 i { opacity: 1; }
+	.writing-sidebar .needles + .src { font-size: 0.9rem; line-height: 1.5; color: #555; margin: -1.25rem 0 0; }
+	@media (max-width: 700px) { .needles { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .modes button { min-height: 42px; } }
 	.strip .shot img { width: 100%; height: 100%; display: block; }
 	.strip .live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
 	.strip a:hover .tag, .strip a:focus-visible .tag, .theme-figs a:hover .tag, .theme-figs a:focus-visible .tag { color: #800020; }
@@ -304,6 +309,18 @@
 	     </div>
 	   </section>
 
+	   <!-- Microneedles for Vaccine Delivery and Interstitial Fluid Sampling (current research) -->
+	   <section class="theme">
+	     <h2>Microneedles for Vaccine Delivery and Interstitial Fluid Sampling</h2>
+	     <p>Microneedles are less than a millimeter long, just enough to cross the skin&rsquo;s tough outer layer. We use them in both directions. <strong>To put vaccines in, we are developing patches whose needles dissolve in the skin. To take samples out, we study what moves interstitial fluid, the liquid between our cells, from the skin into a device.</strong> This fluid holds biomarkers that could reveal a person&rsquo;s health without a blood draw, but it comes out slowly because it has to squeeze between the skin&rsquo;s collagen fibers. An array of microneedles punctures the skin and is removed, leaving tiny cavities that shrink a little as the skin relaxes. Fluid seeps into the cavities by diffusion. Suction draws out more. We want to know what limits the flow, and how to collect more fluid, faster and with less discomfort.</p>
+	     <div class="strip needles">
+	       <div data-mn="vaccine"><span class="shot"><img src="Projects/needles/vaccine_still.webp" width="1080" height="880" loading="lazy" alt="A patch of microneedles is pressed into skin. The needles dissolve and release vaccine, and immune cells take it up" /></span><span class="tag">Dissolving microneedle patch for vaccines</span></div>
+	       <div data-mn="isf"><span class="shot"><img src="Projects/needles/isf_still.webp" width="1080" height="880" loading="lazy" alt="An array of microneedles has been removed from skin, leaving small cavities. Suction draws interstitial fluid through them to the surface. Buttons switch between diffusion and suction" /></span><span class="tag">Two ways to sample interstitial fluid</span>
+	         <div class="modes" role="group" aria-label="Choose how the fluid is sampled"><button type="button">Diffusion<span class="yield y1" aria-hidden="true"><i></i><i></i></span></button><button type="button">Suction<span class="yield y2" aria-hidden="true"><i></i><i></i></span></button></div></div>
+	     </div>
+	     <p class="src">Research in progress. Illustrations are not to scale. The bars on the buttons show that suction collects more fluid than diffusion, not by how much. From an earlier study in our lab: <a href="https://doi.org/10.1073/pnas.1716772115" target="_blank" rel="noopener noreferrer">Samant and Prausnitz, <em>PNAS</em>, 2018</a>.</p>
+	   </section>
+
 	   <!-- Needle-Free Jet Injection and Microjets -->
 	   <section class="theme">
 	     <h2>Needle-Free Jet Injection and Microjets</h2>
@@ -389,6 +406,7 @@
  </div>
 
 <script defer src="Projects/epo.js?v=6"></script>
+<script defer src="Projects/needles.js?v=1"></script>
 <script defer src="Projects/jets.js?v=2"></script>
 <script defer src="Projects/living_scene.js?v=2"></script>
 </body>
