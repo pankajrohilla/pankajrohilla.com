@@ -85,19 +85,44 @@
 
   /* ---------- Manu jump: a jointed figure moving through the stages of Fig. 1b (Interface Focus 15, 20240056) ----------
      stand, arched leap, tuck, V-shape entry, underwater body opening, enlarged air cavity, pinch-off, Worthington splash */
-  var RAD = Math.PI / 180, SC = .84, JT = 8.2, T1 = 1.95, FL = .95, IMP = T1 + FL, jump0 = 0, hop = [], bub = [], col = [], i;
+  var RAD = Math.PI / 180, SC = .84, JT = 8.6, T1 = 2.12, FL = 1.0, IMP = T1 + FL, jump0 = 0, hop = [], bub = [], col = [], i;
   for (i = 0; i < 900; i++) { var sd = rnd() < .5 ? -1 : 1, an = 1.0 + rnd() * .5; hop.push([sd * (12 + rnd() * 62), sd * Math.cos(an), Math.sin(an), 260 + 520 * Math.pow(rnd(), .8), rnd() * .3, .9 + 2.1 * rnd() * rnd(), i]); }
   for (i = 0; i < 150; i++) bub.push([gs() * 26, 40 + rnd() * 190, 30 + 60 * rnd(), rnd() * 6, 1 + 2.8 * rnd() * rnd(), rnd() * .9]);
   for (i = 0; i < 620; i++) col.push([gs() * 13, gs() * 46, 300 + 470 * Math.pow(rnd(), .7), 1.08 + rnd() * .34, 1 + 2.8 * rnd() * rnd(), i]);
-  // angles in degrees (0 = right, 90 = down): torso, forward bend, head tuck, thigh, shin, foot, upper arm and forearm (both relative to torso)
-  var POSE = {
-    stand: [-90, 0, 6, 91, 89, 0, 7, -5], ready: [-66, 14, 14, 42, 122, 0, 24, 6], push: [-80, -4, 8, 74, 98, 38, 14, -2],
-    arch: [-105, 4, 30, 38, 44, -22, 40, -18], tuck: [-120, 28, 60, -58, -6, -92, 160, 34], entry: [-127, 34, 66, -80, -34, -108, 162, 33],
-    under: [-138, 34, 66, -85, -70, -160, 162, 33], open: [-222, 26, 60, -91, -78, -166, 161, 33], dive: [-260, 12, 54, -94, -83, -170, 160, 33]
-  };
-  var AIR = [[0, 'push'], [.3, 'arch'], [.68, 'tuck'], [1, 'entry']], WET = [[0, 'entry'], [.24, 'under'], [.66, 'open'], [1.05, 'dive'], [9, 'dive']];
-  function mix(a, b, u) { return a.map(function (v, k) { return v + (b[k] - v) * u; }); }
-  function pose(K, x) { for (var k = 0; k < K.length - 1; k++) if (x <= K[k + 1][0]) { var u = clamp((x - K[k][0]) / (K[k + 1][0] - K[k][0]), 0, 1); return mix(POSE[K[k][1]], POSE[K[k + 1][1]], u * u * (3 - 2 * u) * .6 + u * .4); } return POSE[K[K.length - 1][1]]; }
+  // One continuous motion. Each row: time, then angles in degrees (0 = right, 90 = down): torso, forward bend, head tuck,
+  // thigh, shin, foot, upper arm and forearm (both relative to torso)
+  var KEYS = [
+    [0, -90, 0, 6, 91, 89, 0, 7, -5], [.85, -90, 0, 6, 91, 89, 0, 7, -5],            // stands, hands up
+    [1.2, -92, -5, 0, 92, 87, 6, 10, -4],                                            // stretches up
+    [1.72, -50, 26, -12, 26, 128, 6, 200, 186],                                      // sinks into a crouch, arms swing down and back
+    [T1, -74, -2, 0, 92, 108, 50, 48, 22],                                           // drives off the toes, arms swing up
+    [T1 + .32, -98, -15, 10, 74, 104, 74, 14, -8],                                   // long, arched leap
+    [T1 + .66, -114, 24, 42, -8, 34, -34, 104, 52],                                  // folds
+    [IMP, -127, 40, 64, -74, -38, -104, 158, 33],                                    // V-shape entry
+    [IMP + .3, -141, 42, 66, -85, -68, -152, 162, 33],                               // under the surface
+    [IMP + .8, -212, 28, 60, -91, -78, -166, 161, 33],                               // the body opens
+    [IMP + 1.35, -256, 10, 52, -94, -83, -170, 160, 33], [IMP + 2.6, -266, 6, 48, -96, -86, -172, 156, 30], [99, -266, 6, 48, -96, -86, -172, 156, 30]
+  ];
+  var LAG = [0, .015, .04, 0, .025, .05, .02, .06];   // the ends of the body trail the middle a little
+  var TAN = KEYS.map(function (K, k) {   // slopes that keep the speed continuous without overshooting
+    var a = KEYS[k - 1], b = KEYS[k + 1]; return K.map(function (v, z) { if (!a || !b || !z) return 0; var h0 = K[0] - a[0], h1 = b[0] - K[0], d0 = (v - a[z]) / h0, d1 = (b[z] - v) / h1; return d0 * d1 <= 0 ? 0 : 3 * (h0 + h1) / ((2 * h1 + h0) / d0 + (h1 + 2 * h0) / d1); });
+  });
+  function curveAt(z, x) { for (var k = 0; k < KEYS.length - 2 && x > KEYS[k + 1][0]; k++); var a = KEYS[k], b = KEYS[k + 1], h = b[0] - a[0], u = clamp((x - a[0]) / h, 0, 1), u2 = u * u, u3 = u2 * u; return (2 * u3 - 3 * u2 + 1) * a[z] + (u3 - 2 * u2 + u) * h * TAN[k][z] + (3 * u2 - 2 * u3) * b[z] + (u3 - u2) * h * TAN[k + 1][z]; }
+  function poseAt(p) { return LAG.map(function (l, z) { var v = 0; for (var m = -3; m <= 3; m++) v += (4 - Math.abs(m)) * curveAt(z + 1, p - l + m * .025); return v / 16; }); }
+  function onFeet(p, P) {   // hips when the toes are planted on the jetty: the heel lifts around the toes
+    var a = P[5] * RAD, x = STANDX + (28 - 28 * Math.cos(a) + 12 * Math.sin(a)) * SC, y = FEETY - (12 * Math.cos(a) + 28 * Math.sin(a)) * SC;
+    return [x - (Math.cos(P[3] * RAD) * 78 + Math.cos(P[4] * RAD) * 74) * SC, y - (Math.sin(P[3] * RAD) * 78 + Math.sin(P[4] * RAD) * 74) * SC];
+  }
+  var FLY = null;
+  function flight() {   // leaves the jetty at the speed his legs gave him, falls freely, and enters the water at that speed
+    var a = onFeet(T1 - .03, poseAt(T1 - .03)), b = onFeet(T1, poseAt(T1)), vx = (b[0] - a[0]) / .03, vy = (b[1] - a[1]) / .03, ex = 1154, ey = 366, g = 2 * (ey - b[1] - vy * FL) / (FL * FL);
+    var ax = (ex - b[0]) / FL; FLY = { x: b[0], y: b[1], vx: vx, vy: vy, g: g, ex: ex, ey: ey, ox: ax * .8, oy: vy + g * FL }; FLY.log = [vx, vy, g, ax];
+  }
+  function hipAt(p, P) {
+    if (!FLY) flight(); var F = FLY, u = p - T1; if (u <= 0) return onFeet(p, P);
+    if (u < FL) { var k = u / FL, k2 = k * k, k3 = k2 * k; return [(2 * k3 - 3 * k2 + 1) * F.x + (k3 - 2 * k2 + k) * FL * F.vx + (3 * k2 - 2 * k3) * F.ex + (k3 - k2) * FL * F.ox, F.y + F.vy * u + F.g * u * u / 2]; }
+    var s = u - FL, D = 126, q = F.oy / D; return [F.ex + F.ox / 6 * (1 - Math.exp(-6 * s)), F.ey + D * (1 - Math.exp(-q * s)) + 5 * Math.max(0, s - 1.2)];
+  }
   function go(p, a, l) { return [p[0] + Math.cos(a * RAD) * l, p[1] + Math.sin(a * RAD) * l]; }
   function spline(P, n) {   // smooth line through [x, y, front radius, back radius]
     var o = []; for (var k = 0; k < P.length - 1; k++) for (var m = 0; m < n; m++) {
@@ -127,18 +152,20 @@
     if (alpha < 1) { var q = ghost.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.clearRect(0, 0, 900, 900); q.setTransform(2, 0, 0, 2, 450 - 2 * hx, 450 - 2 * hy); figure(q, hx, hy, P, 1); c.save(); c.globalAlpha = alpha; c.drawImage(ghost, hx - 225, hy - 225, 450, 450); c.restore(); return; }
     var la = 78, lb = 74, T = 99, hip = [0, 0], tor = P[0], bd = P[1], k;
     c.save(); c.translate(hx, hy); c.scale(SC, SC); c.globalAlpha = alpha;
-    var m1 = go(hip, tor - bd, T * .36), m2 = go(m1, tor, T * .34), ne = go(m2, tor + bd, T * .30), sh = [m2[0] + (ne[0] - m2[0]) * .6, m2[1] + (ne[1] - m2[1]) * .6];
+    var sp = [hip]; for (k = 0; k < 10; k++) sp.push(go(sp[k], tor + bd * 1.35 * ((k + .5) / 5 - 1), T / 10));   // the spine, one smooth curve
+    var m2 = sp[7], ne = sp[10], sh = [mid(sp[8], sp[9], .8, 0), mid(sp[8], sp[9], .8, 1)], low = tor - bd * 1.2;
+    function mid(a, b, u, z) { return a[z] + (b[z] - a[z]) * u; }
     function leg(o, far) {
       var kn = go(hip, P[3] + o, la), an = go(kn, P[4] + o * .7, lb); foot(c, an, P[5] + o * .6, P[4], far);
       var cu = clamp((P[4] - P[3]) / 60, -1, 1), kv = [kn[0], kn[1]];
       limb(c, [[0, 0, 17, 18], go(hip, P[3] + o, la * .5).concat([16.5, 15.5]), kv.concat([11.5, 11]), go(kn, P[4] + o * .7, lb * .33).concat([9.5, 13]), go(kn, P[4] + o * .7, lb * .7).concat([7, 8.5]), an.concat([6, 6])].map(function (q) { return [q[0], q[1], q[3], q[2]]; }), far ? FK : SK, SD, far ? SK : SL, LN);
       if (!far && Math.abs(P[4] - P[3]) < 70) { c.strokeStyle = LN; c.globalAlpha = alpha * .5; c.lineWidth = 1; var f = go(kn, P[3] - 90, 8); c.beginPath(); c.arc(kn[0], kn[1], 7, (P[3] - 120) * RAD, (P[3] - 40) * RAD); c.stroke(); c.globalAlpha = alpha; }
     }
-    function shorts(o, far) { var e = go(hip, P[3] + o, la * .47), st = go(hip, tor - bd, 21); limb(c, [st.concat([17.5, 17.5]), go(hip, tor - bd, 5).concat([19, 20]), go(hip, P[3] + o, 14).concat([19, 20.5]), e.concat([18, 18.5])].map(function (q) { return [q[0], q[1], q[3], q[2]]; }), far ? '#511527' : '#74203a', '#2c0813', '#a8465f', '#2f0c17'); }
+    function shorts(o, far) { var e = go(hip, P[3] + o, la * .47), st = go(hip, low, 21); limb(c, [st.concat([17.5, 17.5]), go(hip, low, 5).concat([19, 20]), go(hip, P[3] + o, 14).concat([19, 20.5]), e.concat([18, 18.5])].map(function (q) { return [q[0], q[1], q[3], q[2]]; }), far ? '#511527' : '#74203a', '#2c0813', '#a8465f', '#2f0c17'); }
     function arm(o, far) { var s = far ? go(sh, tor + 90, 3) : sh, el = go(s, tor + P[6] + o, 50), w = go(el, tor + P[7] + o * .5, 44); hand(c, w, tor + P[7] + o * .5 - (P[6] > 100 ? 8 : 0), far); limb(c, [s.concat([10.5, 10.5]), go(s, tor + P[6] + o, 24).concat([10, 9.8]), el.concat([7.4, 7.4]), go(el, tor + P[7] + o * .5, 16).concat([7.6, 7.6]), w.concat([4.8, 4.8])], far ? FK : SK, SD, far ? SK : SL, LN); }
     arm(P[6] > 100 ? -7 : 10, true); leg(7, true); shorts(7, true);
     // neck and head
-    var hd = tor + bd * .6 + P[2]; limb(c, [m2.concat([10, 10]), ne.concat([8.5, 8.5]), go(ne, hd, 14).concat([8, 8])], SK, SD, SL, LN);
+    var hd = tor + bd * .8 + P[2]; limb(c, [sp[8].concat([10, 10]), ne.concat([8.5, 8.5]), go(ne, hd, 14).concat([8, 8])], SK, SD, SL, LN);
     function head() {
       c.save(); var hb = go(ne, hd, -1); c.translate(hb[0], hb[1]); c.rotate((hd + 90) * RAD);
       curve(c, [[8, -6], [14, -8], [18, -12], [17.5, -16], [19.5, -18.5], [19, -21], [24, -25], [19.5, -31], [20, -37], [16, -45], [3, -50], [-12, -46], [-18, -33], [-15, -18], [-9, -8]], true); c.fillStyle = SK; c.fill(); c.strokeStyle = LN; c.lineWidth = 1.5; c.stroke();
@@ -148,7 +175,7 @@
       c.beginPath(); c.moveTo(12.5, -31); c.quadraticCurveTo(15.5, -29, 18, -31); c.moveTo(11, -36); c.lineTo(18, -36.5); c.moveTo(12.5, -15.5); c.lineTo(17.5, -16); c.stroke(); c.restore();
     }
     var up = P[6] < 100; if (!up) head();
-    limb(c, [go(hip, tor - bd, 4).concat([17, 17]), m1.concat([15.5, 17]), m2.concat([20.5, 19]), go(m2, tor + bd, T * .17).concat([16.5, 16.5]), ne.concat([7.5, 9])].map(function (q) { return [q[0], q[1], q[3], q[2]]; }), SK, SD, SL, LN);
+    limb(c, [go(hip, low, 4).concat([17, 17]), sp[2].concat([16, 17]), sp[4].concat([16, 17.2]), sp[6].concat([19, 18.6]), sp[7].concat([20.2, 19]), sp[8].concat([18.6, 18]), sp[9].concat([14, 14.5]), ne.concat([7.5, 9])].map(function (q) { return [q[0], q[1], q[3], q[2]]; }), SK, SD, SL, LN);
     if (up) head();
     leg(0, false); shorts(0, false); arm(0, false);
     c.restore();
@@ -172,19 +199,11 @@
   var STANDX = 946, FEETY = 283;
   function jumper(c, t) {
     var p = ((t - jump0) % JT + JT) % JT, s = p - IMP, X = 1146, Y = 369 + EY, j, q, P, u;
-    if (s < 0) {
-      if (p < T1) {   // on the jetty: feet stay put, hips follow from the legs
-        u = p < 1.2 ? 0 : p < 1.68 ? ease((p - 1.2) / .48) : 1; P = u < 1 ? mix(POSE.stand, POSE.ready, u) : mix(POSE.ready, POSE.push, ease((p - 1.68) / (T1 - 1.68)));
-        if (p < 1.2) { P = P.slice(); P[0] += 1.1 * Math.sin(t * 2.6); P[6] += 2 * Math.sin(t * 2.6 + 1); }
-        var rise = P[5] > 0 ? Math.sin(P[5] * RAD) * 20 * SC : 0, an = [STANDX, FEETY - 12.5 * SC - rise], hx = an[0] - (Math.cos(P[3] * RAD) * 78 + Math.cos(P[4] * RAD) * 74) * SC, hy = an[1] - (Math.sin(P[3] * RAD) * 78 + Math.sin(P[4] * RAD) * 74) * SC;
-        figure(c, hx, hy + EY, P, ease(p / .45)); jumper.h = [hx, hy]; return;
-      }
-      u = (p - T1) / FL; P = pose(AIR, u); var K0 = POSE.push, x0 = STANDX - (Math.cos(K0[3] * RAD) * 78 + Math.cos(K0[4] * RAD) * 74) * SC, y0 = FEETY - 12.5 * SC - Math.sin(K0[5] * RAD) * 20 * SC - (Math.sin(K0[3] * RAD) * 78 + Math.sin(K0[4] * RAD) * 74) * SC, dy = 366 - y0, b = 190;
-      figure(c, x0 + (X + 8 - x0) * u, EY + y0 + (dy + b) * u * u - b * u, P, 1); return;
-    }
+    P = poseAt(p); if (p < 1.1) { var br = 1 - ease((p - .7) / .4); P[0] += .9 * br * Math.sin(t * 2.4); P[1] += .8 * br * Math.sin(t * 2.4 + .6); P[6] += 1.8 * br * Math.sin(t * 2.4 + 1.2); P[7] += 2.4 * br * Math.sin(t * 2.4 + 1.6); }
+    var hp = hipAt(p, P); if (s < 0) { figure(c, hp[0], hp[1] + EY, P, ease(p / .45)); return; }
     c.strokeStyle = '#fff'; for (j = 0; j < 4; j++) { q = s - j * .28; if (q > 0 && q < 2.4) { c.globalAlpha = .6 * (1 - q / 2.4); c.lineWidth = 1.6; c.beginPath(); c.ellipse(X, WL - 5, 50 + 105 * q, 3 + 4 * q, 0, 0, TAU); c.stroke(); } }
     c.globalAlpha = 1;
-    P = pose(WET, s); var hipy = 366 + 128 * (1 - Math.exp(-3.1 * s)) + 5 * Math.max(0, s - 1.2), hx1 = X + 8 + 10 * ease(s / 1), fade = 1 - ease((s - 2.0) / .9);
+    var hipy = hp[1], hx1 = hp[0], fade = 1 - ease((s - 2.0) / .9);
     var low = Math.max(hipy + 20, hipy + SC * (92 * Math.max(0, Math.sin(P[0] * RAD)) + 46 * Math.max(0, Math.sin((P[0] + P[2]) * RAD)))) + 6 + EY;
     cavity(c, X - 4 - 16 * ease((s - .2) / .5), s, low, false);
     // splash behind the body
@@ -273,7 +292,7 @@
     });
     draw.done = true;
   }
-  function frame(now) { if (!on || !seen) { last = 0; return; } window.requestAnimationFrame(frame); if (last && now - last < 24) return; clock += last ? Math.min(.06, (now - last) / 1000) : 0; last = now; var a = performance.now(); draw(clock); cost += ((performance.now() - a) - cost) * .05; if (cost > 17) lite = true; }
+  function frame(now) { if (!on || !seen) { last = 0; return; } window.requestAnimationFrame(frame); if (last && now - last < (lite ? 24 : 12)) return; clock += last ? Math.min(.06, (now - last) / 1000) : 0; last = now; var a = performance.now(); draw(clock); cost += ((performance.now() - a) - cost) * .05; if (cost > 17) lite = true; }
   function play(v) { on = v; btn.textContent = v ? 'Pause' : 'Play'; btn.setAttribute('aria-label', v ? 'Pause the animation' : 'Play the animation'); if (v) { can.style.display = 'block'; last = 0; window.requestAnimationFrame(frame); } }
   function trigger(kind) {
     if (!on) return;
