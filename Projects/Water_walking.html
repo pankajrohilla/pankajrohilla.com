@@ -177,6 +177,89 @@
       .writing-sidebar iframe { max-width: 100%; }
     }
     /* ---------- end Phone layout ---------- */
+    /* ---------- Article: text and pictures share one 600 px column ---------- */
+    .article { max-width: 600px; }
+    .article p { line-height: 1.5; margin: 0 0 0.75em; }
+    .article h1 { font-size: 1.5rem; line-height: 28px; margin: 0 0 0.5rem; }
+    .article h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.8rem 0 0.6em; }
+    .article .deck { color: #5a5a5a; margin-bottom: 1.1rem; }
+    .article .opening::first-letter { float: left; font-size: 2.95em; line-height: 0.83; padding: 0.06em 0.1em 0 0; margin-bottom: -0.05em; color: #800020; }
+    .article figure { position: relative; margin: 2rem 0; }
+    .article figcaption, .article .note { margin: 0.6em 0 0; font-size: 12px; line-height: 1.45; color: #5a5a5a; }
+    .article .ct { font-weight: 700; margin: 0 0 0.6rem; }
+    .cutfig canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #f2b632; }
+    .cut-btn { position: absolute; right: 10px; top: 10px; padding: 0.25rem 0.7rem; font: 12px 'Libre Baskerville', Georgia, serif; color: #2a211c; background: rgba(255,252,244,0.9); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+    /* opening picture */
+    .hero { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #f3ead9; }
+    .hero > * { position: absolute; will-change: transform; }
+    .hero img { max-width: none; height: auto; filter: drop-shadow(3px 5px 4px rgba(30,18,10,0.35)); }
+    .hero .sun { width: 58%; aspect-ratio: 1; border-radius: 50%; background: #f0b9a0; left: 24%; top: 9%; }
+    .hero .dots { inset: -20%; background: radial-gradient(rgba(200,110,60,0.35) 28%, transparent 30%) 0 0 / 11px 11px; -webkit-mask: linear-gradient(transparent 45%, #000); mask: linear-gradient(transparent 45%, #000); }
+    /* sticky scenes */
+    .stick { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 8px; }
+    .stick::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 34px; background: linear-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
+    .step { min-height: 42vh; padding-top: 40px; }
+    .step .tx { position: sticky; top: calc(var(--sh, 300px) + 40px); padding-bottom: 24px; opacity: 0; transition: opacity 0.25s; }
+    .step.on .tx { opacity: 1; }
+    .step:last-child { min-height: 24vh; }
+    .dive canvas { display: block; width: 100%; height: min(60vh, 540px); }
+    .dive .step { min-height: 62vh; } .dive .step:nth-child(4) { min-height: 100vh; } .dive .step:last-child { min-height: 48vh; }
+    .roto .parts { aspect-ratio: 895 / 215; margin: 14px 0; }
+    .roto .parts svg, .roto .parts img { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
+    .roto .part { transition: opacity 0.35s, transform 0.12s linear; transform-box: fill-box; transform-origin: 100% 50%; }
+    /* charts */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+    .article button { font-family: 'Libre Baskerville', Georgia, serif; }
+    .tabs button, .race button, .guess button { font-size: 13px; line-height: 1.3; padding: 0 14px; min-height: 40px; color: #1d1713; background: #fff; border: 1px solid #b9b2aa; border-radius: 6px; cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: #800020; border-color: #800020; color: #fff; }
+    .article button:focus-visible, .guess input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .row { display: grid; grid-template-columns: 8.6rem 1fr; align-items: center; gap: 0 10px; margin: 0 0 9px; font-size: 13px; }
+    .row b { font-weight: 400; } .row.ours b { font-weight: 700; }
+    .row .track { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 6.4rem; }
+    .row .bar { flex: none; height: 20px; min-width: 1px; background: #a39b92; transform-origin: 0 50%; transition: width 0.6s; }
+    .row.ours .bar { background: #800020; }
+    .row .val { white-space: nowrap; }
+    .grow .bar { transform: scaleX(0); transition: transform 0.9s, width 0.6s; } .grow.in .bar { transform: none; }
+    .row[hidden] { display: none; }
+    .race .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .race .two > div { background: #f7f5f2; padding: 14px; }
+    .race h3, .people h3 { font-size: 14px; margin: 0 0 10px; }
+    .race button { width: 100%; background: #800020; border-color: #800020; color: #fff; } .race button:disabled { background: #cbbfc2; border-color: #cbbfc2; color: #4b3a3f; cursor: default; }
+    .race .do-0 { width: auto; margin-top: 10px; background: #fff; color: #1d1713; border-color: #b9b2aa; }
+    .dots10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 12px 0; } .dots10 i { aspect-ratio: 1; border-radius: 50%; background: #ddd6cd; } .dots10 i.on { background: #f2b632; box-shadow: 0 0 0 2px #d6771c; }
+    .race output { display: block; font-size: 12px; line-height: 1.45; min-height: 4.4em; }
+    .guess { background: #f7f5f2; padding: 16px; }
+    .guess label { display: block; }
+    .scale { position: relative; height: 46px; } .scale input { position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; margin: 0; accent-color: #800020; cursor: pointer; }
+    .ends { display: flex; justify-content: space-between; font-size: 12px; color: #5a5a5a; margin-bottom: 12px; }
+    .guess output { font-weight: 700; } .guess .msg { font-weight: 700; margin: 12px 0; }
+    .guess button { background: #800020; border-color: #800020; color: #fff; }
+    .pain div { display: grid; grid-template-columns: 9.4rem 1fr; gap: 10px; align-items: center; font-size: 13px; line-height: 1.3; margin-bottom: 8px; }
+    .pain .ax { position: relative; height: 28px; background: linear-gradient(#c9c2ba, #c9c2ba) 0 50% / 100% 1px no-repeat; }
+    .pain .sd { position: absolute; top: 12px; height: 4px; background: rgba(120,110,100,0.4); left: calc((var(--m) - var(--s)) * 10%); width: calc(var(--s) * 20%); }
+    .pain .pt { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6d655d; left: 0; transition: left 0.9s; } .pain.in .pt { left: calc(var(--m) * 10%); }
+    .pain .hot .pt { background: #800020; } .pain .hot { font-weight: 700; }
+    .pain em { position: absolute; top: 5px; font-style: normal; font-weight: 400; left: calc((var(--m) + var(--s)) * 10% + 8px); }
+    .people .grp { margin-bottom: 14px; } .people h3 { margin: 0 0 6px; } .people h3 span { font-weight: 400; }
+    .heads { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; max-width: 460px; } .heads i { aspect-ratio: 0.62; background: #ddd6cd; clip-path: path('M0 0'); clip-path: polygon(50% 0, 72% 6%, 76% 20%, 68% 34%, 92% 42%, 100% 60%, 92% 100%, 8% 100%, 0 60%, 8% 42%, 32% 34%, 24% 20%, 28% 6%); transition: background 0.3s; } .heads i.on { background: #800020; }
+    .days .row .track { padding-right: 7.4rem; }
+    .papers { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.4rem; margin: 2.8rem 0 1rem; }
+    .papers h2 { margin: 0 0 0.8rem; font-size: 1.1rem; } .papers p { margin-bottom: 0.9rem; } .papers small { font-size: 12px; color: #444; line-height: 1.45; display: block; }
+    @media (max-width: 480px) { .row { grid-template-columns: 6.9rem 1fr; } .row .track { padding-right: 5.9rem; } .days .row .track { padding-right: 8.2rem; } .pain div { grid-template-columns: 7.4rem 1fr; } .race .two { grid-template-columns: 1fr; } .race output { min-height: 0; } .guess { padding: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .article * { transition: none !important; } }
+    /* water walking */
+    .hero { background: #8cc6cc; } .hero canvas { inset: 0; width: 100%; height: 100%; display: block; }
+    .tricks canvas, .wires canvas, .loss canvas, .press canvas { display: block; width: 100%; } .tricks canvas { height: min(48vh, 380px, 82vw); } .wires canvas, .loss canvas, .press canvas { height: auto; }
+    .tricks .step { min-height: 58vh; } .tricks .step:first-of-type { min-height: 44vh; } .tricks .step:last-child { min-height: 48vh; }
+    .read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 12px 0 0; min-height: 2.4rem; } .read .big { font-size: 1.7rem; font-weight: 700; color: #800020; } .read .sub { font-size: 13px; font-weight: 700; } .wires .note, .loss .note, .press .note { min-height: 3em; }
+    .fire { font-size: 14px; font-weight: 700; min-height: 44px; min-width: 130px; padding: 0 22px; margin-top: 12px; border: 0; border-radius: 6px; background: #800020; color: #fff; cursor: pointer; } .fire:hover { background: #5a0016; }
+    .ctl { margin-top: 14px; } .ctl label { font-size: 13px; font-weight: 700; } .ctl output { color: #800020; } .ctl input { display: block; width: 100%; height: 34px; margin: 0; accent-color: #800020; cursor: pointer; } .ctl input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .laser img, .sem img { display: block; width: min(100%, 420px); height: auto; margin: 0 auto; }
+    .sem img { width: min(100%, 340px); }
+    .dots { display: grid; grid-template-columns: repeat(28, 1fr); gap: 6px; } .dots i { aspect-ratio: 1; border-radius: 50%; background: #cfc8c0; } .dots .a { background: #800020; } .dots .b { background: #d99aa6; } .key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 13px; margin: 12px 0 0; } .key span::before { content: ''; display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #cfc8c0; margin-right: 7px; } .key .a::before { background: #800020; } .key .b::before { background: #d99aa6; }
+    .range .row { grid-template-columns: 13rem 1fr; } .range .bar { margin-left: var(--a); width: var(--w); } .range .row .track { padding-right: 4.6rem; }
+    .comic { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .comic img { display: block; width: 100%; height: auto; }
+    @media (max-width: 480px) { .range .row { grid-template-columns: 9.4rem 1fr; } .range .row .track { padding-right: 3.8rem; } .comic { grid-template-columns: 1fr; } .dots { grid-template-columns: repeat(14, 1fr); } }
   </style>
 </head>
 <body>
@@ -200,41 +283,69 @@
    </nav>
 
     <!-- Center: Bio text -->
-	<aside class="writing-sidebar">
-	   
-	  <h3> <img src="PNAS.jpg" alt="Example Image" width="100" /> </h3>
-	  
-	  <h2>Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture</h2>  
-		  
- 	 <p>Victor M. Ortega-Jimenez, Tien Yee,  <span class="highlight"><em>Pankaj Rohilla</em></span>, Benjamin Seleb, Jake Belair, and Saad Bhamla</p>
-	 
-	 <p>Flamingos feature one of the most sophisticated filter-feeding systems among birds, characterized by upside-down feeding, comb-like lamellae, and a piston-like tongue. However, the hydrodynamic functions of their L-shaped chattering beak, S-curved neck, and distinct behaviors such as stomping and feeding against the flow remain a mystery. Combining live flamingo experiments with live brine shrimp and passive particles, bioinspired physical models, and 3D CFD simulations, we show that flamingos generate self-induced vortical traps using their heads, beaks, and feet to capture agile planktonic prey in harsh fluid environments. When retracting their heads rapidly (~40 cm/s), flamingos generate tornado-like vortices that stir up and upwell bottom sediments and live shrimp aided by their L-shaped beak. Remarkably, they also induce directional flows (~7 cm/s) through asymmetric beak chattering underwater (~12 Hz). Their morphing feet create horizontal eddies during stomping, lifting, and concentrating sediments and brine shrimp, while trapping fast-swimming invertebrates, as confirmed by using a 3D-printed morphing foot model. During interfacial skimming, flamingos produce a vortical recirculation zone at the beak’s tip, aiding in prey capture. Experiments using a flamingo-inspired particle collection system indicate that beak chattering improves capture rates by ~7×. These findings offer design principles for bioinspired particle collection systems that may be applied to remove pollutants and harmful microorganisms from water bodies. </p>
-	 
-	  <p> Read the paper <a href="flamingo_paper.pdf">here</a>.</p>
-	 
-	 <h3 style="margin-bottom: 0rem;">Media </h3>
-	 
-	 <p> 
-	<a href="https://greekreporter.com/2025/05/14/flamingos-water-tornadoes-capture-prey/" target="_blank">
-	   <img src="Greek_rep.jpg" alt="Example Image" width="100" />  <a href="https://www.sciencedaily.com/releases/2025/05/250512172601.htm" target="_blank">
-	   <img src="sd-logo.png" alt="Example Image" width="100" />
-	 </a> 
-	 </p>
-	 
-	 
-	 <h3>Comics </h3>
-	 
-	 <div class="image-pair">
-	   <img src="flamingos_comic_p1.png" alt="Flamingo p1" />
-	   <img src="flamingos_comic_p2.png" alt="Flamingo p2" />
-	 </div>
-	   
-	  <!-- Continue similarly for earlier years… -->
-	</aside>
-	
-    
+	<aside class="writing-sidebar"><article class="article">
+	  <h1>The insect that steps into its own wake</h1>
+	  <p class="deck">A water walker the size of a sesame seed kicks up tiny whirlpools, then uses them for a second push.</p>
 
-  
+	  <figure class="open"><div class="hero" role="img" aria-label="Illustration of a pond from above. A tiny brown insect walks across the water, leaving pairs of small whirlpools, beside a much larger water strider, duckweed and a minnow below"><canvas></canvas></div><figcaption>A tiny <em>Microvelia</em> below a common water strider, drawn to about the same scale.</figcaption></figure>
 
+	  <p class="opening">Look closely at the edge of a quiet pond and you may see specks darting about on the water. They are <em>Microvelia</em>, insects just 2 to 3 millimeters long. At a sprint they cover about 50 body lengths a second. A person that quick would be doing 190 miles an hour.</p>
+	  <p>Big water striders row, sweeping a pair of long legs like oars. <em>Microvelia</em> doesn&rsquo;t. It walks on water the way an ant walks on land. We filmed it at up to 2,000 frames a second to find out how that could possibly be so fast.</p>
+
+	  <h2>Feet that can&rsquo;t get wet</h2>
+	  <p>Only the last segment of each leg, the tarsus, touches the water. Under a microscope it looks like a bottle brush. It carries about 15,000 hairs on every square millimeter. Your scalp has about two.</p>
+	  <figure class="sem"><img src="waterwalk/tarsus.webp" width="400" height="400" loading="lazy" alt="Electron microscope image of a Microvelia tarsus covered in dense, slanted hairs, with a smooth curved claw emerging before the hairy tip"><figcaption>A <em>Microvelia</em> tarsus under an electron microscope. The smooth, curved hook near the bottom is a claw. Rohilla and colleagues, manuscript in revision.</figcaption></figure>
+	  <p>The hairs repel water, and they stand so close together that water can&rsquo;t squeeze in between. It rests on their tips instead, with a cushion of air trapped underneath. So the foot is hardly touching water at all. It is standing mostly on air.</p>
+	  <p>Look at the claw, too. On most insects, claws stick out at the very end of the foot. Here it sits a little way back, and the hairy tip reaches past it. That probably helps keep a sharp point from poking through the surface.</p>
+	  <p>Is it the hair that matters, or just a waxy coating? In 2004, two scientists pressed a leg from a larger water strider into water, next to a smooth fake leg with a water-repelling coat. Push down and see.</p>
+	  <figure class="press"><canvas role="img" aria-label="End-on view of two legs pressed into water. The smooth waxy leg breaks through early, while the hairy one makes a deep dent and keeps floating"></canvas>
+	    <div class="ctl"><label>Push on each leg: <output></output><input type="range" min="0.5" max="16" step="0.5" value="1"></label></div><p class="note" aria-live="polite"></p><figcaption>Not to scale. A body weight is that of the whole strider. Its hairy leg held about 15, the smooth one about 2. Measured by <a href="https://doi.org/10.1038/432036a" target="_blank" rel="noopener noreferrer">Gao and Jiang, 2004</a>. We haven&rsquo;t repeated this test with <em>Microvelia</em>.</figcaption></figure>
+	  <p>That raises a puzzle. If water can&rsquo;t grip the foot, how does the foot push on water? It doesn&rsquo;t need a grip. The foot presses a dent into the surface, and as the leg sweeps back, the dent moves with it and shoves the water like the blade of a paddle. Then the foot lifts off clean and dry, ready for the next step.</p>
+
+	  <h2>One step, used twice</h2>
+	  <section class="tricks"><div class="stick"><canvas role="img" aria-label="Close-up of a Microvelia walking on water, seen from above, with only its tarsi touching the surface and its hind tarsi sweeping through whirlpools made by its middle tarsi"></canvas></div>
+	    <div class="step"><div class="tx"><p>It moves three legs at a time: front and hind on one side, middle on the other. Three tarsi push while the other three swing forward. Ants and cockroaches walk like this too. The shadows show which parts of the legs are up in the air.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The push.</strong> The middle legs do most of the work. Each tarsus sweeps back across the water and leaves two little whirlpools, one at each end, spinning in opposite directions.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The step.</strong> A wake is usually wasted energy. But a few thousandths of a second later, the hind tarsus sweeps in between those two whirlpools. It spins them up again and gets something firmer to push against.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The miss.</strong> It doesn&rsquo;t always work. If the insect is turning, rocking or going very fast, the hind tarsus lands in the wrong place, and the whirlpools just fade away.</p><p class="note">Illustrations based on our films, slowed down about 80 times. Rohilla and colleagues, manuscript in revision.</p></div></div>
+	  </section>
+	  <p>Jellyfish and fruit flies also catch their own whirlpools, but underwater or in the air. As far as we know, this is the first time anyone has seen it done on the surface of water.</p>
+
+	  <figure class="laser"><img src="waterwalk/vortices.webp" width="802" height="785" loading="lazy" alt="Measured water motion around a Microvelia, with pairs of red and blue patches where its feet have pushed"><figcaption>What we measured. We sprinkled the water with specks of plastic, lit them with a laser and tracked them. Red and blue mark water spinning in opposite directions. The insect is drawn in. Image from our <a href="https://doi.org/10.1101/2024.06.17.599397" target="_blank" rel="noopener noreferrer">preprint</a>.</figcaption></figure>
+
+	  <h2>How often does it work?</h2>
+	  <p>We followed 56 moments when a hind foot could have met a pair of whirlpools.</p>
+	  <figure><div class="dots" role="img" aria-label="56 dots: 39 spun up, 8 missed, 9 broken up"><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i class="a"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i><i class="b"></i></div><p class="key"><span class="a">Spun up again, 70%</span><span>Missed, 14%</span><span class="b">Broken up, 16%</span></p><figcaption>Seven insects. Rohilla and colleagues, manuscript in revision.</figcaption></figure>
+	  <p>Does it help? We can&rsquo;t put a scale under an insect&rsquo;s foot, so we simulated one skimming the surface. Catching the whirlpool raised its peak push by about 12 percent.</p>
+	  <figure class="range grow"><div class="row "><b>On its own</b><div class="track"><span class="bar" style="--a:0%;--w:82.5%"></span><span class="val">0.33</span></div></div><div class="row ours"><b>Catching a whirlpool</b><div class="track"><span class="bar" style="--a:0%;--w:92.5%"></span><span class="val">0.37</span></div></div><figcaption>Peak push of a simulated foot (thrust coefficient, a number without units). The simulation is flat and simplified, so the size of the gain in a real insect may differ. Rohilla and colleagues, manuscript in revision.</figcaption></figure>
+
+	  <h2>It&rsquo;s all in the timing</h2>
+	  <p>You can&rsquo;t ask an insect to step a little later. So we built two robotic arms. Each one ends in a thin copper wire that lies on the water like a tarsus. Then we changed when the second arm starts. Try it.</p>
+	  <figure class="wires"><canvas role="img" aria-label="Two robotic arms from above, each sweeping a thin copper wire across water. The first leaves a whirlpool at each end of its wire, and the second follows after a delay"></canvas>
+	    <div class="ctl"><label>Second arm touches down <output></output> the first lifts off<input type="range" min="-40" max="60" step="4" value="-20"></label></div><button class="fire" type="button">Sweep</button>
+	    <div class="read"><span class="big"></span></div><p class="note" aria-live="polite"></p><figcaption>The arms, wires and paths are traced from our model and slowed down 17 times. Each sweep lasts a little under a tenth of a second. An insect&rsquo;s steps are much quicker: it mostly catches its whirlpools when the gap is under 8 milliseconds. Rohilla and colleagues, manuscript in revision.</figcaption></figure>
+
+	  <h2>What if it loses a foot?</h2>
+	  <p>Life on the surface is risky, with fish below and birds above. In the wild, we found <em>Microvelia</em> with parts of their legs missing. After their last molt they can&rsquo;t grow them back. So how do they manage? We removed tarsi from insects that had been chilled until they stopped moving, then watched them walk. Pick which ones are gone.</p>
+	  <figure class="loss"><div class="tabs"><button type="button" data-v="0">None</button><button type="button" data-v="1">Both front</button><button type="button" data-v="2">Both middle</button><button type="button" data-v="3">Both hind</button><button type="button" data-v="4">Middle and hind, same side</button><button type="button" data-v="5">Opposite sides</button><button type="button" data-v="6">Opposite sides, a day later</button></div><canvas role="img" aria-label="A Microvelia walking on water from above, with a line showing its path"></canvas>
+	    <div class="read"><span class="big"></span><span class="sub"></span></div><p class="note" aria-live="polite"></p><figcaption>Four tenths of a second at top speed, slowed down about 12 times. The insect is drawn about three times too big for the path. Orange rings mark missing tarsi. Three insects were tested for each case unless noted. <a href="https://doi.org/10.1093/icb/icae077" target="_blank" rel="noopener noreferrer">O&rsquo;Neil and colleagues, 2024</a>.</figcaption></figure>
+	  <p>So each pair has a job. The front tarsi balance, the middle ones drive and the hind ones steer. What surprised us most was the recovery. With tarsi missing on opposite sides, the insects fell apart at first. By the next day, they were walking with their old rhythm.</p>
+
+	  <h2>One walk for everywhere</h2>
+	  <p>A pond isn&rsquo;t just water. It is cluttered with leaves, mud and floating duckweed. The long-legged striders are stuck on the surface, but <em>Microvelia</em> strolls from water to land without changing its step. In our films it reached about 15 centimeters a second on water and 10 on dry foam. A sister study by our lab followed it over duckweed as well (<a href="https://doi.org/10.1101/2024.04.02.587757" target="_blank" rel="noopener noreferrer">O&rsquo;Neil and colleagues, 2024</a>).</p>
+
+	  <h2>What we still need to learn</h2>
+	  <p>The boost happens at the foot. We don&rsquo;t know yet whether it makes the whole insect faster or saves it energy. We also want to see whether the young, which are even smaller, can do it.</p>
+	  <p>Tiny robots could one day skate over ponds and seas to check on pollution. <em>Microvelia</em> offers them two lessons: use one simple walk for every surface, and don&rsquo;t waste your wake. Being able to lose a foot and carry on wouldn&rsquo;t hurt either.</p>
+
+	  <h2>The comic</h2>
+	  <figure><div class="comic"><a href="waterwalk/comic_1.webp" target="_blank"><img src="waterwalk/comic_1.webp" width="750" height="965" loading="lazy" alt="Comic page 1, Microvelia the tiny vortex bender: Mikey the Microvelia crosses water, duckweed and land with a tripod walk, and each leg has its own job"></a><a href="waterwalk/comic_2.webp" target="_blank"><img src="waterwalk/comic_2.webp" width="750" height="965" loading="lazy" alt="Comic page 2: hind legs step into whirlpools made by the middle legs, and scientists design small robots inspired by the insect"></a></div><figcaption>&ldquo;Microvelia: The Tiny Vortex Bender,&rdquo; a comic by Jason Lyon with the Bhamla Lab. Select a page to enlarge it.</figcaption></figure>
+
+	  <div class="papers"><h2>The papers</h2>
+	    <p>Interfacial vortex recapture in tiny water skaters<small>Pankaj Rohilla, Johnathan N. O&rsquo;Neil, Paras Singh, Daehyun Choi, Chandan Bose and Saad Bhamla. Manuscript in revision, so its numbers may still change. An earlier version is on <a href="https://doi.org/10.1101/2024.06.17.599397" target="_blank" rel="noopener noreferrer">bioRxiv</a>.</small></p>
+	    <p><a href="https://doi.org/10.1093/icb/icae077" target="_blank" rel="noopener noreferrer">Limb loss and specialized leg dynamics in tiny water-walking insects</a><small>Johnathan N. O&rsquo;Neil, Kai Lauren Yung, Gaetano Difini, Pankaj Rohilla and Saad Bhamla. <em>Integrative and Comparative Biology</em> <strong>64</strong>, 1034&ndash;1043 (2024)</small></p>
+	    <p><small>Funding: National Institutes of Health (R35GM142588), National Science Foundation (CAREER IOS-1941933, PHY-2310691), the GT UCEM and Herbert P. Haley fellowships, and an Eckert Postdoctoral Fellowship at Georgia Tech. The large strider, minnow and duckweed were drawn with AI. <em>Microvelia</em> is drawn from our photographs, and its steps follow our data. The authors declared no competing interests.</small></p></div>
+	</article></aside>
+  <script src="waterwalk/story.js" defer></script>
 </body>
 </html>
