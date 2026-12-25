@@ -7,9 +7,9 @@
 (function () {
   'use strict';
   var strip = document.querySelector('.epo'); if (!strip || !window.requestAnimationFrame) return;
-  var W = 676, H = 880, TAU = Math.PI * 2, base = 'Projects/epo/', PER = 17, T0 = 1.7, GAP = .4, N = 10, WIDE = 2186;
+  var W = 676, H = 880, TAU = Math.PI * 2, base = 'Projects/epo/', PER = 17, T0 = 1.7, GAP = .4, N = 10, WIDE = 2630;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var files = ['arm', 'hand', 'pathway3'], A = {}, left = files.length, seed = 23;
+  var files = ['arm', 'hand', 'pathway4'], A = {}, left = files.length, seed = 23;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
@@ -83,7 +83,7 @@ chip(c, t < 1.4 ? 'Needles go in' : t < 6.1 ? 'Electric pulses' : 'mRNA is in th
   /* ---------- 3. one cell, magnified: everything in the cell's own frame, shifted right by CX ---------- */
   function bez(p, u) { var v = 1 - u; return [v * v * v * p[0] + 3 * v * v * u * p[2] + 3 * v * u * u * p[4] + u * u * u * p[6], v * v * v * p[1] + 3 * v * v * u * p[3] + 3 * v * u * u * p[5] + u * u * u * p[7]]; }
   function track(segs) { var P = [], L = [0], i, j; segs.forEach(function (s) { for (j = P.length ? 1 : 0; j <= 40; j++) P.push(bez(s, j / 40)); }); for (i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1])); var T = L[L.length - 1]; return function (u, off) { var s = clamp(u, 0, 1) * T, i = 1; while (i < L.length - 1 && L[i] < s) i++; var k = (s - L[i - 1]) / (L[i] - L[i - 1] || 1), a = P[i - 1], b = P[i], n = L[i] - L[i - 1] || 1; return [mix(a[0], b[0], k) - (b[1] - a[1]) / n * (off || 0), mix(a[1], b[1], k) + (b[0] - a[0]) / n * (off || 0)]; }; }
-  var CX = 700, skinOf = track([[70, 960, 10, 760, 0, 480, 90, 350], [90, 350, 140, 285, 250, 275, 340, 275], [340, 275, 470, 275, 560, 285, 620, 380], [620, 380, 680, 480, 670, 760, 610, 960]]);
+  var CX = 880, skinOf = track([[70, 960, 10, 760, 0, 480, 90, 350], [90, 350, 140, 285, 250, 275, 340, 275], [340, 275, 470, 275, 560, 285, 620, 380], [620, 380, 680, 480, 670, 760, 610, 960]]);
   var LONG = 0, RIM = [], PORE = [], EXIT;
   function rim() {   // the membrane as evenly spaced sites, and where the pores and the exit sit on it
     var i, a, b, n = 400; for (i = 0, a = skinOf(0); i < n; i++) { b = skinOf((i + 1) / n); LONG += Math.hypot(b[0] - a[0], b[1] - a[1]); a = b; }
@@ -133,7 +133,7 @@ chip(c, t < 1.4 ? 'Needles go in' : t < 6.1 ? 'Electric pulses' : 'mRNA is in th
   /* ---------- 4. blood and marrow, marrow first, then the vessel that carries the new cells away; shifted right by MX ---------- */
   var vessel = track([[330, 1010, 350, 850, 470, 760, 520, 560], [520, 560, 565, 380, 560, 180, 600, -90]]);
   var grow = track([[205, 235, 170, 330, 215, 420, 190, 520], [190, 520, 175, 620, 185, 715, 290, 728], [290, 728, 400, 735, 455, 690, 505, 560], [505, 560, 550, 380, 545, 180, 585, -90]]);
-  var MX = 1510;
+  var MX = 1930;
   function put(p) { return [MX + p[0], p[1]]; }
   var arrive;
   var disc = [];
@@ -161,16 +161,16 @@ chip(c, t < 1.4 ? 'Needles go in' : t < 6.1 ? 'Electric pulses' : 'mRNA is in th
       if (!i && t > GO - .4) { c.globalAlpha = life * ease((t - GO + .4) / .3); c.strokeStyle = '#fffbe9'; c.lineWidth = 5; c.beginPath(); c.arc(x, y, g < .3 ? 47 : mix(45, 36, ease((u - .05) / .2)), 0, TAU); c.stroke(); } c.globalAlpha = 1;
     }
     S.run.forEach(function (r) { for (var j = 0; j < 3; j++) { var u = (t - r.v - .95 - j * .17) / 2.7; if (u <= 0 || u >= 1) continue; var p = arrive(u, 7 * (j - 1) * Math.min(1, u * 6)); c.globalAlpha = Math.min(1, u * 14, (1 - u) * 9); epo(c, p[0], p[1], .8, j); c.globalAlpha = 1; } });
-    var e = ease((t - 8.7) / .4) * (1 - ease((t - 11.6) / .5)); if (e > 0) { c.globalAlpha = e; note(c, 'EPO', 1364, 262); c.globalAlpha = 1; }
-chip(c, t < 10.6 ? 'EPO travels in blood' : t < GO - .3 ? 'EPO reaches marrow' : ['Erythroid progenitor', 'Erythroblast', 'Reticulocyte', t < 15.2 ? 'Red blood cell' : 'More red blood cells'][t < GO ? 0 : S.hero], 1868, ease((t - 8.9) / .4) * (1 - ease((t - PER + .8) / .5)));
+    var e = ease((t - 8.7) / .4) * (1 - ease((t - 11.6) / .5)); if (e > 0) { c.globalAlpha = e; note(c, 'EPO', 1662, 250); c.globalAlpha = 1; }
+chip(c, t < 10.6 ? 'EPO travels in blood' : t < GO - .3 ? 'EPO reaches marrow' : ['Erythroid progenitor', 'Erythroblast', 'Reticulocyte', t < 15.2 ? 'Red blood cell' : 'More red blood cells'][t < GO ? 0 : S.hero], 2288, ease((t - 8.9) / .4) * (1 - ease((t - PER + .8) / .5)));
   }
 
   /* ---------- the continuous scene ---------- */
   function pPath(c, t, S) {
-    var vw = c.view, x; if (vw < WIDE - 2) { var K = [[0, 400], [2.1, 400], [2.9, 1060], [8.5, 1060], [9.7, 1740], [PER - .7, 1740], [PER, 400]]; for (var i = 1; i < K.length && t > K[i][0]; i++); x = clamp(mix(K[i - 1][1], K[i][1], ease((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))) - vw / 2, 0, WIDE - vw); c.translate(-x, 0); }
-    c.drawImage(A.pathway3, 0, 0, Math.max(WIDE, c.view) + 2, H + 2);
+    var vw = c.view, x; if (vw < WIDE - 2) { var K = [[0, 400], [2.1, 400], [2.9, 1220], [8.5, 1220], [9.7, 2155], [PER - .7, 2155], [PER, 400]]; for (var i = 1; i < K.length && t > K[i][0]; i++); x = clamp(mix(K[i - 1][1], K[i][1], ease((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))) - vw / 2, 0, WIDE - vw); c.translate(-x, 0); }
+    c.drawImage(A.pathway4, 0, 0, Math.max(WIDE, c.view) + 2, H + 2);
     var z = ease((t - 1.9) / .6) * (1 - ease((t - PER + .8) / .5));   // zoom from one small cell to the large one
-    if (z > 0) { c.save(); c.globalAlpha = z; var g = c.createLinearGradient(440, 0, 800, 0); g.addColorStop(0, 'rgba(255,255,255,.62)'); g.addColorStop(1, 'rgba(214,202,248,.42)'); c.fillStyle = g; c.beginPath(); c.moveTo(424, 505); c.lineTo(CX + 130, 316); c.lineTo(CX + 30, 860); c.lineTo(424, 616); c.closePath(); c.fill(); c.strokeStyle = 'rgba(58,40,110,.75)'; c.lineWidth = 3.4; c.setLineDash([13, 9]); c.beginPath(); c.moveTo(424, 505); c.lineTo(CX + 130, 316); c.moveTo(424, 616); c.lineTo(CX + 30, 860); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(418, 560, 62, 0, TAU); c.stroke(); c.restore(); }
+    if (z > 0) { c.save(); c.globalAlpha = z; var g = c.createLinearGradient(440, 0, CX + 100, 0); g.addColorStop(0, 'rgba(255,255,255,.62)'); g.addColorStop(1, 'rgba(214,202,248,.42)'); c.fillStyle = g; c.beginPath(); c.moveTo(424, 505); c.lineTo(CX + 130, 316); c.lineTo(CX + 30, 860); c.lineTo(424, 616); c.closePath(); c.fill(); c.strokeStyle = 'rgba(58,40,110,.75)'; c.lineWidth = 3.4; c.setLineDash([13, 9]); c.beginPath(); c.moveTo(424, 505); c.lineTo(CX + 130, 316); c.moveTo(424, 616); c.lineTo(CX + 30, 860); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(418, 560, 62, 0, TAU); c.stroke(); c.restore(); }
     pCell(c, t, S.cell); pSkin(c, t, S.skin); pMarrow(c, t, S);
   }
 
@@ -188,13 +188,13 @@ chip(c, t < 10.6 ? 'EPO travels in blood' : t < GO - .3 ? 'EPO reaches marrow' :
   function play(v) { on = v; btn.textContent = v ? 'Pause' : 'Play'; btn.setAttribute('aria-label', v ? 'Pause the electroporation animations' : 'Play the electroporation animations'); if (v) { show(); last = 0; window.requestAnimationFrame(frame); } }
   function start() {
     var i, dots = [], blood = [], x, y; discs(); rim();
-    arrive = track([[CX + EXIT.x, EXIT.y, CX + EXIT.x + 55, EXIT.y, 1474, 590, 1476, 490], [1476, 490, 1478, 330, 1462, 128, 1570, 122], [1570, 122, 1650, 118, 1700, 170, 1715, 255]]);
+    arrive = track([[CX + EXIT.x, EXIT.y, CX + EXIT.x + 55, EXIT.y, 1762, 590, 1764, 490], [1764, 490, 1766, 330, 1750, 128, 1990, 122], [1990, 122, 2070, 118, 2120, 170, 2135, 255]]);
     for (i = 0; i < 26; i++) dots.push([110 + rnd() * 460, 400 + rnd() * 420, 3 + rnd() * 6, .3 + rnd() * .3]);
     for (i = 0; i < 28; i++) blood.push([((i < 7 ? i / 7 : (i - 7) / 21 + .03) + rnd() * .03) % 1, ((i * 37 % 5) - 2) * 19 + (rnd() - .5) * 8, rnd() * 6, i % 2 ? 1 : -1, i % 6]);
 var run = [{ p: 0, t: 2.8, y: 150, X: 200, Y: 540, v: 7.7 }, { p: 1, t: 3.2, y: 150, X: 340, Y: 640, v: 8.2 }, { p: 2, t: 3.6, y: 150, X: 448, Y: 540, v: 8.7 }];
     var defs = {
       device: [pArm, {}],
-      path: [pPath, { blood: blood, run: run, cell: { dots: dots, run: run, idle: [[80, 62, 0], [600, 62, 0]] },
+      path: [pPath, { blood: blood, run: run, cell: { dots: dots, run: run, idle: [] },
         skin: { cells: [[232, 455, .92, .3, 1], [418, 560, .98, 1.1, 1], [270, 655, .9, 2, 1], [640, 700, .8, .6, 0], [48, 590, .78, 1.7, 0]], rna: [[330, 420, 0, 0, 0, 1.5, 6, -10], [335, 505, 0, 0, 0, 1.2, -4, 14], [492, 490, 0, 0, 1, 1.9, 4, -12], [500, 625, 0, 0, 1, 1.6, 0, 14], [385, 680, 0, 0, 2, 1.5, 2, 12], [360, 590, 0, 0, 2, 1.15, 0, -12]] } }]
     };
     [].forEach.call(strip.querySelectorAll('[data-epo]'), function (a) { var d = defs[a.getAttribute('data-epo')], can = document.createElement('canvas'), box = a.querySelector('.shot'); can.className = 'live'; can.setAttribute('aria-hidden', 'true'); can.style.display = 'none'; box.appendChild(can); panels.push({ box: box, can: can, f: d[0], S: d[1] }); });

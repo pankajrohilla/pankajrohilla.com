@@ -193,7 +193,7 @@
 	/* Rows of animations: electroporation and jets */
 	.strip { position: relative; container-type: inline-size; display: grid; gap: 0 2.7%; margin: 2.5rem 0; }
 	.jets { grid-template-columns: 700fr 1376fr 700fr; }
-	.epo { grid-template-columns: 676fr 2186fr; }
+	.epo { grid-template-columns: 676fr 2630fr; }
 	.strip a { display: block; min-width: 0; }
 	.strip .duo { position: relative; min-width: 0; }
 	.strip .duo .tag { width: auto; }
@@ -205,7 +205,7 @@
 	.strip .tag, .theme-figs .tag { display: block; text-wrap: balance; box-sizing: border-box; padding: 0.45em 0.1em; border-radius: 8px; background: rgba(255,252,244,0.95); color: #1d1713; font-weight: 700; font-size: 12.5px; font-size: clamp(11px, 1.4cqw, 18px); line-height: 1.4; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
 	.strip .shot { position: relative; display: block; aspect-ratio: 700 / 880; margin-bottom: 0.6rem; border-radius: 8px; overflow: hidden; }
 	.epo .shot { aspect-ratio: 676 / 880; }
-	.epo .path .shot { aspect-ratio: 2186 / 880; }
+	.epo .path .shot { aspect-ratio: 2630 / 880; }
 	.epo .path .shot img { object-fit: cover; }
 	.needles { grid-template-columns: 1fr 1fr; align-items: start; } .needles .shot { aspect-ratio: 1080 / 880; } .needles > div { min-width: 0; }
 	.modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 0.6rem; } .modes button { min-height: 36px; padding: 4px 6px; font: inherit; font-size: 0.8rem; line-height: 1.25; color: #1d1713; background: #fff; border: 1px solid #b9b0a6; border-radius: 6px; cursor: pointer; } .modes button[aria-pressed="true"] { background: #800020; border-color: #800020; color: #fff; } .modes button:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
@@ -303,7 +303,7 @@
 	     <p>DNA and mRNA need help getting into cells. Electroporation does this with short electric pulses and no chemical carrier, but conventional electroporators are expensive, bulky, and painful. <strong>We build low-cost, handheld electroporators, inspired by BBQ lighters, that deliver mRNA and DNA to skin cells through microneedle electrodes.</strong> The microneedles confine the electric field to the upper layers of the skin to limit nerve stimulation. In a study of 14 healthy adults, our ePatch was less painful than a hypodermic needle. Our newer RotoPatch devices deliver multiple pulses with a single rotary motion.</p>
 	     <div class="strip epo">
 	       <a data-epo="device" href="https://pankajrohilla.com/Projects/ePatch.html"><span class="shot"><img src="Projects/epo/device_still.webp?v=5" width="1014" height="1320" loading="lazy" alt="A gloved hand presses a handheld electroporator onto an upper arm and gives ten pulses" /></span><span class="tag">Low-cost electroporator</span></a>
-	       <a class="path" data-epo="path" href="https://pankajrohilla.com/Projects/ePatch.html"><span class="shot"><img src="Projects/epo/path_still.webp?v=5" width="2186" height="880" loading="lazy" alt="One continuous scene: microneedle electrodes pulse in skin; small pores let EPO mRNA into a cell and then reseal; the mRNA is translated and the cell releases EPO; EPO reaches bone marrow, where erythroid progenitors mature into red blood cells that travel away in the blood" /></span><span class="tag">Skin electroporation &rarr; EPO mRNA delivery &rarr; EPO expression &rarr; Enhanced erythropoiesis</span></a>
+	       <a class="path" data-epo="path" href="https://pankajrohilla.com/Projects/ePatch.html"><span class="shot"><img src="Projects/epo/path_still.webp?v=6" width="2630" height="880" loading="lazy" alt="One continuous scene: microneedle electrodes pulse in skin; small pores let EPO mRNA into a cell and then reseal; the mRNA is translated and the cell releases EPO; EPO reaches bone marrow, where erythroid progenitors mature into red blood cells that travel away in the blood" /></span><span class="tag">Skin electroporation &rarr; EPO mRNA delivery &rarr; EPO expression &rarr; Enhanced erythropoiesis</span></a>
 	     </div>
 	     <div class="go"><a href="https://pankajrohilla.com/Projects/ePatch.html">Explore this project <span aria-hidden="true">&rarr;</span></a></div>
 	     <div class="pubs">
@@ -411,7 +411,7 @@
 	</aside>
  </div>
 
-<script defer src="Projects/epo.js?v=7"></script>
+<script defer src="Projects/epo.js?v=8"></script>
 <script defer src="Projects/needles.js?v=1"></script>
 <script defer src="Projects/jets.js?v=3"></script>
 <script defer src="Projects/living_scene.js?v=3"></script>
