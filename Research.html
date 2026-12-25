@@ -170,14 +170,16 @@
     }
 	
 	/* ---------- Research page ---------- */
-	.research-intro { max-width: 900px; font-size: 1.05rem; color: #333; margin-bottom: 1.5rem; }
+	.research-intro { max-width: 900px; font-size: 1rem; color: #000; margin: 0 0 1.5rem; }
 	.theme { max-width: 900px; padding-top: 1.5rem; margin-bottom: 2.5rem; border-top: 1px solid #ddd; }
-	.writing-sidebar .theme h2 { font-size: 1.5rem; margin: 0 0 0.75rem; }
-	.theme p { color: #333; margin: 0 0 1.25rem; }
+	.writing-sidebar .theme h2 { font-size: 1.3rem; line-height: 1.4; margin: 0 0 1rem; }
+	.theme p { color: #000; margin: 0 0 1.25rem; }
 
 	.theme-figs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.75rem; margin: 2rem 0; }
 	.writing-sidebar .theme-figs a { text-align: center; color: #222; font-size: 0.95rem; line-height: 1.35; }
-	.theme-figs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 0.4rem; transition: opacity 0.2s ease; }
+	.writing-sidebar .theme-figs a:hover { text-decoration: none; }
+	.theme-figs { container-type: inline-size; }
+	.theme-figs img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; display: block; margin-bottom: 0.6rem; transition: opacity 0.2s ease; }
 	.theme-figs a:hover img { opacity: 0.85; }
 
 	@media (max-width: 900px) { .theme-figs { gap: 1rem; } }
@@ -198,14 +200,14 @@
 	.strip .duo .shot { aspect-ratio: 1376 / 880; }
 	.strip .duo a::before { content: ''; position: absolute; z-index: 1; left: 0; top: 0; width: 50%; height: 100%; }
 	.strip .duo a + a::before { left: 50%; }
-	.strip .tag { display: block; text-wrap: balance; box-sizing: border-box; padding: 0.45em 0.1em; border-radius: 8px; background: rgba(255,252,244,0.95); color: #1d1713; font-weight: 700; font-size: 12.5px; font-size: clamp(11px, 1.4cqw, 18px); line-height: 1.4; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+	.strip .tag, .theme-figs .tag { display: block; text-wrap: balance; box-sizing: border-box; padding: 0.45em 0.1em; border-radius: 8px; background: rgba(255,252,244,0.95); color: #1d1713; font-weight: 700; font-size: 12.5px; font-size: clamp(11px, 1.4cqw, 18px); line-height: 1.4; text-align: center; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
 	.strip .shot { position: relative; display: block; aspect-ratio: 700 / 880; margin-bottom: 0.6rem; border-radius: 8px; overflow: hidden; }
 	.epo .shot { aspect-ratio: 676 / 880; }
 	.epo .path .shot { aspect-ratio: 2186 / 880; }
 	.epo .path .shot img { object-fit: cover; }
 	.strip .shot img { width: 100%; height: 100%; display: block; }
 	.strip .live { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
-	.strip a:hover .tag, .strip a:focus-visible .tag { color: #800020; }
+	.strip a:hover .tag, .strip a:focus-visible .tag, .theme-figs a:hover .tag, .theme-figs a:focus-visible .tag { color: #800020; }
 	.strip .live-btn { position: absolute; right: 0.5rem; top: 0.5rem; z-index: 2; padding: 0.25rem 0.7rem; font: inherit; font-size: 0.8rem; color: #2a211c; background: rgba(255,255,255,0.85); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
 	@media (min-width: 701px) { .strip .live-btn { right: 0; top: auto; bottom: calc(100% + 0.4rem); } }
 	@media (max-width: 700px) { .jets { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .epo { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; } .epo > a:not(.path) { width: 62%; margin: 0 auto; } .epo .path .shot { aspect-ratio: 1; } .jets > a { width: 62%; margin: 0 auto; } .strip .tag { font-size: 0.82rem; } .strip .live-btn { right: 0; top: 0; } }
@@ -241,8 +243,8 @@
 	/* Publications box */
 	.pubs { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.5rem; }
 	.writing-sidebar .pubs ul { list-style: none; margin: 0; padding: 0; }
-	.writing-sidebar .pubs li { display: grid; grid-template-columns: 3.2rem 1fr; line-height: 1.45; margin-bottom: 0.6rem; font-size: 0.95rem; }
-	.pubs .yr { color: #666; }
+	.writing-sidebar .pubs li { display: grid; grid-template-columns: 3.2rem 1fr; line-height: 1.45; margin-bottom: 0.6rem; font-size: 1rem; }
+	.pubs .yr { color: #555; }
 	.pubs .jr { color: #444; font-size: 0.92em; }
 	@media (max-width: 900px) { .fig-strip, .fig-strip.three { grid-template-columns: 1fr; gap: 2.5rem; margin: 2rem 0; padding: 0; } }
 	/* ---------- end Research page ---------- */
@@ -321,9 +323,9 @@
 	     <h2>Fluid Mechanics of Eye Drops, Tattooing, and Injections</h2>
 	     <p>Eye drops, tattoo needles, and syringes are everyday ways to put liquid into or onto the body, and each can waste drug or cause pain. <strong>We measure how the liquid moves in each case and use the results to find better ways to deliver a dose.</strong> We have found that a tear film helps eye drops spread, visualized how a tattoo needle carries fluid into a substrate, and shown that injecting into the skin can build up far more counterpressure than injecting into muscle.</p>
 	     <div class="theme-figs">
-	       <a href="https://pankajrohilla.com/Projects/eyedrop.html"><img src="Projects/eyedrop.gif" alt="Fluid mechanics of eye drops" />Fluid mechanics of eye drops</a>
-	       <a href="https://pankajrohilla.com/Projects/tattooing.html"><img src="Projects/tattooing.webp" alt="Tattooing drugs" />Tattooing drugs</a>
-	       <a href="https://pankajrohilla.com/Projects/injections.html"><img src="Projects/counterpressure_card.webp" alt="Injection mechanics" />Injection mechanics</a>
+	       <a href="https://pankajrohilla.com/Projects/eyedrop.html"><img src="Projects/eyedrop.gif" alt="Fluid mechanics of eye drops" /><span class="tag">Fluid mechanics of eye drops</span></a>
+	       <a href="https://pankajrohilla.com/Projects/tattooing.html"><img src="Projects/tattooing.webp" alt="Tattooing drugs" /><span class="tag">Tattooing drugs</span></a>
+	       <a href="https://pankajrohilla.com/Projects/injections.html"><img src="Projects/counterpressure_card.webp" alt="Injection mechanics" /><span class="tag">Injection mechanics</span></a>
 	     </div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
