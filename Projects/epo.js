@@ -9,7 +9,7 @@
   var strip = document.querySelector('.epo'); if (!strip || !window.requestAnimationFrame) return;
   var W = 676, H = 880, TAU = Math.PI * 2, base = 'Projects/epo/', PER = 17, T0 = 1.7, GAP = .4, N = 10, WIDE = 2186;
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var files = ['arm', 'hand', 'pathway2'], A = {}, left = files.length, seed = 23;
+  var files = ['arm', 'hand', 'pathway3'], A = {}, left = files.length, seed = 23;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
@@ -168,7 +168,7 @@ chip(c, t < 10.6 ? 'EPO travels in blood' : t < GO - .3 ? 'EPO reaches marrow' :
   /* ---------- the continuous scene ---------- */
   function pPath(c, t, S) {
     var vw = c.view, x; if (vw < WIDE - 2) { var K = [[0, 400], [2.1, 400], [2.9, 1060], [8.5, 1060], [9.7, 1740], [PER - .7, 1740], [PER, 400]]; for (var i = 1; i < K.length && t > K[i][0]; i++); x = clamp(mix(K[i - 1][1], K[i][1], ease((t - K[i - 1][0]) / (K[i][0] - K[i - 1][0]))) - vw / 2, 0, WIDE - vw); c.translate(-x, 0); }
-    c.drawImage(A.pathway2, 0, 0, Math.max(WIDE, c.view) + 2, H + 2);
+    c.drawImage(A.pathway3, 0, 0, Math.max(WIDE, c.view) + 2, H + 2);
     var z = ease((t - 1.9) / .6) * (1 - ease((t - PER + .8) / .5));   // zoom from one small cell to the large one
     if (z > 0) { c.save(); c.globalAlpha = z; var g = c.createLinearGradient(440, 0, 800, 0); g.addColorStop(0, 'rgba(255,255,255,.62)'); g.addColorStop(1, 'rgba(214,202,248,.42)'); c.fillStyle = g; c.beginPath(); c.moveTo(424, 505); c.lineTo(CX + 130, 316); c.lineTo(CX + 30, 860); c.lineTo(424, 616); c.closePath(); c.fill(); c.strokeStyle = 'rgba(58,40,110,.75)'; c.lineWidth = 3.4; c.setLineDash([13, 9]); c.beginPath(); c.moveTo(424, 505); c.lineTo(CX + 130, 316); c.moveTo(424, 616); c.lineTo(CX + 30, 860); c.stroke(); c.setLineDash([]); c.beginPath(); c.arc(418, 560, 62, 0, TAU); c.stroke(); c.restore(); }
     pCell(c, t, S.cell); pSkin(c, t, S.skin); pMarrow(c, t, S);

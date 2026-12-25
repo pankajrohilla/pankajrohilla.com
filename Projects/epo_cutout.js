@@ -67,8 +67,7 @@
     piece(x, [[1046, 44], [1120, 96], [1224, 168], [1240, -460], [1130, -460], [1086, -150]], BURG, { edge: 7, sx: -5 }); x.restore();
     sheet(x, 1620, 3240, '#a9d6dc'); x.save(); x.translate(OFF[1], 0);   // skin
     var d = torn(1010, 276, 2690, 276, 14, 16), e = torn(1012, 214, 2690, 218, 26, 10);
-    piece(x, d.concat([[2690, 1000], [980, 1000]]), '#f4b99b', { sy: -4, in: function (q) { q.strokeStyle = 'rgba(214,120,90,.4)'; q.lineWidth = 7; q.lineCap = 'round'; for (var i = 0; i < 84; i++) { var a = 1010 + rnd() * 1600, b = 350 + rnd() * 570; q.beginPath(); q.moveTo(a, b); q.quadraticCurveTo(a + 45, b - 16 + rnd() * 32, a + 100, b); q.stroke(); } } });
-    piece(x, e.concat(torn(2690, 300, 1004, 304, 40, 26)), '#e2785a', { sy: 7, in: function (q) { q.fillStyle = 'rgba(128,0,32,.35)'; for (var i = 0; i < 90; i++) { q.beginPath(); q.arc(1010 + i * 19, 240 + (i % 3) * 20, 5, 0, TAU); q.fill(); } } });
+    piece(x, e.concat([[2690, 1000], [980, 1000]]), '#fbeee9', { edge: 6, sy: -4, in: function (q) { q.drawImage(S.skin, 975, 200, 1730, 810); } });
     x.restore(); sheet(x, 3240, 4860, TEAL, 'rgba(8,50,58,.5)');
     sheet(x, 4860, 6480, '#f4dcc0', 'rgba(226,150,100,.35)');
     piece(x, ribbon(V1, 62, 0, .93), '#ee7f6b', { edge: 8 });
@@ -163,8 +162,8 @@
   var T = 0, last = 0, on = true, seen = true, step = -1, calm = matchMedia('(prefers-reduced-motion: reduce)'), btn = cv.parentNode.querySelector('.cut-btn');
   function size() { var w = Math.round(Math.min(1600, cv.clientWidth * Math.min(2, devicePixelRatio || 1))); if (w && w !== cv.width) { cv.width = w; cv.height = Math.round(w * VH / VW); step = -1; } }
   function tick(n) { requestAnimationFrame(tick); if (!on || !seen || calm.matches) { last = n; return; } T += Math.min(.1, (n - last) / 1000); last = n; var s = Math.floor(T * 12); if (s !== step) { step = s; draw(T); } }
-  function load(n) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { S[n] = i; ok(); }; i.onerror = no; i.src = base + n + '.webp'; }); }
-  Promise.all([load('arm'), load('hand'), document.fonts ? document.fonts.load('700 45px "Libre Baskerville"') : 0]).then(function () {
+  function load(n, src) { return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { S[n] = i; ok(); }; i.onerror = no; i.src = (src || base + n) + '.webp'; }); }
+  Promise.all([load('arm'), load('hand'), load('skin', 'skin/cut'), document.fonts ? document.fonts.load('700 45px "Libre Baskerville"') : 0]).then(function () {
     build(); scene(); size(); draw(calm.matches ? 16.4 : 0); addEventListener('resize', function () { size(); draw(calm.matches ? 16.4 : T); });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(cv);
     if (btn) { if (calm.matches) btn.hidden = true; btn.onclick = function () { on = !on; btn.textContent = on ? 'Pause' : 'Play'; }; } window.cutout = { draw: function (t) { on = false; size(); draw(t); }, play: function () { on = true; } }; requestAnimationFrame(tick);

@@ -22,6 +22,8 @@
     hero.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; var b = hero.getBoundingClientRect(); px = (e.clientX - b.left) / b.width - .5; py = (e.clientY - b.top) / b.height - .5; ask(); });
   })();
 
+  var tissue = new Image(), onSkin = []; tissue.onload = function () { onSkin.forEach(function (f) { f(); }); dispatchEvent(new Event('resize')); ask(); }; tissue.src = 'skin/layers.webp';
+
   function reading(sec, steps) { var st = $('.stick', sec), line = st.getBoundingClientRect().bottom + 12, n = 0; sec.style.setProperty('--sh', st.offsetHeight + 'px'); steps.forEach(function (s, i) { if (s.getBoundingClientRect().top < line) n = i; }); steps.forEach(function (s, i) { s.classList.toggle('on', i === n); }); return n; }
 
   /* Cutaway of skin, fat and muscle, with one injection. m: 0 skin, 1 fat, 2 muscle */
@@ -29,16 +31,16 @@
   function cut(c, w, H, Y, tx, m, slide, amt, labels) {   // slide 0..1 brings the syringe in; amt 0..1 is the liquid delivered
     var M = m < 0 ? null : MODE[m], z = c.big ? 17 : 13, i, x, y, bump = m === 0 ? 17 * Math.pow(amt, .7) : 0; function top(x) { return Y - bump * Math.exp(-Math.pow((x - tx) / 46, 2)); }
     c.fillStyle = '#cfe0dc'; c.fillRect(0, 0, w, H); c.save(); c.beginPath(); c.rect(0, 0, w, Y); c.clip(); dots(c, 'rgba(90,150,145,.3)', Y); c.restore();
-    function band(off, col, follow) { c.save(); c.shadowColor = 'rgba(40,20,10,.3)'; c.shadowBlur = 6; c.shadowOffsetY = -2; c.fillStyle = col; c.beginPath(); c.moveTo(-10, H + 10); for (x = -10; x <= w + 10; x += 5) c.lineTo(x, (follow ? top(x) : Y) + off + (off > 20 ? 3 * Math.sin(x / 46 + off) : 0)); c.lineTo(w + 10, H + 10); c.fill(); c.restore(); }
-    band(0, '#c1835f', 1); band(9, '#eab39a', 1); band(DER, '#f3d27a'); c.fillStyle = '#fbe7a6'; for (y = 0; y < 2; y++) for (x = -20 + y * 24; x < w + 20; x += 48) { c.beginPath(); c.ellipse(x, Y + DER + 24 + y * 32, 19, 12.5, (x % 7) * .04, 0, 7); c.fill(); }
-    band(DER + FAT, '#a63a34'); c.strokeStyle = 'rgba(110,25,22,.6)'; c.lineWidth = 3; for (y = Y + DER + FAT + 16; y < H + 10; y += 14) { c.beginPath(); for (x = -10; x <= w + 10; x += 12) { if (x < 0) c.moveTo(x, y); else c.lineTo(x, y + 3 * Math.sin(x / 60 + y)); } c.stroke(); }
+    // journal-style layers: 3 picture pixels per unit; the surface lifts over the injection, the layers below stay put
+    if (tissue.naturalWidth) for (x = 0; x < w; x += 700) { c.drawImage(tissue, x, Y - 4, 700.5, 250); if (bump) for (i = Math.max(0, Math.floor(tx - 130)); i < tx + 130; i++) { y = Y - top(i + .5); if (y < .1) continue; c.drawImage(tissue, i * 3, 0, 3, 168, i, Y - 4 - y, 1.3, 56 + y); } } else { c.fillStyle = '#fcefeb'; c.fillRect(0, Y, w, H); }
+    if (H > Y + 246) { c.fillStyle = '#cf7d82'; c.fillRect(0, Y + 245.5, w, H - Y); }
     if (M) {
       var ty = Y + M.d, g = Math.pow(amt, .42);
       if (amt > 0) { c.save(); c.fillStyle = '#23507c'; c.beginPath(); for (i = 0; i <= 28; i++) { var an = i / 28 * 6.2832, q = BLOB[i % 28] * (.92 + .08 * g), bx = tx + Math.cos(an) * M.rx * g * q, by = ty + Math.sin(an) * M.ry * g * q; if (i) c.lineTo(bx, by); else c.moveTo(bx, by); } c.fill(); if (m === 2) { c.strokeStyle = '#23507c'; c.lineWidth = 5; c.lineCap = 'round'; [-24, -8, 10, 26].forEach(function (o, k) { c.beginPath(); c.moveTo(tx - M.rx * g * (1.25 + .12 * k), ty + o * g); c.lineTo(tx + M.rx * g * (1.42 - .1 * k), ty + o * g + 3); c.stroke(); }); } c.restore(); }
       c.save(); c.translate(tx, ty); c.rotate(M.a * Math.PI / 180); c.translate(-(1 - slide) * 330, 0); var N = m === 0 ? 205 : m === 1 ? 185 : 215, nw = [1.8, 2.3, 3.2][m], B = 118, pl = mix(B - 14, 8, amt); c.fillStyle = '#76848d'; c.beginPath(); c.moveTo(0, nw); c.lineTo(-8, -nw); c.lineTo(-N, -nw); c.lineTo(-N, nw); c.fill();
       c.shadowColor = 'rgba(30,20,20,.35)'; c.shadowBlur = 7; c.shadowOffsetY = 4; c.fillStyle = '#fffaf0'; c.fillRect(-N - B - 46 - pl + 8, -4, 46 + pl, 8); c.fillRect(-N - B - 48 + (B - 14 - pl) - 0, -17, 8, 34); c.fillStyle = 'rgba(240,250,251,.92)'; c.fillRect(-N - B, -13, B, 26); c.shadowColor = 'transparent'; c.fillStyle = '#23507c'; c.fillRect(-N - pl, -10, pl, 20); c.fillStyle = INK; c.fillRect(-N - pl - 9, -11, 9, 22); c.fillStyle = '#fffaf0'; c.fillRect(-N - B, -4, Math.max(0, B - pl - 9), 8); c.strokeStyle = CREAM; c.lineWidth = 3; c.strokeRect(-N - B, -13, B, 26); c.fillStyle = '#800020'; c.fillRect(-N, -6, 14, 12); c.fillStyle = '#fffaf0'; c.fillRect(-N - B - 5, -21, 7, 42); c.restore();
     }
-    if (labels) { c.font = '700 ' + z + 'px ' + FONT; c.textAlign = 'right'; c.fillStyle = INK; c.fillText('Skin', w - 14, Y + 9 + (DER - 9) / 2 + z * .4); c.fillText('Fat', w - 14, Y + DER + FAT / 2 + z * .4); c.fillStyle = '#fff'; c.fillText('Muscle', w - 14, Y + DER + FAT + 42); c.textAlign = 'left'; }
+    if (labels) { c.font = '700 ' + z + 'px ' + FONT; c.textAlign = 'right'; c.fillStyle = INK; c.fillText('Skin', w - 14, Y + 9 + (DER - 9) / 2 + z * .4); c.fillText('Fat', w - 14, Y + DER + FAT / 2 + z * .4); c.fillText('Muscle', w - 14, Y + DER + FAT + 42); c.textAlign = 'left'; }
   }
 
   /* Needle sizes against a hair, end on, one scale. Inner widths from the paper, outer widths are standard sizes (mm). */
@@ -65,7 +67,7 @@
   /* 2. Three depths, played by scrolling */
   var dp = $('.deep');
   if (dp) (function () {
-    var cv = $('canvas', dp), steps = $$('.step', dp), last = '';
+    var cv = $('canvas', dp), steps = $$('.step', dp), last = ''; onSkin.push(function () { last = ''; });
     function paint() { var b = dp.getBoundingClientRect(); if (b.bottom < -50 || b.top > innerHeight + 50) return; var n = reading(dp, steps), line = $('.stick', dp).getBoundingClientRect().bottom + 12, q = steps[n].getBoundingClientRect(), f = calm ? 1 : clamp((line - q.top) / q.height, 0, 1), sl = ease(f / .28), am = clamp((f - .28) / .42, 0, 1), key = [n, sl.toFixed(3), am.toFixed(3), cv.clientWidth, cv.clientHeight].join(); if (key === last) return; last = key; var c = fit(cv), H = c.H, k = H / 330; c.scale(k, k); cut(c, 600 / k, 330, 104, 300 / k + [0, 60, 30, 0][n], n - 1, sl, am, 1); }
     jobs.push(paint); if (document.fonts) document.fonts.ready.then(function () { last = ''; ask(); });
   })();

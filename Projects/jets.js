@@ -7,7 +7,7 @@
   var strip = document.querySelector('.jets'); if (!strip || !window.requestAnimationFrame) return;
   var W = 480, H = 880, ONE = 700, DUO = 1376, SKIN_Y = 585, TAU = Math.PI * 2, base = 'Projects/jets/';
   var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var files = ['injector', 'skin_patch', 'dye_skin', 'dye_laser', 'dye_gel'], A = {}, left = files.length;
+  var files = ['injector', 'skin_patch2', 'dye_skin', 'dye_laser', 'dye_gel'], A = {}, left = files.length;
   var seed = 11;
   function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
   function gs() { return Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(TAU * rnd()); }
@@ -56,7 +56,7 @@
   }
   var skinBuf = canvas(DUO, 300), sq = skinBuf.getContext('2d');
   function skin(c, y0, L) {   // one skin block for every jet in L; injected volume lifts the surface into a bleb
-    var x, x0 = 0, l; sq.clearRect(0, 0, DUO, 300); sq.drawImage(A.skin_patch, 0, 0, DUO, 300); sq.globalAlpha = .93; L.forEach(function (d) { if (d.dye) sq.drawImage(d.dye, d.x - 240, 0); }); sq.globalAlpha = 1;
+    var x, x0 = 0, l; sq.clearRect(0, 0, DUO, 300); sq.drawImage(A.skin_patch2, 0, 0, DUO, 300); sq.globalAlpha = .93; L.forEach(function (d) { if (d.dye) sq.drawImage(d.dye, d.x - 240, 0); }); sq.globalAlpha = 1;
     function lift(x) { return L.reduce(function (a, d) { var u = (x - d.x) / d.sig; return a + d.bulge * Math.exp(-u * u) - d.dent * Math.exp(-Math.pow((x - d.x) / 9, 2)); }, 0); }
     function flat(x1) { if (x1 > x0) c.drawImage(skinBuf, x0, 0, x1 - x0, 300, x0, y0, x1 - x0 + .4, 300); }
     for (x = 0; x < DUO; x += 3) { l = lift(x + 1.5); if (Math.abs(l) < .05) continue; flat(x); var w = Math.min(3, DUO - x); c.drawImage(skinBuf, x, 0, w, 170, x, y0 - l, w + .4, 170 + l + .5); c.drawImage(skinBuf, x, 170, w, 130, x, y0 + 170, w + .4, 130); x0 = x + 3; }
@@ -184,12 +184,12 @@
   function frame(now) { if (!on || !seen) { last = 0; return; } window.requestAnimationFrame(frame); if (last && now - last < 24) return; clockT += last ? Math.min(.06, (now - last) / 1000) : 0; last = now; draw(clockT); }
   function play(v) { on = v; btn.textContent = v ? 'Pause' : 'Play'; btn.setAttribute('aria-label', v ? 'Pause the jet animations' : 'Play the jet animations'); if (v) { panels.forEach(function (p) { p.can.style.display = 'block'; }); last = 0; window.requestAnimationFrame(frame); } }
   function start() {
-    var blueD = [128, 186, 226], blueL = [214, 237, 252], i, bub = [], dr = [];
+    var blueD = [128, 186, 226], blueL = [214, 237, 252], deepD = [38, 112, 178], deepL = [140, 199, 236], i, bub = [], dr = [];
     for (i = 0; i < 24; i++) bub.push([-90 + rnd() * 660, 330 + rnd() * 520, 1.4 + rnd() * 3]);
     for (i = 0; i < 34; i++) dr.push([rnd(), 2 + 3.6 * rnd(), gs() * 2.2, rnd(), i % 9 === 0 ? 6.5 : 1.2 + 2.4 * rnd()]);
     var defs = {
       gel: [pGel, { dye: Dye('dye_gel', blueD, blueL, 2.1), bub: bub }, ONE],
-      duo: [pDuo, { a: { dye: Dye('dye_skin', blueD, blueL, 2.7), burst: Spray(6, [62, 70, 77, 55], 190, 6) }, b: { dye: Dye('dye_laser', blueD, blueL, 4.5), crown: Spray(9, [24, 156, 40, 140, 57, 123, 16, 164], 88, 8) } }, DUO],
+      duo: [pDuo, { a: { dye: Dye('dye_skin', deepD, deepL, 2.7), burst: Spray(6, [62, 70, 77, 55], 190, 6) }, b: { dye: Dye('dye_laser', deepD, deepL, 4.5), crown: Spray(9, [24, 156, 40, 140, 57, 123, 16, 164], 88, 8) } }, DUO],
       spark: [pSpark, { dr: dr }, ONE]
     };
     [].forEach.call(strip.querySelectorAll('[data-jet]'), function (a) { var d = defs[a.getAttribute('data-jet')], can = document.createElement('canvas'), box = a.querySelector('.shot'); can.className = 'live'; can.setAttribute('aria-hidden', 'true'); can.style.display = 'none'; box.appendChild(can); panels.push({ box: box, can: can, f: d[0], S: d[1], w: d[2], off: 0 }); });

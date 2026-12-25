@@ -7,7 +7,7 @@
   if (!img || !window.requestAnimationFrame) return;
   var W = 2630, H = 880, SHIFT = { f: [0, 100], m: [240, 100], e: [480, 100] }, off = SHIFT.f, EY = 140, WL = 507, TAU = Math.PI * 2;
   var phone = window.matchMedia('(max-width: 900px)'), calm = window.matchMedia('(prefers-reduced-motion: reduce)');
-  var names = ['bg', 'neck0', 'neck1', 'trunk', 'swirl0', 'swirl1', 'crown'], A = {}, left = names.length;
+  var names = ['bg2', 'neck0', 'neck1', 'trunk', 'swirl0', 'swirl1', 'crown'], A = {}, left = names.length;
   var base = 'Projects/scene/';
 
   // seeded random numbers, so every visit looks the same
@@ -17,7 +17,7 @@
   function clamp(x, a, b) { return x < a ? a : x > b ? b : x; }
   function ease(x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); }
 
-  function patch(c, x, y, w, h) { c.drawImage(A.bg, x + off[0], y + off[1], w, h, x, y, w, h); }   // redraw a piece of the background, e.g. water in front of a body
+  function patch(c, x, y, w, h) { c.drawImage(A.bg2, x + off[0], y + off[1], w, h, x, y, w, h); }   // redraw a piece of the background, e.g. water in front of a body
 
   /* ---------- flamingos ---------- */
   var birds = [
@@ -78,7 +78,7 @@
   /* ---------- water drops ---------- */
   var drops = [];
   function makeDrops() {
-    var fill = ['#cfe5ec', '#e4f1f5', '#b2d3de', '#f4fafb'];
+    var fill = ['#a5d0e3', '#c4e2ee', '#86bdd6', '#d9eef6'];
     fill.forEach(function (f) { var k = document.createElement('canvas'); k.width = k.height = 32; var c = k.getContext('2d'); c.beginPath(); c.arc(16, 16, 12, 0, TAU); c.fillStyle = f; c.globalAlpha = .88; c.fill(); c.globalAlpha = .75; c.strokeStyle = '#5a8ba0'; c.lineWidth = 2.8; c.stroke(); c.globalAlpha = .95; c.fillStyle = '#fff'; c.beginPath(); c.arc(12.5, 12, 3.6, 0, TAU); c.fill(); drops.push(k); });
   }
   function drop(c, x, y, r, k) { var s = r * 2.67; c.drawImage(drops[(k || 0) & 3], x - s / 2, y - s / 2, s, s); }
@@ -232,7 +232,7 @@
   }
 
   /* ---------- elephant's jet: drops thrown from the trunk tip, slowed by air ---------- */
-  var OX = 1578, OY = 219, G = 900, D = [], F = [], PAL = ['#dceef3', '#5b91a9', '#f4fafb', '#9cc6d6', '#ffffff', '#78aabf', '#ffffff', '#bfdde7'], boost = -9;
+  var OX = 1578, OY = 219, G = 900, D = [], F = [], PAL = ['#a9d2e4', '#4d8bab', '#bfe0ed', '#86b9d0', '#cfe8f2', '#6aa3be', '#b4d9e8', '#97c6da'], boost = -9;
   function part(wide) { return { a: (50 + gs() * 5.6 * wide) * Math.PI / 180, v: 905 + gs() * 55 * wide, k: 2.3 * Math.exp(gs() * .11), o: rnd() * 9, L: 0, r: 0, c: 0, d: 0, u: gs() * 3.2 }; }
   for (i = 0; i < 4200; i++) { var z = part(1.3); z.r = Math.min(3.1, Math.exp(-.3 + gs() * .5)); z.k *= Math.pow(1.1 / (z.r + .5), .22); z.L = .3 + 1.45 * Math.pow(rnd(), .62); z.c = i; D.push(z); }
   for (i = 0; i < 2400; i++) { var y1 = part(.72 + .3 * rnd()); y1.L = .06 + .85 * Math.pow(rnd(), 1.9); y1.c = i & 7; y1.r = .6 + 1.6 * rnd(); y1.d = .012 + .022 * rnd(); F.push(y1); }
@@ -281,7 +281,7 @@
       var s = k * v.to[2] / v.r[2], top = v.to[1] * k, hh = v.r[3] * s, y0 = bb.top + top / can.height * bb.height, y1 = y0 + hh / can.height * bb.height;
       if (ph && draw.done && (y1 < -40 || y0 > vh + 40)) return;
       ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.beginPath(); ctx.rect(0, top, can.width, hh); ctx.clip(); ctx.setTransform(s, 0, 0, s, -v.r[0] * s, top - v.r[1] * s);
-      var o1 = SHIFT[v.who]; ctx.drawImage(A.bg, o1 ? -o1[0] : 0, o1 ? -o1[1] : 0);
+      var o1 = SHIFT[v.who]; ctx.drawImage(A.bg2, o1 ? -o1[0] : 0, o1 ? -o1[1] : 0);
       'fem'.split('').forEach(function (w) {
         if (v.who.indexOf(w) < 0) return;
         off = SHIFT[w]; ctx.save(); if (!o1) ctx.translate(off[0], off[1]);

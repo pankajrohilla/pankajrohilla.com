@@ -27,6 +27,7 @@
     var cv = $('canvas', dive), c = cv.getContext('2d'), steps = $$('.step', dive), seed = 5, MM = 232, last = '';
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     var grain = document.createElement('canvas'); grain.width = grain.height = 200; (function () { var x = grain.getContext('2d'), d = x.createImageData(200, 200); for (var i = 0; i < d.data.length; i += 4) { var v = rnd(); d.data[i] = d.data[i + 1] = d.data[i + 2] = v > .5 ? 255 : 0; d.data[i + 3] = Math.abs(v - .5) * 40; } x.putImageData(d, 0, 0); })();
+    var tissue = new Image(); tissue.onload = function () { last = ''; ask(); }; tissue.src = 'skin/thick.webp';
     function edge(n, am) { var P = [], i; for (i = 0; i <= n; i++) P.push((rnd() - .5) * am); return P; }
     var E = [edge(48, 9), edge(48, 12), edge(40, 26)], fat = [], fib = [], dots = [], i;
     for (i = 0; i < 230; i++) fat.push([rnd() * 640 - 20, 2.25 + rnd() * 16.5, 38 + rnd() * 34, rnd()]);
@@ -39,13 +40,12 @@
       if (cv.width !== Math.round(w * r) || cv.height !== Math.round(h * r)) { cv.width = Math.round(w * r); cv.height = Math.round(h * r); }
       var H = h / k, S0 = H * .36, max = 16 * MM - H * .52, q = ease((p - .46) / .34), cam = q * max, Y = function (mm) { return S0 + mm * MM - cam; }; c.big = k < .75; c.setTransform(r * k, 0, 0, r * k, 0, 0);
       c.fillStyle = '#a9d6dc'; c.fillRect(0, 0, 600, H);
-      if (Y(.3) > -60) layer(Y(0), 0, E[0], '#e2785a'); if (Y(2.1) > -60) layer(Y(.1), 0, E[1], '#f4b99b'); layer(Y(2.1), 0, E[2], '#f3cf72');
-      if (Y(.1) > -20) { c.fillStyle = 'rgba(128,0,32,.4)'; dots.forEach(function (d) { c.beginPath(); c.arc(d[0], Y(.015 + d[1] * .075), 2, 0, 7); c.fill(); }); }
-      if (Y(2.1) > -60) { c.strokeStyle = 'rgba(214,120,90,.45)'; c.lineWidth = 4; c.lineCap = 'round'; fib.forEach(function (f) { var y = Y(f[1]); c.beginPath(); c.moveTo(f[0], y); c.quadraticCurveTo(f[0] + f[2] / 2, y - 12, f[0] + f[2], y); c.stroke(); });
+      layer(Y(1.9), 0, E[2], '#f6dfae');
+      if (Y(2.2) > -60) { if (tissue.naturalWidth) c.drawImage(tissue, -10, Y(0) - 10, 620, 520); else { c.fillStyle = '#fbeee9'; c.fillRect(0, Y(0), 600, 2.1 * MM); }
         // nerves, in the deeper dermis
         [[4, 7], ['#fbf5e9', '#1f6f78']].reduce(function (a, cols) { [12, 6].forEach(function (lw, i) { c.strokeStyle = cols[i]; c.lineWidth = lw; [[-10, 1.62, 210, 1.42, 620, 1.7], [210, 1.5, 250, 1.28, 236, 1.05], [440, 1.6, 470, 1.4, 500, 1.18]].forEach(function (g) { c.beginPath(); c.moveTo(g[0], Y(g[1])); c.quadraticCurveTo(g[2], Y(g[3]), g[4], Y(g[5])); c.stroke(); }); }); return a; }); }
-      fat.forEach(function (f) { var y = Y(f[1]); if (y < -80 || y > H + 80) return; c.fillStyle = f[3] > .5 ? '#f8dd90' : '#efc35d'; c.strokeStyle = 'rgba(251,245,233,.9)'; c.lineWidth = 3; c.beginPath(); for (var a = 0; a < 9; a++) { var t = a / 9 * 6.283 + f[3], R = f[2] * (.9 + .14 * Math.sin(a * 5 + f[3] * 9)); if (a) c.lineTo(f[0] + Math.cos(t) * R, y + Math.sin(t) * R * .86); else c.moveTo(f[0] + Math.cos(t) * R, y + Math.sin(t) * R * .86); } c.closePath(); c.fill(); c.stroke(); });
-      c.fillStyle = c.createPattern(grain, 'repeat'); c.fillRect(0, 0, 600, H);
+      fat.forEach(function (f) { var y = Y(f[1]); if (y < -80 || y > H + 80) return; c.fillStyle = f[3] > .6 ? '#fef5dc' : f[3] > .3 ? '#fdf1d0' : '#fbeabf'; c.strokeStyle = '#e3c588'; c.lineWidth = 2; c.beginPath(); for (var a = 0; a < 9; a++) { var t = a / 9 * 6.283 + f[3], R = f[2] * (.9 + .14 * Math.sin(a * 5 + f[3] * 9)); if (a) c.lineTo(f[0] + Math.cos(t) * R, y + Math.sin(t) * R * .86); else c.moveTo(f[0] + Math.cos(t) * R, y + Math.sin(t) * R * .86); } c.closePath(); c.fill(); c.stroke(); });
+      c.save(); c.globalAlpha = .35; c.fillStyle = c.createPattern(grain, 'repeat'); c.fillRect(0, 0, 600, H); c.restore();
       var XS = [70, 253]; if (Y(.7) > -20) {
         if (n >= 1) { c.fillStyle = 'rgba(255,214,70,.42)'; c.fillRect(20, Y(.02), 340, .66 * MM); }
         c.save(); c.shadowColor = 'rgba(30,18,10,.45)'; c.shadowBlur = 10; c.shadowOffsetY = 5; c.fillStyle = '#fbf5e9'; c.fillRect(-20, Y(0) - 132, 396, 134); c.shadowColor = 'transparent'; c.fillStyle = '#262a30'; c.fillRect(-20, Y(0) - 126, 390, 122); c.restore(); XS.forEach(function (x) { needle(x, 50, Y(.65), 0, Y(0) - 6); });
