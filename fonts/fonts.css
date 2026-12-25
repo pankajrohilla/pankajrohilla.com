@@ -81,3 +81,21 @@ html { font-size: 87.5%; }
   .writing-sidebar { min-width: 0; }
   .writing-sidebar iframe { max-width: 100%; }
 }
+
+/* Header, menu and headline: sizes and positions for the whole site.
+   The name's top, the menu's first line and the headline's first line are set here. */
+.header-img { width: 176px !important; height: 49px !important; margin: 0 !important; }
+.link-box a { font-size: 1.2rem !important; line-height: 36px !important; padding: 0 !important; }
+.content > h2, .writing-sidebar > h1 { font-size: 1.5rem !important; line-height: 28px !important; }
+.content > h2 { margin-top: 0 !important; margin-bottom: 1.5rem !important; }
+.content p, .writing-sidebar p { line-height: 1.83; }
+.writing-sidebar .theme h2 { font-size: 1.3rem !important; }
+@media (min-width: 901px) {
+  .header-img-wrapper { height: 49px; padding: 31px 48px 0 !important; justify-content: flex-start !important; text-align: left !important; }
+  .header-img { margin-left: -6px !important; }
+  .main-wrapper { padding-top: 9.5px !important; }
+  .link-box { width: 200px !important; padding: 34px 1.4rem 2rem 1.25rem !important; }
+  .content { margin-top: 0 !important; }
+  .writing-sidebar { position: relative; left: -12px; }   /* same left edge as the home page text */
+  .writing-sidebar .writing-sidebar { left: 0; padding: 0; }
+}
