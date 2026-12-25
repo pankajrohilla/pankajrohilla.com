@@ -260,7 +260,13 @@
 	.pubs .jr { color: #444; font-size: 0.92em; }
 	@media (max-width: 900px) { .fig-strip, .fig-strip.three { grid-template-columns: 1fr; gap: 2.5rem; margin: 2rem 0; padding: 0; } }
 	/* ---------- end Research page ---------- */
-  </style>
+  
+	/* ---------- Role tags in the paper lists: Led, Co-led (equal first author), Contributed ---------- */
+	.role-tag { display: inline-block; font: 700 10px/1 'Libre Baskerville', Georgia, serif; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 6px 2px; margin-right: 3px; border: 1px solid #a9a29a; border-radius: 2px; color: #5a5a5a; white-space: nowrap; position: relative; top: -1px; }
+	.role-tag.co { border-color: #800020; color: #800020; }
+	.role-tag.led { background: #800020; border-color: #800020; color: #fff; }
+	/* ---------- end Role tags ---------- */
+</style>
 </head>
 <body>
 
@@ -302,9 +308,9 @@
 	     <div class="go"><a href="https://pankajrohilla.com/Projects/ePatch.html">Explore this project <span aria-hidden="true">&rarr;</span></a></div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
-	         <li><span class="yr">2027</span><span><span style="color: #0066cc;">Ultra-low-cost, electricity-free electroporation enhances intradermal mRNA delivery and systemic erythropoietin expression</span><br /><span class="jr"><em>In preparation</em></span></span></li>
-	         <li><span class="yr">2026</span><span><a href="https://doi.org/10.1002/btm2.70070" target="_blank" rel="noopener noreferrer">Low-cost, handheld, multi-pulse electroporators for simplified nucleic acid delivery in skin</a><br /><span class="jr"><em>Bioengineering &amp; Translational Medicine</em> <strong>11</strong>, e70070</span></span></li>
-	         <li><span class="yr">2024</span><span><a href="https://doi.org/10.1002/btm2.10662" target="_blank" rel="noopener noreferrer">Tolerability of a piezoelectric microneedle electroporator in human subjects</a><br /><span class="jr"><em>Bioengineering &amp; Translational Medicine</em> <strong>9</strong>, e10662</span></span></li>
+	         <li><span class="yr">2027</span><span><span class="role-tag led">Led</span> <span style="color: #0066cc;">Ultra-low-cost, electricity-free electroporation enhances intradermal mRNA delivery and systemic erythropoietin expression</span><br /><span class="jr"><em>In preparation</em></span></span></li>
+	         <li><span class="yr">2026</span><span><span class="role-tag co">Co-led</span> <a href="https://doi.org/10.1002/btm2.70070" target="_blank" rel="noopener noreferrer">Low-cost, handheld, multi-pulse electroporators for simplified nucleic acid delivery in skin</a><br /><span class="jr"><em>Bioengineering &amp; Translational Medicine</em> <strong>11</strong>, e70070</span></span></li>
+	         <li><span class="yr">2024</span><span><span class="role-tag co">Co-led</span> <a href="https://doi.org/10.1002/btm2.10662" target="_blank" rel="noopener noreferrer">Tolerability of a piezoelectric microneedle electroporator in human subjects</a><br /><span class="jr"><em>Bioengineering &amp; Translational Medicine</em> <strong>9</strong>, e10662</span></span></li>
 	       </ul>
 	     </div>
 	   </section>
@@ -334,12 +340,12 @@
 	     <div class="go"><a href="https://pankajrohilla.com/Projects/NFJI.html">Jet injection project <span aria-hidden="true">&rarr;</span></a><a href="https://pankajrohilla.com/Projects/microjets.html">Microjets project <span aria-hidden="true">&rarr;</span></a></div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
-	         <li><span class="yr">2023</span><span><a href="https://doi.org/10.1007/s00348-023-03625-8" target="_blank" rel="noopener noreferrer">Focused, high-speed liquid jets induced via low-voltage sparks in capillary tubes</a><br /><span class="jr"><em>Experiments in Fluids</em> <strong>64</strong>, 90</span></span></li>
-	         <li><span class="yr">2021</span><span><a href="https://doi.org/10.1016/j.ijpharm.2021.120547" target="_blank" rel="noopener noreferrer">Effect of air pockets in drug delivery via jet injections</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>602</strong>, 120547</span></span></li>
-	         <li><span class="yr">2020</span><span><a href="https://doi.org/10.1016/j.jddst.2020.102043" target="_blank" rel="noopener noreferrer">Loading effects on the performance of needle-free jet injections in different skin models</a><br /><span class="jr"><em>Journal of Drug Delivery Science and Technology</em> <strong>60</strong>, 102043</span></span></li>
-	         <li><span class="yr">2020</span><span><a href="https://doi.org/10.1016/j.ijpharm.2020.119714" target="_blank" rel="noopener noreferrer">Feasibility of laser induced jets in needle free jet injections</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>589</strong>, 119714</span></span></li>
-	         <li><span class="yr">2019</span><span><a href="https://doi.org/10.1016/j.jddst.2019.101167" target="_blank" rel="noopener noreferrer">Characterization of jets for impulsively-started needle-free jet injectors: Influence of fluid properties</a><br /><span class="jr"><em>Journal of Drug Delivery Science and Technology</em> <strong>53</strong>, 101167</span></span></li>
-	         <li><span class="yr">2019</span><span><a href="https://doi.org/10.1016/j.ijpharm.2019.118503" target="_blank" rel="noopener noreferrer">In-vitro studies of jet injections</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>568</strong>, 118503</span></span></li>
+	         <li><span class="yr">2023</span><span><span class="role-tag led">Led</span> <a href="https://doi.org/10.1007/s00348-023-03625-8" target="_blank" rel="noopener noreferrer">Focused, high-speed liquid jets induced via low-voltage sparks in capillary tubes</a><br /><span class="jr"><em>Experiments in Fluids</em> <strong>64</strong>, 90</span></span></li>
+	         <li><span class="yr">2021</span><span><span class="role-tag led">Led</span> <a href="https://doi.org/10.1016/j.ijpharm.2021.120547" target="_blank" rel="noopener noreferrer">Effect of air pockets in drug delivery via jet injections</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>602</strong>, 120547</span></span></li>
+	         <li><span class="yr">2020</span><span><span class="role-tag led">Led</span> <a href="https://doi.org/10.1016/j.jddst.2020.102043" target="_blank" rel="noopener noreferrer">Loading effects on the performance of needle-free jet injections in different skin models</a><br /><span class="jr"><em>Journal of Drug Delivery Science and Technology</em> <strong>60</strong>, 102043</span></span></li>
+	         <li><span class="yr">2020</span><span><span class="role-tag led">Led</span> <a href="https://doi.org/10.1016/j.ijpharm.2020.119714" target="_blank" rel="noopener noreferrer">Feasibility of laser induced jets in needle free jet injections</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>589</strong>, 119714</span></span></li>
+	         <li><span class="yr">2019</span><span><span class="role-tag led">Led</span> <a href="https://doi.org/10.1016/j.jddst.2019.101167" target="_blank" rel="noopener noreferrer">Characterization of jets for impulsively-started needle-free jet injectors: Influence of fluid properties</a><br /><span class="jr"><em>Journal of Drug Delivery Science and Technology</em> <strong>53</strong>, 101167</span></span></li>
+	         <li><span class="yr">2019</span><span><span class="role-tag led">Led</span> <a href="https://doi.org/10.1016/j.ijpharm.2019.118503" target="_blank" rel="noopener noreferrer">In-vitro studies of jet injections</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>568</strong>, 118503</span></span></li>
 	       </ul>
 	     </div>
 	   </section>
@@ -356,9 +362,9 @@
 	     <div class="go"><a href="https://pankajrohilla.com/Projects/eyedrop.html">Eye drops project <span aria-hidden="true">&rarr;</span></a><a href="https://pankajrohilla.com/Projects/tattooing.html">Tattooing project <span aria-hidden="true">&rarr;</span></a><a href="https://pankajrohilla.com/Projects/injections.html">Injections project <span aria-hidden="true">&rarr;</span></a></div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
-	         <li><span class="yr">2025</span><span><a href="https://doi.org/10.1016/j.ijpharm.2025.125400" target="_blank" rel="noopener noreferrer">Delivery of viscous drops and jets to eyeball replicas</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>674</strong>, 125400</span></span></li>
-	         <li><span class="yr">2022</span><span><a href="https://doi.org/10.1007/s12650-021-00816-5" target="_blank" rel="noopener noreferrer">Visualization of drug delivery via tattooing: effect of needle reciprocating frequency and fluid properties</a><br /><span class="jr"><em>Journal of Visualization</em> <strong>25</strong>, 501–509</span></span></li>
-	         <li><span class="yr">2021</span><span><a href="https://doi.org/10.1016/j.ijpharm.2021.120530" target="_blank" rel="noopener noreferrer">Understanding the effect of counterpressure buildup during syringe injections</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>602</strong>, 120530</span></span></li>
+	         <li><span class="yr">2025</span><span><span class="role-tag co">Co-led</span> <a href="https://doi.org/10.1016/j.ijpharm.2025.125400" target="_blank" rel="noopener noreferrer">Delivery of viscous drops and jets to eyeball replicas</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>674</strong>, 125400</span></span></li>
+	         <li><span class="yr">2021</span><span><span class="role-tag co">Co-led</span> <a href="https://doi.org/10.1016/j.ijpharm.2021.120530" target="_blank" rel="noopener noreferrer">Understanding the effect of counterpressure buildup during syringe injections</a><br /><span class="jr"><em>International Journal of Pharmaceutics</em> <strong>602</strong>, 120530</span></span></li>
+	         <li><span class="yr">2022</span><span><span class="role-tag">Contributed</span> <a href="https://doi.org/10.1007/s12650-021-00816-5" target="_blank" rel="noopener noreferrer">Visualization of drug delivery via tattooing: effect of needle reciprocating frequency and fluid properties</a><br /><span class="jr"><em>Journal of Visualization</em> <strong>25</strong>, 501–509</span></span></li>
 	       </ul>
 	     </div>
 	   </section>
@@ -379,12 +385,12 @@
 	     <div class="go"><a href="https://pankajrohilla.com/Projects/Flamingoes.html">Flamingos project <span aria-hidden="true">&rarr;</span></a><a href="https://pankajrohilla.com/Projects/Manu.html">Manu project <span aria-hidden="true">&rarr;</span></a><a href="https://pankajrohilla.com/Projects/fluid_ejections.html">Fluid ejections project <span aria-hidden="true">&rarr;</span></a><a href="https://pankajrohilla.com/Projects/Water_walking.html">Water walking project <span aria-hidden="true">&rarr;</span></a></div>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
-	         <li><span class="yr">2026</span><span><a href="https://doi.org/10.64898/2026.10.27.762288" target="_blank" rel="noopener noreferrer">Viscoelastic liquid lassos extend the defensive reach of termite soldiers</a><br /><span class="jr"><em>bioRxiv</em>, preprint</span></span></li>
-	         <li><span class="yr">2025</span><span><a href="https://doi.org/10.1073/pnas.2503495122" target="_blank" rel="noopener noreferrer">Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture</a><br /><span class="jr"><em>PNAS</em> <strong>122</strong>, e2503495122</span></span></li>
-	         <li><span class="yr">2025</span><span><a href="https://doi.org/10.1098/rsfs.2024.0056" target="_blank" rel="noopener noreferrer">Mastering the Manu—how humans create large splashes</a><br /><span class="jr"><em>Interface Focus</em> <strong>15</strong>, 20240056</span></span></li>
-	         <li><span class="yr">2025</span><span><a href="https://doi.org/10.1101/2024.06.17.599397" target="_blank" rel="noopener noreferrer">Interfacial vortex recapture enhances thrust in tiny water skaters</a><br /><span class="jr"><em>bioRxiv</em>, preprint</span></span></li>
-	         <li><span class="yr">2024</span><span><a href="https://doi.org/10.1093/icb/icae077" target="_blank" rel="noopener noreferrer">Limb loss and specialized leg dynamics in tiny water-walking insects</a><br /><span class="jr"><em>Integrative and Comparative Biology</em> <strong>64</strong>, 1034–1043</span></span></li>
-	         <li><span class="yr">2024</span><span><a href="https://doi.org/10.1146/annurev-chembioeng-100722-113148" target="_blank" rel="noopener noreferrer">Fluid ejections in nature</a><br /><span class="jr"><em>Annual Review of Chemical and Biomolecular Engineering</em> <strong>15</strong>, 187–217</span></span></li>
+	         <li><span class="yr">2025</span><span><span class="role-tag co">Co-led</span> <a href="https://doi.org/10.1098/rsfs.2024.0056" target="_blank" rel="noopener noreferrer">Mastering the Manu—how humans create large splashes</a><br /><span class="jr"><em>Interface Focus</em> <strong>15</strong>, 20240056</span></span></li>
+	         <li><span class="yr">2025</span><span><span class="role-tag co">Co-led</span> <a href="https://doi.org/10.1101/2024.06.17.599397" target="_blank" rel="noopener noreferrer">Interfacial vortex recapture enhances thrust in tiny water skaters</a><br /><span class="jr"><em>bioRxiv</em>, preprint</span></span></li>
+	         <li><span class="yr">2026</span><span><span class="role-tag">Contributed</span> <a href="https://doi.org/10.64898/2026.10.27.762288" target="_blank" rel="noopener noreferrer">Viscoelastic liquid lassos extend the defensive reach of termite soldiers</a><br /><span class="jr"><em>bioRxiv</em>, preprint</span></span></li>
+	         <li><span class="yr">2025</span><span><span class="role-tag">Contributed</span> <a href="https://doi.org/10.1073/pnas.2503495122" target="_blank" rel="noopener noreferrer">Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture</a><br /><span class="jr"><em>PNAS</em> <strong>122</strong>, e2503495122</span></span></li>
+	         <li><span class="yr">2024</span><span><span class="role-tag">Contributed</span> <a href="https://doi.org/10.1093/icb/icae077" target="_blank" rel="noopener noreferrer">Limb loss and specialized leg dynamics in tiny water-walking insects</a><br /><span class="jr"><em>Integrative and Comparative Biology</em> <strong>64</strong>, 1034–1043</span></span></li>
+	         <li><span class="yr">2024</span><span><span class="role-tag">Contributed</span> <a href="https://doi.org/10.1146/annurev-chembioeng-100722-113148" target="_blank" rel="noopener noreferrer">Fluid ejections in nature</a><br /><span class="jr"><em>Annual Review of Chemical and Biomolecular Engineering</em> <strong>15</strong>, 187–217</span></span></li>
 	       </ul>
 	     </div>
 	   </section>
@@ -395,9 +401,9 @@
 	     <p>Before my PhD, I worked on surfactant solutions and on charge transport in carbon electrodes for supercapacitors.</p>
 	     <div class="pubs">
 	       <ul aria-label="Publications">
-	         <li><span class="yr">2020</span><span><a href="https://doi.org/10.1021/acs.langmuir.0c00908" target="_blank" rel="noopener noreferrer">Robust method to determine critical micelle concentration via spreading oil drops on surfactant solutions</a><br /><span class="jr"><em>Langmuir</em> <strong>36</strong>, 8100–8110</span></span></li>
-	         <li><span class="yr">2018</span><span><a href="https://doi.org/10.1007/s10008-018-3903-5" target="_blank" rel="noopener noreferrer">Charge transport in carbon electrodes made by electrospray of precursor sol and subsequent carbonization in situ</a><br /><span class="jr"><em>Journal of Solid State Electrochemistry</em> <strong>22</strong>, 2149–2157</span></span></li>
-	         <li><span class="yr">2017</span><span><a href="https://doi.org/10.1007/s11581-017-2048-3" target="_blank" rel="noopener noreferrer">Charge transport in activated carbon electrodes: the behaviour of three electrolytes vis-à-vis their specific conductance</a><br /><span class="jr"><em>Ionics</em> <strong>23</strong>, 2037–2044</span></span></li>
+	         <li><span class="yr">2017</span><span><span class="role-tag led">Led</span> <a href="https://doi.org/10.1007/s11581-017-2048-3" target="_blank" rel="noopener noreferrer">Charge transport in activated carbon electrodes: the behaviour of three electrolytes vis-à-vis their specific conductance</a><br /><span class="jr"><em>Ionics</em> <strong>23</strong>, 2037–2044</span></span></li>
+	         <li><span class="yr">2020</span><span><span class="role-tag">Contributed</span> <a href="https://doi.org/10.1021/acs.langmuir.0c00908" target="_blank" rel="noopener noreferrer">Robust method to determine critical micelle concentration via spreading oil drops on surfactant solutions</a><br /><span class="jr"><em>Langmuir</em> <strong>36</strong>, 8100–8110</span></span></li>
+	         <li><span class="yr">2018</span><span><span class="role-tag">Contributed</span> <a href="https://doi.org/10.1007/s10008-018-3903-5" target="_blank" rel="noopener noreferrer">Charge transport in carbon electrodes made by electrospray of precursor sol and subsequent carbonization in situ</a><br /><span class="jr"><em>Journal of Solid State Electrochemistry</em> <strong>22</strong>, 2149–2157</span></span></li>
 	       </ul>
 	     </div>
 	   </section>
