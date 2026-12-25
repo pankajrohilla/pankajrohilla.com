@@ -177,6 +177,88 @@
       .writing-sidebar iframe { max-width: 100%; }
     }
     /* ---------- end Phone layout ---------- */
+    /* ---------- Article: text and pictures share one 600 px column ---------- */
+    .article { max-width: 600px; }
+    .article p { line-height: 1.5; margin: 0 0 0.75em; }
+    .article h1 { font-size: 1.5rem; line-height: 28px; margin: 0 0 0.5rem; }
+    .article h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.8rem 0 0.6em; }
+    .article .deck { color: #5a5a5a; margin-bottom: 1.1rem; }
+    .article .opening::first-letter { float: left; font-size: 2.95em; line-height: 0.83; padding: 0.06em 0.1em 0 0; margin-bottom: -0.05em; color: #800020; }
+    .article figure { position: relative; margin: 2rem 0; }
+    .article figcaption, .article .note { margin: 0.6em 0 0; font-size: 12px; line-height: 1.45; color: #5a5a5a; }
+    .article .ct { font-weight: 700; margin: 0 0 0.6rem; }
+    .cutfig canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #f2b632; }
+    .cut-btn { position: absolute; right: 10px; top: 10px; padding: 0.25rem 0.7rem; font: 12px 'Libre Baskerville', Georgia, serif; color: #2a211c; background: rgba(255,252,244,0.9); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+    /* opening picture */
+    .hero { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #f3ead9; }
+    .hero > * { position: absolute; will-change: transform; }
+    .hero img { max-width: none; height: auto; filter: drop-shadow(3px 5px 4px rgba(30,18,10,0.35)); }
+    .hero .sun { width: 58%; aspect-ratio: 1; border-radius: 50%; background: #f0b9a0; left: 24%; top: 9%; }
+    .hero .dots { inset: -20%; background: radial-gradient(rgba(200,110,60,0.35) 28%, transparent 30%) 0 0 / 11px 11px; -webkit-mask: linear-gradient(transparent 45%, #000); mask: linear-gradient(transparent 45%, #000); }
+    /* sticky scenes */
+    .stick { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 8px; }
+    .stick::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 34px; background: linear-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
+    .step { min-height: 42vh; padding-top: 40px; }
+    .step .tx { position: sticky; top: calc(var(--sh, 300px) + 40px); padding-bottom: 24px; opacity: 0; transition: opacity 0.25s; }
+    .step.on .tx { opacity: 1; }
+    .step:last-child { min-height: 24vh; }
+    .dive canvas { display: block; width: 100%; height: min(60vh, 540px); }
+    .dive .step { min-height: 62vh; } .dive .step:nth-child(4) { min-height: 100vh; } .dive .step:last-child { min-height: 48vh; }
+    .roto .parts { aspect-ratio: 895 / 215; margin: 14px 0; }
+    .roto .parts svg, .roto .parts img { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
+    .roto .part { transition: opacity 0.35s, transform 0.12s linear; transform-box: fill-box; transform-origin: 100% 50%; }
+    /* charts */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+    .article button { font-family: 'Libre Baskerville', Georgia, serif; }
+    .tabs button, .race button, .guess button { font-size: 13px; line-height: 1.3; padding: 0 14px; min-height: 40px; color: #1d1713; background: #fff; border: 1px solid #b9b2aa; border-radius: 6px; cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: #800020; border-color: #800020; color: #fff; }
+    .article button:focus-visible, .guess input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .row { display: grid; grid-template-columns: 8.6rem 1fr; align-items: center; gap: 0 10px; margin: 0 0 9px; font-size: 13px; }
+    .row b { font-weight: 400; } .row.ours b { font-weight: 700; }
+    .row .track { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 6.4rem; }
+    .row .bar { flex: none; height: 20px; min-width: 1px; background: #a39b92; transform-origin: 0 50%; transition: width 0.6s; }
+    .row.ours .bar { background: #800020; }
+    .row .val { white-space: nowrap; }
+    .grow .bar { transform: scaleX(0); transition: transform 0.9s, width 0.6s; } .grow.in .bar { transform: none; }
+    .row[hidden] { display: none; }
+    .race .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .race .two > div { background: #f7f5f2; padding: 14px; }
+    .race h3, .people h3 { font-size: 14px; margin: 0 0 10px; }
+    .race button { width: 100%; background: #800020; border-color: #800020; color: #fff; } .race button:disabled { background: #cbbfc2; border-color: #cbbfc2; color: #4b3a3f; cursor: default; }
+    .race .do-0 { width: auto; margin-top: 10px; background: #fff; color: #1d1713; border-color: #b9b2aa; }
+    .dots10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 12px 0; } .dots10 i { aspect-ratio: 1; border-radius: 50%; background: #ddd6cd; } .dots10 i.on { background: #f2b632; box-shadow: 0 0 0 2px #d6771c; }
+    .race output { display: block; font-size: 12px; line-height: 1.45; min-height: 4.4em; }
+    .guess { background: #f7f5f2; padding: 16px; }
+    .guess label { display: block; }
+    .scale { position: relative; height: 46px; } .scale input { position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; margin: 0; accent-color: #800020; cursor: pointer; }
+    .ends { display: flex; justify-content: space-between; font-size: 12px; color: #5a5a5a; margin-bottom: 12px; }
+    .guess output { font-weight: 700; } .guess .msg { font-weight: 700; margin: 12px 0; }
+    .guess button { background: #800020; border-color: #800020; color: #fff; }
+    .pain div { display: grid; grid-template-columns: 9.4rem 1fr; gap: 10px; align-items: center; font-size: 13px; line-height: 1.3; margin-bottom: 8px; }
+    .pain .ax { position: relative; height: 28px; background: linear-gradient(#c9c2ba, #c9c2ba) 0 50% / 100% 1px no-repeat; }
+    .pain .sd { position: absolute; top: 12px; height: 4px; background: rgba(120,110,100,0.4); left: calc((var(--m) - var(--s)) * 10%); width: calc(var(--s) * 20%); }
+    .pain .pt { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6d655d; left: 0; transition: left 0.9s; } .pain.in .pt { left: calc(var(--m) * 10%); }
+    .pain .hot .pt { background: #800020; } .pain .hot { font-weight: 700; }
+    .pain em { position: absolute; top: 5px; font-style: normal; font-weight: 400; left: calc((var(--m) + var(--s)) * 10% + 8px); }
+    .people .grp { margin-bottom: 14px; } .people h3 { margin: 0 0 6px; } .people h3 span { font-weight: 400; }
+    .heads { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; max-width: 460px; } .heads i { aspect-ratio: 0.62; background: #ddd6cd; clip-path: path('M0 0'); clip-path: polygon(50% 0, 72% 6%, 76% 20%, 68% 34%, 92% 42%, 100% 60%, 92% 100%, 8% 100%, 0 60%, 8% 42%, 32% 34%, 24% 20%, 28% 6%); transition: background 0.3s; } .heads i.on { background: #800020; }
+    .days .row .track { padding-right: 7.4rem; }
+    .papers { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.4rem; margin: 2.8rem 0 1rem; }
+    .papers h2 { margin: 0 0 0.8rem; font-size: 1.1rem; } .papers p { margin-bottom: 0.9rem; } .papers small { font-size: 12px; color: #444; line-height: 1.45; display: block; }
+    @media (max-width: 480px) { .row { grid-template-columns: 6.9rem 1fr; } .row .track { padding-right: 5.9rem; } .days .row .track { padding-right: 8.2rem; } .pain div { grid-template-columns: 7.4rem 1fr; } .race .two { grid-template-columns: 1fr; } .race output { min-height: 0; } .guess { padding: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .article * { transition: none !important; } }
+    /* flamingos */
+    .hero { background: #cfe8dc; } .hero canvas { inset: 0; width: 100%; height: 100%; display: block; }
+    .tricks canvas, .chase canvas, .count canvas { display: block; width: 100%; } .tricks canvas { height: min(48vh, 380px, 82vw); } .chase canvas, .count canvas { height: auto; }
+    .tricks .step { min-height: 58vh; } .tricks .step:first-of-type { min-height: 44vh; } .tricks .step:last-child { min-height: 48vh; }
+    .article .vid { display: block; position: relative; width: 100%; padding: 0; border: 0; background: #14293a; cursor: pointer; aspect-ratio: 16 / 9; overflow: hidden; } .vid img, .vid iframe { display: block; width: 100%; height: 100%; object-fit: cover; border: 0; } .vid span { position: absolute; left: 50%; top: 50%; width: 78px; height: 54px; margin: -27px 0 0 -39px; border-radius: 12px; background: #800020; box-shadow: 0 3px 12px rgba(0,0,0,.45); } .vid span::after { content: ''; position: absolute; left: 31px; top: 16px; border: solid transparent; border-width: 11px 0 11px 19px; border-left-color: #fff; } .vid:hover span { background: #5a0016; }
+    .photo img { display: block; width: 100%; height: auto; }
+    .read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 12px 0 0; } .read .big { font-size: 1.7rem; font-weight: 700; color: #800020; } .read .sub { font-size: 13px; font-weight: 700; } .chase .note, .count .note { min-height: 3em; }
+    .fire { font-size: 14px; font-weight: 700; min-height: 44px; min-width: 130px; padding: 0 22px; margin-top: 12px; border: 0; border-radius: 6px; background: #800020; color: #fff; cursor: pointer; } .fire:hover { background: #5a0016; }
+    .chase .lab { font-size: 13px; font-weight: 700; margin: 0 0 6px; } .chase .tabs { margin-bottom: 0.7rem; }
+    .range .row { grid-template-columns: 11rem 1fr; } .range .bar { margin-left: var(--a); width: var(--w); } .range .row .track { padding-right: 6rem; }
+    .comic { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; } .comic img { display: block; width: 100%; height: auto; }
+    @media (max-width: 480px) { .range .row { grid-template-columns: 7.8rem 1fr; } .range .row .track { padding-right: 5rem; } .comic { grid-template-columns: 1fr; } }
   </style>
 </head>
 <body>
@@ -200,41 +282,59 @@
    </nav>
 
     <!-- Center: Bio text -->
-	<aside class="writing-sidebar">
-	   
-	  <h3> <img src="PNAS.jpg" alt="Example Image" width="100" /> </h3>
-	  
-	  <h2>Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture</h2>  
-		  
- 	 <p>Victor M. Ortega-Jimenez, Tien Yee,  <span class="highlight"><em>Pankaj Rohilla</em></span>, Benjamin Seleb, Jake Belair, and Saad Bhamla</p>
-	 
-	 <p>Flamingos feature one of the most sophisticated filter-feeding systems among birds, characterized by upside-down feeding, comb-like lamellae, and a piston-like tongue. However, the hydrodynamic functions of their L-shaped chattering beak, S-curved neck, and distinct behaviors such as stomping and feeding against the flow remain a mystery. Combining live flamingo experiments with live brine shrimp and passive particles, bioinspired physical models, and 3D CFD simulations, we show that flamingos generate self-induced vortical traps using their heads, beaks, and feet to capture agile planktonic prey in harsh fluid environments. When retracting their heads rapidly (~40 cm/s), flamingos generate tornado-like vortices that stir up and upwell bottom sediments and live shrimp aided by their L-shaped beak. Remarkably, they also induce directional flows (~7 cm/s) through asymmetric beak chattering underwater (~12 Hz). Their morphing feet create horizontal eddies during stomping, lifting, and concentrating sediments and brine shrimp, while trapping fast-swimming invertebrates, as confirmed by using a 3D-printed morphing foot model. During interfacial skimming, flamingos produce a vortical recirculation zone at the beak’s tip, aiding in prey capture. Experiments using a flamingo-inspired particle collection system indicate that beak chattering improves capture rates by ~7×. These findings offer design principles for bioinspired particle collection systems that may be applied to remove pollutants and harmful microorganisms from water bodies. </p>
-	 
-	  <p> Read the paper <a href="flamingo_paper.pdf">here</a>.</p>
-	 
-	 <h3 style="margin-bottom: 0rem;">Media </h3>
-	 
-	 <p> 
-	<a href="https://greekreporter.com/2025/05/14/flamingos-water-tornadoes-capture-prey/" target="_blank">
-	   <img src="Greek_rep.jpg" alt="Example Image" width="100" />  <a href="https://www.sciencedaily.com/releases/2025/05/250512172601.htm" target="_blank">
-	   <img src="sd-logo.png" alt="Example Image" width="100" />
-	 </a> 
-	 </p>
-	 
-	 
-	 <h3>Comics </h3>
-	 
-	 <div class="image-pair">
-	   <img src="flamingos_comic_p1.png" alt="Flamingo p1" />
-	   <img src="flamingos_comic_p2.png" alt="Flamingo p2" />
-	 </div>
-	   
-	  <!-- Continue similarly for earlier years… -->
-	</aside>
-	
-    
+	<aside class="writing-sidebar"><article class="article">
+	  <h1>Flamingos make their own tornadoes</h1>
+	  <p class="deck">A feeding flamingo looks calm. Under the water, it is stomping, clapping and spinning up whirlpools to trap its dinner.</p>
 
-  
+	  <figure class="open"><div class="hero" role="img" aria-label="Paper cutout of a flamingo lifting its head from a shallow pond, with a swirling column of water and shrimp rising after it"><canvas></canvas></div></figure>
 
+	  <p class="opening">Flamingos eat upside down. They lower their heads until the beak points back at their own feet, then pump water through it. Rows of tiny combs inside the beak catch the food.</p>
+	  <p>So people have long thought of them as gentle strainers, taking whatever drifts by. But much of what they eat can swim away. Brine shrimp and tiny crustaceans live in muddy, salty lakes, and they dodge. How does a bird with its head on upside down catch them?</p>
+
+	  <figure class="photo"><img src="flamingos/feeding.webp" width="664" height="585" alt="Photo of a pink flamingo's head underwater, upside down, with its bent black beak lying flat just above the bottom of a tank"><figcaption>Feeding position. The beak&rsquo;s bend lets its tip lie flat along the bottom. Photo: <a href="https://doi.org/10.1073/pnas.2503495122" target="_blank" rel="noopener noreferrer">Ortega-Jimenez and colleagues, <em>PNAS</em>, 2025</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>), cropped.</figcaption></figure>
+	  <p>We filmed Chilean flamingos at the Nashville Zoo, lighting the water with a laser so that we could see it move. Then we built copies of a flamingo&rsquo;s head and foot to test each move by itself.</p>
+
+	  <figure><button type="button" class="vid" data-yt="_tUW21S7G3U" data-title="Flamingos Create Water Tornadoes to Trap Prey" aria-label="Play the video: Flamingos Create Water Tornadoes to Trap Prey"><img src="flamingos/video.webp" width="1314" height="665" alt="Three film frames of a flamingo pulling its head out of the water, with a thin swirling column rising below its beak"><span></span></button><figcaption>&ldquo;Flamingos Create Water Tornadoes to Trap Prey.&rdquo; Video: EarthSky. <a href="https://www.youtube.com/watch?v=_tUW21S7G3U" target="_blank" rel="noopener noreferrer">Watch on YouTube</a>. Cover: film frames from <a href="https://doi.org/10.1073/pnas.2503495122" target="_blank" rel="noopener noreferrer">our paper</a> (CC BY 4.0), about a tenth of a second apart.</figcaption></figure>
+
+	  <h2>Four ways to stir a pond</h2>
+	  <section class="tricks"><div class="stick"><canvas role="img" aria-label="Close-up of a flamingo's head and foot underwater, showing the four ways it moves the water"></canvas></div>
+	    <div class="step"><div class="tx"><p>The head is upside down, so the top half of the beak is underneath, flat against the mud. Shrimp and food are scattered along the bottom.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>1. Pull.</strong> The bird jerks its head up at about 40 centimeters a second. The flat beak sucks water up behind it, and a small tornado lifts mud and shrimp off the bottom.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>2. Clap.</strong> It snaps its beak open and shut about 12 times a second. Only one half does most of the moving, so the water doesn&rsquo;t just slosh. It flows steadily upward, toward the mouth.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>3. Stomp.</strong> Its webbed feet spread open on the way down and fold on the way up, like an umbrella. Each stomp rolls a whirlpool forward, right to where the beak is waiting.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>4. Skim.</strong> At the surface, the bird moves with its beak tip trailing behind. The head leaves a wake of whirlpools, and the bent tip sits in the calm pocket where food collects.</p><p class="note">Illustrations based on our films, flow measurements and simulations. Speeds are from the paper; motions are slowed. Ortega-Jimenez and colleagues, 2025.</p></div></div>
+	  </section>
+
+	  <h2>Could a shrimp swim away?</h2>
+	  <p>Choose who is swimming and what is pulling. The animal starts 10 centimeters away and swims for its life.</p>
+	  <figure class="chase"><p class="lab">The swimmer</p><div class="tabs t1"><button type="button" data-v="0">Brine shrimp</button><button type="button" data-v="1">Copepod</button><button type="button" data-v="2">Water boatman</button></div><p class="lab">The trap</p><div class="tabs t2"><button type="button" data-v="0">Beak clapping</button><button type="button" data-v="1">Foot stomping</button></div><canvas role="img" aria-label="A small water animal trying to swim away from a flamingo's beak or foot"></canvas>
+	    <button class="fire" type="button">Swim!</button>
+	    <div class="read"><span class="big"></span><span class="sub"></span></div><p class="note" aria-live="polite"></p><figcaption>A simple race using top speeds from the paper: currents of about 7 (beak) and 16 (model foot) centimeters a second, against each animal&rsquo;s fastest swimming. It assumes the current stays at full strength the whole way. Real ones fade with distance. Ortega-Jimenez and colleagues, 2025.</figcaption></figure>
+	  <p>In our tanks, brine shrimp couldn&rsquo;t escape the beak, the foot or the tornado. The water boatman is a much stronger swimmer, but even it got caught in the whirlpools from our model foot.</p>
+
+	  <h2>How much does clapping help?</h2>
+	  <p>We put a small pump inside a real beak, donated by Zoo Atlanta after a flamingo died, to stand in for the tongue. Then we let it feed on live shrimp, first with the beak still, then with it clapping.</p>
+	  <figure class="count"><canvas role="img" aria-label="Two beaks feeding side by side. The clapping one catches far more shrimp"></canvas>
+	    <button class="fire" type="button">Start feeding</button>
+	    <div class="read"><span class="big"></span><span class="sub"></span></div><p class="note" aria-live="polite"></p><figcaption>Counts follow the trend lines in our published graph: 1.6 shrimp a second for the pump alone and 11.6 with clapping. Played at twice real speed. Ortega-Jimenez and colleagues, 2025.</figcaption></figure>
+	  <p>Clapping caught about seven times as many shrimp. When we tried fine graphite dust instead, it collected about nine times as much.</p>
+
+	  <h2>Why the strange beak?</h2>
+	  <p>The bend that makes a flamingo look so odd seems to be what makes these tricks work. It lays the beak flat against the mud for the pull, and it puts the tip in the calm part of the wake for the skim.</p>
+	  <p>Chicks hatch with straight beaks and are fed by their parents at first. The flamingos&rsquo; extinct relatives had straighter beaks too. Bending may have opened up a whole menu of smaller, faster prey.</p>
+
+	  <h2>What we still need to learn</h2>
+	  <p>We haven&rsquo;t seen inside the beak while it feeds. How the tongue, the combs and the clapping work together is still a puzzle, and so is how the combs stay clean. We would also like to know whether a flock feeding together stirs up more food for everyone.</p>
+	  <p>There is a practical side as well. Filters clog, and that is a big problem in industry. A device that claps and swirls like a flamingo could help collect pollutants or harmful microbes from water.</p>
+
+	  <h2>The comic</h2>
+	  <figure><div class="comic"><a href="flamingos/comic_1.webp" target="_blank"><img src="flamingos/comic_1.webp" width="750" height="1050" loading="lazy" alt="Comic page 1, Fantastic Flamingo: tornado-like vortices from pulling the head up, and morphing webbed feet"></a><a href="flamingos/comic_2.webp" target="_blank"><img src="flamingos/comic_2.webp" width="750" height="1050" loading="lazy" alt="Comic page 2: skimming backward at the surface, and filters inspired by the clapping beak"></a></div><figcaption>&ldquo;Fantastic Flamingo,&rdquo; a comic by Matteo Farinella with the Bhamla Lab. Select a page to enlarge it.</figcaption></figure>
+
+	  <div class="papers"><h2>The paper</h2>
+	    <p><a href="https://doi.org/10.1073/pnas.2503495122" target="_blank" rel="noopener noreferrer">Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture</a><small>Victor M. Ortega-Jimenez, Tien Yee, Pankaj Rohilla, Benjamin Seleb, Jake Belair and Saad Bhamla. <em>PNAS</em> <strong>122</strong>, e2503495122 (2025)</small></p>
+	    <p><small>In the news: <a href="https://news.berkeley.edu/2025/05/12/flamingos-create-water-tornados-to-trap-their-prey/" target="_blank" rel="noopener noreferrer">Berkeley News</a>, <a href="https://www.cbc.ca/radio/asithappens/study-finds-flamingo-create-water-tornadoes-to-eat-1.7542648" target="_blank" rel="noopener noreferrer">CBC Radio</a>, <a href="https://www.sciencedaily.com/releases/2025/05/250512172601.htm" target="_blank" rel="noopener noreferrer">ScienceDaily</a>, <a href="https://greekreporter.com/2025/05/14/flamingos-water-tornadoes-capture-prey/" target="_blank" rel="noopener noreferrer">Greek Reporter</a></small></p>
+	    <p><small>Funding: National Science Foundation (CAREER iOS-1941933), the Open Philanthropy Project, the University of Maine, the University of California, Berkeley, and an Eckert Postdoctoral Fellowship at Georgia Tech. Animal work was approved by Georgia Tech&rsquo;s animal care committee. The authors declared no competing interests.</small></p></div>
+	</article></aside>
+  <script src="flamingos/story.js" defer></script>
 </body>
 </html>
