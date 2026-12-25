@@ -177,6 +177,76 @@
       .writing-sidebar iframe { max-width: 100%; }
     }
     /* ---------- end Phone layout ---------- */
+    /* ---------- Article: text and pictures share one 600 px column ---------- */
+    .article { max-width: 600px; }
+    .article p { line-height: 1.5; margin: 0 0 0.75em; }
+    .article h1 { font-size: 1.5rem; line-height: 28px; margin: 0 0 0.5rem; }
+    .article h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.8rem 0 0.6em; }
+    .article .deck { color: #5a5a5a; margin-bottom: 1.1rem; }
+    .article .opening::first-letter { float: left; font-size: 2.95em; line-height: 0.83; padding: 0.06em 0.1em 0 0; margin-bottom: -0.05em; color: #800020; }
+    .article figure { position: relative; margin: 2rem 0; }
+    .article figcaption, .article .note { margin: 0.6em 0 0; font-size: 12px; line-height: 1.45; color: #5a5a5a; }
+    .article .ct { font-weight: 700; margin: 0 0 0.6rem; }
+    .cutfig canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #f2b632; }
+    .cut-btn { position: absolute; right: 10px; top: 10px; padding: 0.25rem 0.7rem; font: 12px 'Libre Baskerville', Georgia, serif; color: #2a211c; background: rgba(255,252,244,0.9); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+    /* opening picture */
+    .hero { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #f3ead9; }
+    .hero > * { position: absolute; will-change: transform; }
+    .hero img { max-width: none; height: auto; filter: drop-shadow(3px 5px 4px rgba(30,18,10,0.35)); }
+    .hero .sun { width: 58%; aspect-ratio: 1; border-radius: 50%; background: #f0b9a0; left: 24%; top: 9%; }
+    .hero .dots { inset: -20%; background: radial-gradient(rgba(200,110,60,0.35) 28%, transparent 30%) 0 0 / 11px 11px; -webkit-mask: linear-gradient(transparent 45%, #000); mask: linear-gradient(transparent 45%, #000); }
+    /* sticky scenes */
+    .stick { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 8px; }
+    .stick::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 34px; background: linear-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
+    .step { min-height: 42vh; padding-top: 40px; }
+    .step .tx { position: sticky; top: calc(var(--sh, 300px) + 40px); padding-bottom: 24px; opacity: 0; transition: opacity 0.25s; }
+    .step.on .tx { opacity: 1; }
+    .step:last-child { min-height: 24vh; }
+    .dive canvas { display: block; width: 100%; height: min(60vh, 540px); }
+    .dive .step { min-height: 62vh; } .dive .step:nth-child(4) { min-height: 100vh; } .dive .step:last-child { min-height: 48vh; }
+    .roto .parts { aspect-ratio: 895 / 215; margin: 14px 0; }
+    .roto .parts svg, .roto .parts img { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
+    .roto .part { transition: opacity 0.35s, transform 0.12s linear; transform-box: fill-box; transform-origin: 100% 50%; }
+    /* charts */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+    .article button { font-family: 'Libre Baskerville', Georgia, serif; }
+    .tabs button, .race button, .guess button { font-size: 13px; line-height: 1.3; padding: 0 14px; min-height: 40px; color: #1d1713; background: #fff; border: 1px solid #b9b2aa; border-radius: 6px; cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: #800020; border-color: #800020; color: #fff; }
+    .article button:focus-visible, .guess input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .row { display: grid; grid-template-columns: 8.6rem 1fr; align-items: center; gap: 0 10px; margin: 0 0 9px; font-size: 13px; }
+    .row b { font-weight: 400; } .row.ours b { font-weight: 700; }
+    .row .track { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 6.4rem; }
+    .row .bar { flex: none; height: 20px; min-width: 1px; background: #a39b92; transform-origin: 0 50%; transition: width 0.6s; }
+    .row.ours .bar { background: #800020; }
+    .row .val { white-space: nowrap; }
+    .grow .bar { transform: scaleX(0); transition: transform 0.9s, width 0.6s; } .grow.in .bar { transform: none; }
+    .row[hidden] { display: none; }
+    .race .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .race .two > div { background: #f7f5f2; padding: 14px; }
+    .race h3, .people h3 { font-size: 14px; margin: 0 0 10px; }
+    .race button { width: 100%; background: #800020; border-color: #800020; color: #fff; } .race button:disabled { background: #cbbfc2; border-color: #cbbfc2; color: #4b3a3f; cursor: default; }
+    .race .do-0 { width: auto; margin-top: 10px; background: #fff; color: #1d1713; border-color: #b9b2aa; }
+    .dots10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 12px 0; } .dots10 i { aspect-ratio: 1; border-radius: 50%; background: #ddd6cd; } .dots10 i.on { background: #f2b632; box-shadow: 0 0 0 2px #d6771c; }
+    .race output { display: block; font-size: 12px; line-height: 1.45; min-height: 4.4em; }
+    .guess { background: #f7f5f2; padding: 16px; }
+    .guess label { display: block; }
+    .scale { position: relative; height: 46px; } .scale input { position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; margin: 0; accent-color: #800020; cursor: pointer; }
+    .ends { display: flex; justify-content: space-between; font-size: 12px; color: #5a5a5a; margin-bottom: 12px; }
+    .guess output { font-weight: 700; } .guess .msg { font-weight: 700; margin: 12px 0; }
+    .guess button { background: #800020; border-color: #800020; color: #fff; }
+    .pain div { display: grid; grid-template-columns: 9.4rem 1fr; gap: 10px; align-items: center; font-size: 13px; line-height: 1.3; margin-bottom: 8px; }
+    .pain .ax { position: relative; height: 28px; background: linear-gradient(#c9c2ba, #c9c2ba) 0 50% / 100% 1px no-repeat; }
+    .pain .sd { position: absolute; top: 12px; height: 4px; background: rgba(120,110,100,0.4); left: calc((var(--m) - var(--s)) * 10%); width: calc(var(--s) * 20%); }
+    .pain .pt { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6d655d; left: 0; transition: left 0.9s; } .pain.in .pt { left: calc(var(--m) * 10%); }
+    .pain .hot .pt { background: #800020; } .pain .hot { font-weight: 700; }
+    .pain em { position: absolute; top: 5px; font-style: normal; font-weight: 400; left: calc((var(--m) + var(--s)) * 10% + 8px); }
+    .people .grp { margin-bottom: 14px; } .people h3 { margin: 0 0 6px; } .people h3 span { font-weight: 400; }
+    .heads { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; max-width: 460px; } .heads i { aspect-ratio: 0.62; background: #ddd6cd; clip-path: path('M0 0'); clip-path: polygon(50% 0, 72% 6%, 76% 20%, 68% 34%, 92% 42%, 100% 60%, 92% 100%, 8% 100%, 0 60%, 8% 42%, 32% 34%, 24% 20%, 28% 6%); transition: background 0.3s; } .heads i.on { background: #800020; }
+    .days .row .track { padding-right: 7.4rem; }
+    .papers { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.4rem; margin: 2.8rem 0 1rem; }
+    .papers h2 { margin: 0 0 0.8rem; font-size: 1.1rem; } .papers p { margin-bottom: 0.9rem; } .papers small { font-size: 12px; color: #444; line-height: 1.45; display: block; }
+    @media (max-width: 480px) { .row { grid-template-columns: 6.9rem 1fr; } .row .track { padding-right: 5.9rem; } .days .row .track { padding-right: 8.2rem; } .pain div { grid-template-columns: 7.4rem 1fr; } .race .two { grid-template-columns: 1fr; } .race output { min-height: 0; } .guess { padding: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .article * { transition: none !important; } }
   </style>
 </head>
 <body>
@@ -200,31 +270,87 @@
    </nav>
 
     <!-- Center: Bio text -->
-	<aside class="writing-sidebar">
-	   
-	  <h2>Low-cost electroporators</h2>  
+	<aside class="writing-sidebar"><article class="article">
+	  <h1>Low-cost electroporators</h1>
+	  <p class="deck">Handheld devices built from the spark parts of a barbecue lighter help mRNA and DNA get into skin cells.</p>
 
-	<p>In pursuit of finding low-cost alternatives to bulky and expensive commercial electroporators, 
-		we developed barbeque-lighter-inspired piezoelectric and electric pulsers for intradermal delivery of nucleic acids (mRNA and plasmid DNA).
-		</p>
+	  <figure class="open"><div class="hero" role="img" aria-label="Paper cutout of a barbecue lighter whose flame is a strand of mRNA">
+	    <span class="dots" data-d="0.05"></span><span class="sun" data-d="0.18"></span>
+	    <img data-d="0.3" data-r="-24" src="epatch/strand0.svg" alt="" style="width:15%;left:6%;top:20%">
+	    <img data-d="0.4" data-r="38" src="epatch/strand1.svg" alt="" style="width:17%;left:80%;top:58%">
+	    <img data-d="0.55" src="epatch/lighter.svg" alt="" style="width:43%;left:20.5%;top:57%">
+	    <img data-d="0.62" src="epatch/flame.svg" alt="" style="width:27%;left:38.6%;top:-3.5%">
+	    <img data-d="1.05" data-r="16" src="epatch/strand2.svg" alt="" style="width:28%;left:-3%;top:74%">
+	    <img data-d="1.3" data-r="-52" src="epatch/strand0.svg" alt="" style="width:31%;left:77%;top:18%">
+	  </div></figure>
 
-	  <img src="Electroporator_parts_sketch.svg" alt="Ink sketch, exploded view of the motorized RotoPatch: motor, planetary gear system, rotor, spring, hammer assembly, stator and MEA holder" style="width: 100%; max-width: 760px; display: block;" />
-	  <p>Parts of the motorized RotoPatch, one of our low-cost electroporators.</p>
+	  <p class="opening">In pursuit of finding low-cost alternatives to bulky and expensive commercial electroporators, we developed barbeque-lighter-inspired piezoelectric and electric pulsers for intradermal delivery of nucleic acids (mRNA and plasmid DNA).</p>
+	  <p>mRNA and DNA only work once they are inside a cell. Electroporation gets them there with short electric pulses that briefly open the cell membrane, so no virus or fatty particle is needed to carry them.</p>
+	  <p>The method has been used in laboratories for more than 40 years. In the clinic it is held back by machines that are costly, heavy and often painful.</p>
 
-	  <h2>ePatch</h2>  
+	  <h2>From $60,000 to $1</h2>
+	  <figure class="cost grow"><p class="ct">What an electroporator costs and weighs</p><div class="tabs"><button data-v="price">Price</button><button data-v="weight">Weight</button></div><div class="row"><b></b><div class="track"><span class="bar"></span><span class="val"></span></div></div><div class="row"><b></b><div class="track"><span class="bar"></span><span class="val"></span></div></div><div class="row"><b></b><div class="track"><span class="bar"></span><span class="val"></span></div></div><div class="row"><b></b><div class="track"><span class="bar"></span><span class="val"></span></div></div><div class="row"><b></b><div class="track"><span class="bar"></span><span class="val"></span></div></div><p class="note"></p>
+	  <figcaption>Our three devices are in burgundy. RotoPatch covers the manual and motorized versions. Figures: Rohilla et al., 2026, Table 1.</figcaption></figure>
+	  <p>Pressing the button on a barbecue lighter makes a small hammer hit a piezoelectric crystal, and the crystal answers with a high-voltage spark. ePatch sends that pulse through tiny steel needles into the skin instead.</p>
 
-	 <p>ePatch is a handheld, low-cost electroporator that has been demonstrated to effectively deliver mRNA and DNA vaccines. In addition to dose sparing,
-	 it also enhances the gene/protein expression and humoral response for vaccines.</p>
-	 
-	   <h2>ePatch</h2>  
-	<p>Coming soon...</p>
-	 
-	  <!-- Continue similarly for earlier years… -->
-	</aside>
+	  <h2>Why it stays near the surface</h2>
+	  <section class="dive"><div class="stick"><canvas role="img" aria-label="Cross-section of skin to one scale. Microneedles end at 0.65 millimeters. A hypodermic needle continues to 16 millimeters."></canvas></div>
+	    <div class="step"><div class="tx"><p>The part that touches skin holds 54 steel microneedles in six rows. Each is 0.65 millimeters long, so they reach only the top layers.</p></div></div>
+	    <div class="step"><div class="tx"><p>The pulse runs between neighboring rows, which keeps the electric field in the epidermis and upper dermis. The nerves behind pain and muscle twitching lie deeper.</p></div></div>
+	    <div class="step"><div class="tx"><p>The ordinary hypodermic needle in our study keeps going. Follow it down.</p></div></div>
+	    <div class="step"><div class="tx"><p>It stops at 16 millimeters, about 25 times deeper than the microneedles.</p><p class="note">Needle lengths, microneedle spacing and the hypodermic needle&rsquo;s width are to scale. Skin layers are approximate and differ between people and body sites.</p></div></div>
+	  </section>
+
+	  <h2>ePatch: does it hurt?</h2>
+	  <p>We asked 14 healthy adults. Each put a forearm through a hole in a box, so they could not see which of five treatments came next, and then scored the pain from 0 to 10.</p>
+	  <p>A hypodermic needle scored 3.9 on average. What do you think ePatch scored with ten electric pulses?</p>
+	  <figure class="guess"><label for="g1">Your guess: <output for="g1">5.0</output></label><div class="scale"><input id="g1" type="range" min="0" max="10" step="0.1" value="5"></div><div class="ends"><span>0, no pain</span><span>10, worst imaginable</span></div><button type="button">Show the answer</button>
+	    <p class="msg" aria-live="polite"></p><div class="pain" hidden><div><span>Hypodermic needle</span><span class="ax" style="--m:3.93;--s:1.53"><i class="sd"></i><i class="pt"></i><em>3.9</em></span></div><div class="hot"><span>ePatch, 10 pulses</span><span class="ax" style="--m:2.36;--s:1.43"><i class="sd"></i><i class="pt"></i><em>2.4</em></span></div><div class="hot"><span>ePatch, 1 pulse</span><span class="ax" style="--m:1.57;--s:1.62"><i class="sd"></i><i class="pt"></i><em>1.6</em></span></div><div><span>ePatch, no pulse</span><span class="ax" style="--m:1.61;--s:1.33"><i class="sd"></i><i class="pt"></i><em>1.6</em></span></div><div><span>ePatch, clicks only</span><span class="ax" style="--m:1.18;--s:1.4"><i class="sd"></i><i class="pt"></i><em>1.2</em></span></div>
+	    <p class="note">Dots are averages; bars show one standard deviation either side. Both ePatch treatments with pulses hurt significantly less than the needle, and neither differed significantly from ePatch without pulses. Lu, Rohilla et al., 2024.</p></div></figure>
+	  <p>So the little pain people felt came mostly from pressing the microneedles in, and not from the electricity.</p>
+	  <figure class="people"><p class="ct">Ten minutes later, how many people had&hellip;</p><div class="tabs"><button data-v="pain">Lingering pain</button><button data-v="tender">Tenderness</button><button data-v="red">Redness</button><button data-v="swell">Swelling</button></div>
+	    <div class="grp who0"><h3>ePatch <span class="n"></span></h3><div class="heads"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><div class="grp who1"><h3>Hypodermic needle <span class="n"></span></h3><div class="heads"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><p class="note" aria-live="polite"></p>
+	    <figcaption>All of it was mild. Nine people came back the next day. None had redness, swelling or pain, and one still felt tender where the hypodermic needle went in.</figcaption></figure>
+
+	  <h2>RotoPatch: one turn, many pulses</h2>
+	  <p>Getting genetic material into skin usually takes 3 to 10 pulses. ePatch gives one per click, and each click takes about 40 newtons of force. That tires the hand, and the timing varies. RotoPatch turns the clicks into a twist.</p>
+	  <section class="roto"><div class="stick"><div class="parts" data-src="epatch/rotopatch_parts.svg" role="img" aria-label="Sketch of the motorized RotoPatch: its parts slide together into one device"></div></div>
+	    <div class="step"><div class="tx"><p><strong>Motor and gears.</strong> A small motor turns the rotor. In the simpler versions, your hand or a folding handle does this.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Rotor, hammer and spring.</strong> Angled ridges on the rotor push the hammer back and squeeze the spring.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The strike.</strong> Past the top of a ridge, the hammer snaps free and strikes a pin above the piezoelectric crystal. That makes one pulse, and the next ridge is already on its way.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Together.</strong> Everything closes into one handheld body, with the microneedle holder at its tip.</p></div></div>
+	  </section>
+	  <p>Turning it by hand takes about 5 newtons. A bare-hand twist gave 3 pulses, a full turn of the handle gives up to 9, and the motor gives as many as you set, 0.3 seconds apart.</p>
+	  <figure class="race"><p class="ct">Give ten pulses yourself</p><div class="two"><div class="de"><h3>ePatch</h3><button class="do-e" type="button">Press</button><div class="dots10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><output class="oe" aria-live="polite">One press gives one pulse.</output></div><div class="dr"><h3>Motorized RotoPatch</h3><button class="do-r" type="button">Start</button><div class="dots10"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><output class="or" aria-live="polite">One button press gives as many as you set.</output></div></div><button class="do-0" type="button">Start over</button></figure>
+
+	  <h2>Did it work?</h2>
+	  <p>To find out, we injected genetic instructions for a glowing protein into the skin of mice and rats, gave ten pulses, and measured the glow.</p>
+	  <figure class="fold grow"><p class="ct">How much more protein the skin made</p><div class="tabs"><button data-v="rna">mRNA</button><button data-v="dna">Plasmid DNA</button></div><div class="row"><b></b><div class="track"><span class="bar"></span><span class="val"></span></div></div><div class="row"><b></b><div class="track"><span class="bar"></span><span class="val"></span></div></div><div class="row"><b></b><div class="track"><span class="bar"></span><span class="val"></span></div></div><div class="row"><b></b><div class="track"><span class="bar"></span><span class="val"></span></div></div><p class="note" aria-live="polite"></p></figure>
+	  <p>The glow from mRNA also lasted longer. After an injection alone it was gone by day 9.</p>
+	  <figure class="days grow"><p class="ct">How long the mRNA signal lasted in mice</p><div class="row"><b>Injection alone</b><div class="track"><span class="bar" style="width:43%"></span><span class="val">gone by day 9</span></div></div><div class="row ours"><b>+ eIgniter</b><div class="track"><span class="bar" style="width:76%"></span><span class="val">up to 16 days</span></div></div><div class="row ours"><b>+ RotoPatch</b><div class="track"><span class="bar" style="width:100%"></span><span class="val">about 21 days</span></div></div><div class="row ours"><b>+ ePatch</b><div class="track"><span class="bar" style="width:100%"></span><span class="val">at least 21 days</span></div></div><figcaption>With ePatch, the signal was back to background by day 30. eIgniter is our battery-powered version with no moving parts. Rohilla et al., 2026; four animals per group.</figcaption></figure>
+
+	  <h2>What we still need to learn</h2>
+	  <p>These are early results. The animal study was small and measured a glowing test protein, not protection from a disease. The comfort study involved healthy adults aged 21 to 31, and only their forearms.</p>
+	  <p>The newest devices also place the needle rows closer together, which makes the electric field stronger. They need their own comfort and safety study in people.</p>
+
+	  <h2>Next: the EPO study</h2>
+	  <p>We are now using these devices to deliver mRNA for erythropoietin (EPO), the hormone that tells bone marrow to make red blood cells.</p>
+	  <figure class="cutfig"><canvas data-cutout="epo/cut_" width="1200" height="800" role="img" aria-label="Paper cutout animation: a handheld electroporator is pressed on an arm; electric pulses open skin cells; EPO mRNA enters a cell; the cell makes EPO; EPO reaches bone marrow, which makes more red blood cells"></canvas><button class="cut-btn" type="button">Pause</button>
+	    <figcaption>The idea: skin cells take up EPO mRNA and make EPO, which tells bone marrow to make more red blood cells. <a href="mRNA-EPO_pathway_sketch.svg?v=4" target="_blank" rel="noopener noreferrer">See the labeled sketch</a>.</figcaption></figure>
+	  <p><strong>Stay tuned for more&hellip;</strong></p>
+
+	  <div class="papers"><h2>The papers</h2>
+	    <p><a href="https://doi.org/10.1002/btm2.70070" target="_blank" rel="noopener noreferrer">Low-cost, handheld, multi-pulse electroporators for simplified nucleic acid delivery in skin</a><small><em>Bioengineering &amp; Translational Medicine</em> <strong>11</strong>, e70070 (2026)</small></p>
+	    <p><a href="https://doi.org/10.1002/btm2.10662" target="_blank" rel="noopener noreferrer">Tolerability of a piezoelectric microneedle electroporator in human subjects</a><small><em>Bioengineering &amp; Translational Medicine</em> <strong>9</strong>, e10662 (2024)</small></p>
+	    <p>Ultra-low-cost, electricity-free electroporation enhances intradermal mRNA delivery and systemic erythropoietin expression<small><em>In preparation</em></small></p>
+	    <p><small>Disclosure, as stated in the 2024 paper: M. Saad Bhamla, Gaurav Byagathvalli and Mark Prausnitz are inventors on patents and co-founders of Piezo Therapeutics, which is commercializing ePatch. Georgia Tech manages these conflicts of interest.</small></p></div>
+	</article></aside>
 	
     
 
   
 
+  <script src="epo_cutout.js" defer></script>
+  <script src="epatch/story.js" defer></script>
 </body>
 </html>
