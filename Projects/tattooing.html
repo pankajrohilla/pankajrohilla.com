@@ -177,6 +177,86 @@
       .writing-sidebar iframe { max-width: 100%; }
     }
     /* ---------- end Phone layout ---------- */
+    /* ---------- Article: text and pictures share one 600 px column ---------- */
+    .article { max-width: 600px; }
+    .article p { line-height: 1.5; margin: 0 0 0.75em; }
+    .article h1 { font-size: 1.5rem; line-height: 28px; margin: 0 0 0.5rem; }
+    .article h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.8rem 0 0.6em; }
+    .article .deck { color: #5a5a5a; margin-bottom: 1.1rem; }
+    .article .opening::first-letter { float: left; font-size: 2.95em; line-height: 0.83; padding: 0.06em 0.1em 0 0; margin-bottom: -0.05em; color: #800020; }
+    .article figure { position: relative; margin: 2rem 0; }
+    .article figcaption, .article .note { margin: 0.6em 0 0; font-size: 12px; line-height: 1.45; color: #5a5a5a; }
+    .article .ct { font-weight: 700; margin: 0 0 0.6rem; }
+    .cutfig canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #f2b632; }
+    .cut-btn { position: absolute; right: 10px; top: 10px; padding: 0.25rem 0.7rem; font: 12px 'Libre Baskerville', Georgia, serif; color: #2a211c; background: rgba(255,252,244,0.9); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+    /* opening picture */
+    .hero { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #f3ead9; }
+    .hero > * { position: absolute; will-change: transform; }
+    .hero img { max-width: none; height: auto; filter: drop-shadow(3px 5px 4px rgba(30,18,10,0.35)); }
+    .hero .sun { width: 58%; aspect-ratio: 1; border-radius: 50%; background: #f0b9a0; left: 24%; top: 9%; }
+    .hero .dots { inset: -20%; background: radial-gradient(rgba(200,110,60,0.35) 28%, transparent 30%) 0 0 / 11px 11px; -webkit-mask: linear-gradient(transparent 45%, #000); mask: linear-gradient(transparent 45%, #000); }
+    /* sticky scenes */
+    .stick { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 8px; }
+    .stick::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 34px; background: linear-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
+    .step { min-height: 42vh; padding-top: 40px; }
+    .step .tx { position: sticky; top: calc(var(--sh, 300px) + 40px); padding-bottom: 24px; opacity: 0; transition: opacity 0.25s; }
+    .step.on .tx { opacity: 1; }
+    .step:last-child { min-height: 24vh; }
+    .dive canvas { display: block; width: 100%; height: min(60vh, 540px); }
+    .dive .step { min-height: 62vh; } .dive .step:nth-child(4) { min-height: 100vh; } .dive .step:last-child { min-height: 48vh; }
+    .roto .parts { aspect-ratio: 895 / 215; margin: 14px 0; }
+    .roto .parts svg, .roto .parts img { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
+    .roto .part { transition: opacity 0.35s, transform 0.12s linear; transform-box: fill-box; transform-origin: 100% 50%; }
+    /* charts */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+    .article button { font-family: 'Libre Baskerville', Georgia, serif; }
+    .tabs button, .race button, .guess button { font-size: 13px; line-height: 1.3; padding: 0 14px; min-height: 40px; color: #1d1713; background: #fff; border: 1px solid #b9b2aa; border-radius: 6px; cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: #800020; border-color: #800020; color: #fff; }
+    .article button:focus-visible, .guess input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .row { display: grid; grid-template-columns: 8.6rem 1fr; align-items: center; gap: 0 10px; margin: 0 0 9px; font-size: 13px; }
+    .row b { font-weight: 400; } .row.ours b { font-weight: 700; }
+    .row .track { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 6.4rem; }
+    .row .bar { flex: none; height: 20px; min-width: 1px; background: #a39b92; transform-origin: 0 50%; transition: width 0.6s; }
+    .row.ours .bar { background: #800020; }
+    .row .val { white-space: nowrap; }
+    .grow .bar { transform: scaleX(0); transition: transform 0.9s, width 0.6s; } .grow.in .bar { transform: none; }
+    .row[hidden] { display: none; }
+    .race .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .race .two > div { background: #f7f5f2; padding: 14px; }
+    .race h3, .people h3 { font-size: 14px; margin: 0 0 10px; }
+    .race button { width: 100%; background: #800020; border-color: #800020; color: #fff; } .race button:disabled { background: #cbbfc2; border-color: #cbbfc2; color: #4b3a3f; cursor: default; }
+    .race .do-0 { width: auto; margin-top: 10px; background: #fff; color: #1d1713; border-color: #b9b2aa; }
+    .dots10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 12px 0; } .dots10 i { aspect-ratio: 1; border-radius: 50%; background: #ddd6cd; } .dots10 i.on { background: #f2b632; box-shadow: 0 0 0 2px #d6771c; }
+    .race output { display: block; font-size: 12px; line-height: 1.45; min-height: 4.4em; }
+    .guess { background: #f7f5f2; padding: 16px; }
+    .guess label { display: block; }
+    .scale { position: relative; height: 46px; } .scale input { position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; margin: 0; accent-color: #800020; cursor: pointer; }
+    .ends { display: flex; justify-content: space-between; font-size: 12px; color: #5a5a5a; margin-bottom: 12px; }
+    .guess output { font-weight: 700; } .guess .msg { font-weight: 700; margin: 12px 0; }
+    .guess button { background: #800020; border-color: #800020; color: #fff; }
+    .pain div { display: grid; grid-template-columns: 9.4rem 1fr; gap: 10px; align-items: center; font-size: 13px; line-height: 1.3; margin-bottom: 8px; }
+    .pain .ax { position: relative; height: 28px; background: linear-gradient(#c9c2ba, #c9c2ba) 0 50% / 100% 1px no-repeat; }
+    .pain .sd { position: absolute; top: 12px; height: 4px; background: rgba(120,110,100,0.4); left: calc((var(--m) - var(--s)) * 10%); width: calc(var(--s) * 20%); }
+    .pain .pt { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6d655d; left: 0; transition: left 0.9s; } .pain.in .pt { left: calc(var(--m) * 10%); }
+    .pain .hot .pt { background: #800020; } .pain .hot { font-weight: 700; }
+    .pain em { position: absolute; top: 5px; font-style: normal; font-weight: 400; left: calc((var(--m) + var(--s)) * 10% + 8px); }
+    .people .grp { margin-bottom: 14px; } .people h3 { margin: 0 0 6px; } .people h3 span { font-weight: 400; }
+    .heads { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; max-width: 460px; } .heads i { aspect-ratio: 0.62; background: #ddd6cd; clip-path: path('M0 0'); clip-path: polygon(50% 0, 72% 6%, 76% 20%, 68% 34%, 92% 42%, 100% 60%, 92% 100%, 8% 100%, 0 60%, 8% 42%, 32% 34%, 24% 20%, 28% 6%); transition: background 0.3s; } .heads i.on { background: #800020; }
+    .days .row .track { padding-right: 7.4rem; }
+    .papers { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.4rem; margin: 2.8rem 0 1rem; }
+    .papers h2 { margin: 0 0 0.8rem; font-size: 1.1rem; } .papers p { margin-bottom: 0.9rem; } .papers small { font-size: 12px; color: #444; line-height: 1.45; display: block; }
+    @media (max-width: 480px) { .row { grid-template-columns: 6.9rem 1fr; } .row .track { padding-right: 5.9rem; } .days .row .track { padding-right: 8.2rem; } .pain div { grid-template-columns: 7.4rem 1fr; } .race .two { grid-template-columns: 1fr; } .race output { min-height: 0; } .guess { padding: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .article * { transition: none !important; } }
+    /* tattooing */
+    .hero { background: #1f6f78; } .hero .dots { background: radial-gradient(rgba(10,60,68,0.55) 28%, transparent 30%) 0 0 / 11px 11px; }
+    .hero svg { overflow: visible; height: auto; filter: drop-shadow(3px 6px 5px rgba(20,20,20,0.4)); } .hero .flat { filter: none; }
+    .hero .ink { fill: none; stroke: #23303f; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+    .poke canvas, .toy canvas { display: block; width: 100%; } .poke canvas { height: min(40vh, 300px, 66vw); } .toy canvas { height: auto; }
+    .poke .step { min-height: 56vh; } .poke .step:first-of-type { min-height: 42vh; } .poke .step:last-child { min-height: 46vh; }
+    .read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 12px 0 0; } .read .big { font-size: 1.7rem; font-weight: 700; color: #800020; } .read .sub { font-size: 13px; font-weight: 700; }
+    .toy .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; } .toy .btns button { font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 20px; border: 1px solid #800020; border-radius: 6px; background: #800020; color: #fff; cursor: pointer; } .toy .btns .lite { background: #fff; color: #800020; } .toy .btns button:disabled { background: #cbbfc2; border-color: #cbbfc2; color: #4b3a3f; cursor: default; } .toy .note { min-height: 3em; }
+    .range .row { grid-template-columns: 10.4rem 1fr; } .range .bar { margin-left: var(--a); width: var(--w); } .range .row .track { padding-right: 5.2rem; }
+    @media (max-width: 480px) { .range .row { grid-template-columns: 7rem 1fr; } }
   </style>
 </head>
 <body>
@@ -200,41 +280,56 @@
    </nav>
 
     <!-- Center: Bio text -->
-	<aside class="writing-sidebar">
-	   
-	  <h3> <img src="PNAS.jpg" alt="Example Image" width="100" /> </h3>
-	  
-	  <h2>Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture</h2>  
-		  
- 	 <p>Victor M. Ortega-Jimenez, Tien Yee,  <span class="highlight"><em>Pankaj Rohilla</em></span>, Benjamin Seleb, Jake Belair, and Saad Bhamla</p>
-	 
-	 <p>Flamingos feature one of the most sophisticated filter-feeding systems among birds, characterized by upside-down feeding, comb-like lamellae, and a piston-like tongue. However, the hydrodynamic functions of their L-shaped chattering beak, S-curved neck, and distinct behaviors such as stomping and feeding against the flow remain a mystery. Combining live flamingo experiments with live brine shrimp and passive particles, bioinspired physical models, and 3D CFD simulations, we show that flamingos generate self-induced vortical traps using their heads, beaks, and feet to capture agile planktonic prey in harsh fluid environments. When retracting their heads rapidly (~40 cm/s), flamingos generate tornado-like vortices that stir up and upwell bottom sediments and live shrimp aided by their L-shaped beak. Remarkably, they also induce directional flows (~7 cm/s) through asymmetric beak chattering underwater (~12 Hz). Their morphing feet create horizontal eddies during stomping, lifting, and concentrating sediments and brine shrimp, while trapping fast-swimming invertebrates, as confirmed by using a 3D-printed morphing foot model. During interfacial skimming, flamingos produce a vortical recirculation zone at the beak’s tip, aiding in prey capture. Experiments using a flamingo-inspired particle collection system indicate that beak chattering improves capture rates by ~7×. These findings offer design principles for bioinspired particle collection systems that may be applied to remove pollutants and harmful microorganisms from water bodies. </p>
-	 
-	  <p> Read the paper <a href="flamingo_paper.pdf">here</a>.</p>
-	 
-	 <h3 style="margin-bottom: 0rem;">Media </h3>
-	 
-	 <p> 
-	<a href="https://greekreporter.com/2025/05/14/flamingos-water-tornadoes-capture-prey/" target="_blank">
-	   <img src="Greek_rep.jpg" alt="Example Image" width="100" />  <a href="https://www.sciencedaily.com/releases/2025/05/250512172601.htm" target="_blank">
-	   <img src="sd-logo.png" alt="Example Image" width="100" />
-	 </a> 
-	 </p>
-	 
-	 
-	 <h3>Comics </h3>
-	 
-	 <div class="image-pair">
-	   <img src="flamingos_comic_p1.png" alt="Flamingo p1" />
-	   <img src="flamingos_comic_p2.png" alt="Flamingo p2" />
-	 </div>
-	   
-	  <!-- Continue similarly for earlier years… -->
-	</aside>
-	
-    
+	<aside class="writing-sidebar"><article class="article">
+	  <h1>What a tattoo needle can teach us about vaccines</h1>
+	  <p class="deck">Tattoo needles leave ink in the skin with no plunger and no push. We filmed how, and asked whether they could leave medicine there instead.</p>
 
-  
+	  <figure class="open"><div class="hero" role="img" aria-label="Paper cutout of a tattoo pen drawing a flower on a forearm">
+	    <span class="dots" data-d="0.05"></span>
+	    <svg class="sheet" data-d="0.25" viewBox="0 0 600 400" style="width:100%;left:0;top:0" aria-hidden="true"><polygon points="-20,196 60,150 170,96 300,44 430,6 520,-20 640,-30 640,250 560,262 440,300 320,346 210,392 120,430 -20,430" fill="#d9a27e" stroke="#fbf5e9" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/><polygon points="-20,360 120,352 320,284 440,240 640,196 640,250 560,262 440,300 320,346 210,392 120,430 -20,430" fill="#c1835f" opacity=".55"/><path class="ink" d="M 214 306 C 250 292 262 262 276 236 C 232 246 214 226 200 206 C 236 200 264 214 276 236 C 288 214 298 206 306 196 C 330 222 366 222 392 206 C 366 186 332 182 306 196 C 312 184 318 176 322 136 C 332.1 199.4 239.6 132.2 303.0 122.2 C 245.8 151.3 281.1 42.6 310.2 99.8 C 264.8 54.4 379.2 54.4 333.8 99.8 C 362.9 42.6 398.2 151.3 341.0 122.2 C 404.4 132.2 311.9 199.4 322.0 136.0 M 331 116 A 9 9 0 1 1 313 116 A 9 9 0 1 1 331 116"/></svg>
+	    <svg class="pen" viewBox="0 0 150 420" style="width:25%;left:0;top:0;transform-origin:0 0" aria-hidden="true"><g transform="translate(6 414) rotate(28) translate(0 -14)"><g stroke="#fbf5e9" stroke-width="6" stroke-linejoin="round" paint-order="stroke"><polygon points="-26,-300 26,-300 28,-196 20,-150 -20,-150 -28,-196" fill="#800020"/><polygon points="-20,-150 20,-150 16,-92 -16,-92" fill="#d9d2c6"/><polygon points="-15,-92 15,-92 8,-26 -8,-26" fill="#fffaf0"/></g><rect x="-28" y="-270" width="56" height="12" fill="#5a0016"/><rect x="-28" y="-250" width="56" height="12" fill="#5a0016"/><rect x="-28" y="-230" width="56" height="12" fill="#5a0016"/><path d="M0 -300 C -4 -380 40 -400 60 -470" fill="none" stroke="#1d1713" stroke-width="9" stroke-linecap="round"/><g class="ndl" fill="#4a5560"><polygon points="-6,-28 -3,-28 -2,12 "/><polygon points="-2.5,-28 2.5,-28 0,14"/><polygon points="3,-28 6,-28 2,12"/></g></g></svg>
+	  </div></figure>
 
+	  <p class="opening">About one in three Americans has a tattoo, by one estimate. Each is made by a cluster of tiny needles that pokes the skin dozens of times a second. The ink ends up in the dermis, just under the surface.</p>
+	  <p>That is also a good place for some vaccines. The skin is full of immune cells, and a vaccine placed there can work with about a fifth of the usual dose. Other groups have already used tattoo machines to deliver DNA vaccines and to treat skin sores.</p>
+	  <p>But few people had looked closely at how the liquid actually gets in. So we took a tattoo pen with five needles, aimed it at a clear gelatin gel about as soft as skin, and filmed it at 8,000 frames a second.</p>
+
+	  <h2>One poke, in slow motion</h2>
+	  <section class="poke"><div class="stick"><canvas role="img" aria-label="Side view of five ink-coated needles piercing a clear gel, pulling out, and ink being drawn into the holes"></canvas></div>
+	    <div class="step"><div class="tx"><p>Five needles in a row, each thinner than half a millimeter and wet with black ink. Below them is the gel.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Piercing.</strong> The needles come down at about 0.3 meters per second. The gel bends inward before it gives way.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Relaxing.</strong> The surface springs back up around the needles while they are still going down.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Pulling out.</strong> The needles leave narrow holes behind them. The gel clings to the metal, so the surface lifts for a moment.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Soaking in.</strong> Now the ink goes in. The needles don&rsquo;t push it. The open holes draw it down from the surface, the way a paper towel draws up a spill.</p><p class="note">Times follow one filmed poke at 60 pokes per second. Shapes are simplified. Lawal, Rohilla and Marston, 2022.</p></div></div>
+	  </section>
+
+	  <h2>Poke, and poke again</h2>
+	  <p>One poke leaves almost nothing behind. That is why the machine keeps going. Try it with water.</p>
+	  <figure class="toy"><canvas role="img" aria-label="Five needles poking a gel, with a chart of how much liquid is left inside after each poke"></canvas>
+	    <div class="btns"><button type="button" class="one">Poke once</button><button type="button" class="all">Run to 50</button><button type="button" class="lite zero">Start over</button></div>
+	    <div class="read"><span class="big"></span><span class="sub"></span></div><p class="note" aria-live="polite"></p><figcaption>Amounts were read from our published graph for dyed water at 46 pokes per second. One nanoliter is a millionth of a milliliter. Lawal, Rohilla and Marston, 2022.</figcaption></figure>
+	  <p>The first 10 pokes do close to half the work. Each one leaves the needles wetter and the holes larger, so the liquid gets deeper. After that the holes begin to fill up, and each poke adds less.</p>
+	  <p>On a real machine, 50 pokes take about one second.</p>
+
+	  <h2>Runny beats thick</h2>
+	  <figure class="range grow"><p class="ct">Liquid left in the gel after 50 pokes, in nanoliters</p><div class="row ours"><b>Water</b><div class="track"><span class="bar" style="--a:0%;--w:100.0%"></span><span class="val">about 80</span></div></div><div class="row ours"><b>Black ink</b><div class="track"><span class="bar" style="--a:0%;--w:82.5%"></span><span class="val">about 66</span></div></div><div class="row ours"><b>80% glycerol</b><div class="track"><span class="bar" style="--a:0%;--w:45.0%"></span><span class="val">about 36</span></div></div><div class="row ours"><b>Red ink</b><div class="track"><span class="bar" style="--a:0%;--w:28.7%"></span><span class="val">about 23</span></div></div><p class="note">Averages of three needle speeds, read from our published graph. Lawal, Rohilla and Marston, 2022.</p></figure>
+	  <p>Thick liquids are slower to soak into the holes. Water went in about twice as well as a mix of glycerol and water that is nearly 100 times thicker.</p>
+	  <p>The inks are trickier. They get thinner when they are sheared, and at the needle they should be about equally runny. Yet nearly three times as much black ink went in as red. One possible reason is that red ink turns much thicker again once it slows down inside a hole.</p>
+
+	  <h2>Does a faster needle help?</h2>
+	  <p>In the gel, no. Going from 46 to 72 pokes per second made no clear difference. We also tried pieces of human skin in the lab, and there it did.</p>
+	  <figure class="range grow"><p class="ct">How widely the dye spread inside human skin, compared with water at the slowest speed</p><p class="note" style="margin:0 0 8px">Water</p><div class="row ours"><b>46 a second</b><div class="track"><span class="bar" style="--a:0%;--w:45.5%"></span><span class="val">1&times;</span></div></div><div class="row ours"><b>60 a second</b><div class="track"><span class="bar" style="--a:0%;--w:63.6%"></span><span class="val">1.4&times;</span></div></div><div class="row ours"><b>72 a second</b><div class="track"><span class="bar" style="--a:0%;--w:100.0%"></span><span class="val">2.2&times;</span></div></div><p class="note" style="margin:14px 0 8px">80% glycerol</p><div class="row "><b>46 a second</b><div class="track"><span class="bar" style="--a:0%;--w:6.8%"></span><span class="val">0.1&times;</span></div></div><div class="row "><b>60 a second</b><div class="track"><span class="bar" style="--a:0%;--w:10.5%"></span><span class="val">0.2&times;</span></div></div><div class="row "><b>72 a second</b><div class="track"><span class="bar" style="--a:0%;--w:24.1%"></span><span class="val">0.5&times;</span></div></div><p class="note">Area of dye seen in a slice of skin after two seconds. Middle values read from our published graph. Lawal, Rohilla and Marston, 2022.</p></figure>
+	  <p>Part of the answer may be time. In skin we ran the needles for two seconds at each speed, so a faster needle also made more pokes.</p>
+	  <p>Skin was also harder to get into. The needles were set to reach 1 millimeter, but the dye stopped at about a third of that.</p>
+
+	  <h2>What we still need to learn</h2>
+	  <p>The amounts are tiny. After 50 pokes in one spot, the gel held about 80 nanoliters, or roughly one six-hundredth of a drop. A real treatment would have to sweep across the skin, as a tattoo artist does. We held the needle still, so that is the next thing to test.</p>
+	  <p>We also want to work out how to predict the dose for a given liquid. This was an early look at the physics. It doesn&rsquo;t show that a tattooed vaccine works in people.</p>
+
+	  <div class="papers"><h2>The paper</h2>
+	    <p><a href="https://doi.org/10.1007/s12650-021-00816-5" target="_blank" rel="noopener noreferrer">Visualization of drug delivery via tattooing: effect of needle reciprocating frequency and fluid properties</a><small>Idera Lawal, Pankaj Rohilla and Jeremy Marston. <em>Journal of Visualization</em> <strong>25</strong>, 501&ndash;509 (2022)</small></p>
+	    <p><small>Funding: National Science Foundation (CAREER Award 1749382). The authors declared no conflict of interest.</small></p></div>
+	</article></aside>
+  <script src="tattoo/story.js" defer></script>
 </body>
 </html>

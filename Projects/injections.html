@@ -177,6 +177,87 @@
       .writing-sidebar iframe { max-width: 100%; }
     }
     /* ---------- end Phone layout ---------- */
+    /* ---------- Article: text and pictures share one 600 px column ---------- */
+    .article { max-width: 600px; }
+    .article p { line-height: 1.5; margin: 0 0 0.75em; }
+    .article h1 { font-size: 1.5rem; line-height: 28px; margin: 0 0 0.5rem; }
+    .article h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.8rem 0 0.6em; }
+    .article .deck { color: #5a5a5a; margin-bottom: 1.1rem; }
+    .article .opening::first-letter { float: left; font-size: 2.95em; line-height: 0.83; padding: 0.06em 0.1em 0 0; margin-bottom: -0.05em; color: #800020; }
+    .article figure { position: relative; margin: 2rem 0; }
+    .article figcaption, .article .note { margin: 0.6em 0 0; font-size: 12px; line-height: 1.45; color: #5a5a5a; }
+    .article .ct { font-weight: 700; margin: 0 0 0.6rem; }
+    .cutfig canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #f2b632; }
+    .cut-btn { position: absolute; right: 10px; top: 10px; padding: 0.25rem 0.7rem; font: 12px 'Libre Baskerville', Georgia, serif; color: #2a211c; background: rgba(255,252,244,0.9); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+    /* opening picture */
+    .hero { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #f3ead9; }
+    .hero > * { position: absolute; will-change: transform; }
+    .hero img { max-width: none; height: auto; filter: drop-shadow(3px 5px 4px rgba(30,18,10,0.35)); }
+    .hero .sun { width: 58%; aspect-ratio: 1; border-radius: 50%; background: #f0b9a0; left: 24%; top: 9%; }
+    .hero .dots { inset: -20%; background: radial-gradient(rgba(200,110,60,0.35) 28%, transparent 30%) 0 0 / 11px 11px; -webkit-mask: linear-gradient(transparent 45%, #000); mask: linear-gradient(transparent 45%, #000); }
+    /* sticky scenes */
+    .stick { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 8px; }
+    .stick::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 34px; background: linear-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
+    .step { min-height: 42vh; padding-top: 40px; }
+    .step .tx { position: sticky; top: calc(var(--sh, 300px) + 40px); padding-bottom: 24px; opacity: 0; transition: opacity 0.25s; }
+    .step.on .tx { opacity: 1; }
+    .step:last-child { min-height: 24vh; }
+    .dive canvas { display: block; width: 100%; height: min(60vh, 540px); }
+    .dive .step { min-height: 62vh; } .dive .step:nth-child(4) { min-height: 100vh; } .dive .step:last-child { min-height: 48vh; }
+    .roto .parts { aspect-ratio: 895 / 215; margin: 14px 0; }
+    .roto .parts svg, .roto .parts img { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
+    .roto .part { transition: opacity 0.35s, transform 0.12s linear; transform-box: fill-box; transform-origin: 100% 50%; }
+    /* charts */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+    .article button { font-family: 'Libre Baskerville', Georgia, serif; }
+    .tabs button, .race button, .guess button { font-size: 13px; line-height: 1.3; padding: 0 14px; min-height: 40px; color: #1d1713; background: #fff; border: 1px solid #b9b2aa; border-radius: 6px; cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: #800020; border-color: #800020; color: #fff; }
+    .article button:focus-visible, .guess input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .row { display: grid; grid-template-columns: 8.6rem 1fr; align-items: center; gap: 0 10px; margin: 0 0 9px; font-size: 13px; }
+    .row b { font-weight: 400; } .row.ours b { font-weight: 700; }
+    .row .track { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 6.4rem; }
+    .row .bar { flex: none; height: 20px; min-width: 1px; background: #a39b92; transform-origin: 0 50%; transition: width 0.6s; }
+    .row.ours .bar { background: #800020; }
+    .row .val { white-space: nowrap; }
+    .grow .bar { transform: scaleX(0); transition: transform 0.9s, width 0.6s; } .grow.in .bar { transform: none; }
+    .row[hidden] { display: none; }
+    .race .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .race .two > div { background: #f7f5f2; padding: 14px; }
+    .race h3, .people h3 { font-size: 14px; margin: 0 0 10px; }
+    .race button { width: 100%; background: #800020; border-color: #800020; color: #fff; } .race button:disabled { background: #cbbfc2; border-color: #cbbfc2; color: #4b3a3f; cursor: default; }
+    .race .do-0 { width: auto; margin-top: 10px; background: #fff; color: #1d1713; border-color: #b9b2aa; }
+    .dots10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 12px 0; } .dots10 i { aspect-ratio: 1; border-radius: 50%; background: #ddd6cd; } .dots10 i.on { background: #f2b632; box-shadow: 0 0 0 2px #d6771c; }
+    .race output { display: block; font-size: 12px; line-height: 1.45; min-height: 4.4em; }
+    .guess { background: #f7f5f2; padding: 16px; }
+    .guess label { display: block; }
+    .scale { position: relative; height: 46px; } .scale input { position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; margin: 0; accent-color: #800020; cursor: pointer; }
+    .ends { display: flex; justify-content: space-between; font-size: 12px; color: #5a5a5a; margin-bottom: 12px; }
+    .guess output { font-weight: 700; } .guess .msg { font-weight: 700; margin: 12px 0; }
+    .guess button { background: #800020; border-color: #800020; color: #fff; }
+    .pain div { display: grid; grid-template-columns: 9.4rem 1fr; gap: 10px; align-items: center; font-size: 13px; line-height: 1.3; margin-bottom: 8px; }
+    .pain .ax { position: relative; height: 28px; background: linear-gradient(#c9c2ba, #c9c2ba) 0 50% / 100% 1px no-repeat; }
+    .pain .sd { position: absolute; top: 12px; height: 4px; background: rgba(120,110,100,0.4); left: calc((var(--m) - var(--s)) * 10%); width: calc(var(--s) * 20%); }
+    .pain .pt { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6d655d; left: 0; transition: left 0.9s; } .pain.in .pt { left: calc(var(--m) * 10%); }
+    .pain .hot .pt { background: #800020; } .pain .hot { font-weight: 700; }
+    .pain em { position: absolute; top: 5px; font-style: normal; font-weight: 400; left: calc((var(--m) + var(--s)) * 10% + 8px); }
+    .people .grp { margin-bottom: 14px; } .people h3 { margin: 0 0 6px; } .people h3 span { font-weight: 400; }
+    .heads { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; max-width: 460px; } .heads i { aspect-ratio: 0.62; background: #ddd6cd; clip-path: path('M0 0'); clip-path: polygon(50% 0, 72% 6%, 76% 20%, 68% 34%, 92% 42%, 100% 60%, 92% 100%, 8% 100%, 0 60%, 8% 42%, 32% 34%, 24% 20%, 28% 6%); transition: background 0.3s; } .heads i.on { background: #800020; }
+    .days .row .track { padding-right: 7.4rem; }
+    .papers { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.4rem; margin: 2.8rem 0 1rem; }
+    .papers h2 { margin: 0 0 0.8rem; font-size: 1.1rem; } .papers p { margin-bottom: 0.9rem; } .papers small { font-size: 12px; color: #444; line-height: 1.45; display: block; }
+    @media (max-width: 480px) { .row { grid-template-columns: 6.9rem 1fr; } .row .track { padding-right: 5.9rem; } .days .row .track { padding-right: 8.2rem; } .pain div { grid-template-columns: 7.4rem 1fr; } .race .two { grid-template-columns: 1fr; } .race output { min-height: 0; } .guess { padding: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .article * { transition: none !important; } }
+    /* injections */
+    .hero { background: #cfe0dc; } .hero .dots { background: radial-gradient(rgba(90,150,145,0.4) 28%, transparent 30%) 0 0 / 11px 11px; } .hero .sun { background: #f2b632; width: 44%; left: 48%; top: 3%; }
+    .hero svg { overflow: visible; height: auto; } .hero .bol { transform-box: fill-box; transform-origin: 50% 50%; }
+    .hair canvas { display: block; width: 100%; height: min(42vh, 320px, 74vw); } .hair .step { min-height: 56vh; } .hair .step:first-of-type { min-height: 44vh; } .hair .step:last-child { min-height: 46vh; }
+    .deep canvas, .toy canvas { display: block; width: 100%; } .deep canvas { height: min(42vh, 320px, 70vw); } .toy canvas { height: auto; }
+    .deep .step { min-height: 58vh; } .deep .step:first-of-type { min-height: 40vh; } .deep .step:last-child { min-height: 46vh; }
+    .read { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 12px 0 0; } .read .big { font-size: 1.7rem; font-weight: 700; color: #800020; } .read .sub { font-size: 13px; font-weight: 700; }
+    .toy .fire { font-size: 14px; font-weight: 700; min-height: 44px; padding: 0 22px; margin-top: 12px; border: 0; border-radius: 6px; background: #800020; color: #fff; cursor: pointer; } .toy .fire:hover { background: #5a0016; } .toy .note { min-height: 3em; }
+    .range .row { grid-template-columns: 11rem 1fr; } .range .bar { margin-left: var(--a); width: var(--w); } .range .row .track { padding-right: 6.4rem; } .range .hd { font-size: 12px; color: #5a5a5a; margin: 14px 0 8px; }
+    .bet { background: #f7f5f2; padding: 16px; } .bet .q { font-weight: 700; margin: 0 0 12px; } .bet .two { display: flex; flex-wrap: wrap; gap: 8px; } .bet button { font-size: 13px; font-weight: 700; min-height: 44px; padding: 0 18px; border: 1px solid #800020; border-radius: 6px; background: #fff; color: #800020; cursor: pointer; } .bet button[aria-pressed=true] { background: #800020; color: #fff; } .bet .msg { font-weight: 700; margin: 14px 0; } .bet .ans[hidden] { display: none; }
+    @media (max-width: 480px) { .range .row { grid-template-columns: 7.4rem 1fr; } .range .row .track { padding-right: 5.6rem; } }
   </style>
 </head>
 <body>
@@ -200,41 +281,67 @@
    </nav>
 
     <!-- Center: Bio text -->
-	<aside class="writing-sidebar">
-	   
-	  <h3> <img src="PNAS.jpg" alt="Example Image" width="100" /> </h3>
-	  
-	  <h2>Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture</h2>  
-		  
- 	 <p>Victor M. Ortega-Jimenez, Tien Yee,  <span class="highlight"><em>Pankaj Rohilla</em></span>, Benjamin Seleb, Jake Belair, and Saad Bhamla</p>
-	 
-	 <p>Flamingos feature one of the most sophisticated filter-feeding systems among birds, characterized by upside-down feeding, comb-like lamellae, and a piston-like tongue. However, the hydrodynamic functions of their L-shaped chattering beak, S-curved neck, and distinct behaviors such as stomping and feeding against the flow remain a mystery. Combining live flamingo experiments with live brine shrimp and passive particles, bioinspired physical models, and 3D CFD simulations, we show that flamingos generate self-induced vortical traps using their heads, beaks, and feet to capture agile planktonic prey in harsh fluid environments. When retracting their heads rapidly (~40 cm/s), flamingos generate tornado-like vortices that stir up and upwell bottom sediments and live shrimp aided by their L-shaped beak. Remarkably, they also induce directional flows (~7 cm/s) through asymmetric beak chattering underwater (~12 Hz). Their morphing feet create horizontal eddies during stomping, lifting, and concentrating sediments and brine shrimp, while trapping fast-swimming invertebrates, as confirmed by using a 3D-printed morphing foot model. During interfacial skimming, flamingos produce a vortical recirculation zone at the beak’s tip, aiding in prey capture. Experiments using a flamingo-inspired particle collection system indicate that beak chattering improves capture rates by ~7×. These findings offer design principles for bioinspired particle collection systems that may be applied to remove pollutants and harmful microorganisms from water bodies. </p>
-	 
-	  <p> Read the paper <a href="flamingo_paper.pdf">here</a>.</p>
-	 
-	 <h3 style="margin-bottom: 0rem;">Media </h3>
-	 
-	 <p> 
-	<a href="https://greekreporter.com/2025/05/14/flamingos-water-tornadoes-capture-prey/" target="_blank">
-	   <img src="Greek_rep.jpg" alt="Example Image" width="100" />  <a href="https://www.sciencedaily.com/releases/2025/05/250512172601.htm" target="_blank">
-	   <img src="sd-logo.png" alt="Example Image" width="100" />
-	 </a> 
-	 </p>
-	 
-	 
-	 <h3>Comics </h3>
-	 
-	 <div class="image-pair">
-	   <img src="flamingos_comic_p1.png" alt="Flamingo p1" />
-	   <img src="flamingos_comic_p2.png" alt="Flamingo p2" />
-	 </div>
-	   
-	  <!-- Continue similarly for earlier years… -->
-	</aside>
-	
-    
+	<aside class="writing-sidebar"><article class="article">
+	  <h1>When the body pushes back</h1>
+	  <p class="deck">An injection is a small contest between the thumb on the plunger and the tissue around the needle. We measured how hard each layer fights.</p>
 
-  
+	  <figure class="open"><div class="hero" role="img" aria-label="Paper cutout of a syringe injecting blue liquid under layers of skin, fat and muscle">
+	    <span class="sun" data-d="0.1"></span><span class="dots" data-d="0.05"></span>
+	    <svg class="flat" data-d="0.2" viewBox="0 0 600 400" style="width:100%;left:0;top:0" aria-hidden="true"><polygon points="-30.0,194.4 0.0,196.0 30.0,197.6 60.0,199.0 90.0,200.1 120.0,200.8 150.0,201.0 180.0,200.7 210.0,200.0 240.0,198.9 270.0,197.5 300.0,195.9 330.0,194.4 360.0,193.0 390.0,191.9 420.0,191.2 450.0,191.0 480.0,191.3 510.0,192.0 540.0,193.2 570.0,194.6 600.0,196.2 630.0,197.7 640.0,460.0 -30.0,460.0" fill="#c1835f" style="filter:drop-shadow(1px -3px 4px rgba(40,20,10,.3))"/><polygon points="-30.0,204.4 0.0,206.0 30.0,207.6 60.0,209.0 90.0,210.1 120.0,210.8 150.0,211.0 180.0,210.7 210.0,210.0 240.0,208.9 270.0,207.5 300.0,205.9 330.0,204.4 360.0,203.0 390.0,201.9 420.0,201.2 450.0,201.0 480.0,201.3 510.0,202.0 540.0,203.2 570.0,204.6 600.0,206.2 630.0,207.7 640.0,460.0 -30.0,460.0" fill="#eab39a" style="filter:drop-shadow(1px -3px 4px rgba(40,20,10,.3))"/><polygon points="-30.0,237.7 0.0,239.4 30.0,240.8 60.0,241.7 90.0,242.0 120.0,241.7 150.0,240.9 180.0,239.6 210.0,238.0 240.0,236.1 270.0,234.2 300.0,232.5 330.0,231.2 360.0,230.3 390.0,230.0 420.0,230.3 450.0,231.1 480.0,232.5 510.0,234.1 540.0,236.0 570.0,237.9 600.0,239.5 630.0,240.9 640.0,460.0 -30.0,460.0" fill="#f3d27a" style="filter:drop-shadow(1px -3px 4px rgba(40,20,10,.3))"/><polygon points="11.8,251.0 6.1,261.9 -6.2,266.5 -22.8,266.0 -31.4,256.7 -34.0,245.2 -23.2,237.2 -6.7,235.4 7.7,239.2" fill="#fbe7a6"/><polygon points="71.1,254.2 64.7,264.7 51.9,271.6 35.8,267.8 26.0,259.7 26.0,248.1 36.3,238.4 52.1,238.8 65.6,243.3" fill="#fbe7a6"/><polygon points="119.2,251.4 112.1,261.6 97.6,269.3 82.1,264.8 72.6,257.3 72.8,246.0 81.4,235.6 97.5,235.0 112.3,241.3" fill="#fbe7a6"/><polygon points="183.9,249.4 176.3,260.4 163.7,265.1 147.9,265.4 134.9,254.8 136.0,243.1 148.0,234.4 163.3,233.0 178.4,238.3" fill="#fbe7a6"/><polygon points="242.3,248.7 237.6,259.5 223.0,266.9 206.8,262.1 195.2,254.3 196.7,243.2 207.1,234.4 222.8,231.6 236.0,237.2" fill="#fbe7a6"/><polygon points="286.8,254.2 280.5,264.7 265.8,270.8 250.0,270.2 239.3,259.9 237.4,248.6 249.1,240.4 265.9,238.2 278.4,242.4" fill="#fbe7a6"/><polygon points="346.2,255.6 336.9,265.6 324.1,272.0 307.9,271.5 298.1,261.0 297.3,250.1 309.0,240.7 324.4,240.1 338.3,244.2" fill="#fbe7a6"/><polygon points="412.4,251.1 405.9,262.5 391.2,267.8 375.6,264.6 364.1,256.5 363.7,245.7 374.2,237.1 390.6,235.3 405.0,240.0" fill="#fbe7a6"/><polygon points="459.9,249.4 454.5,261.2 439.8,267.6 423.1,264.2 413.3,255.2 411.8,244.0 423.7,234.6 440.0,232.0 455.1,239.2" fill="#fbe7a6"/><polygon points="521.5,251.6 514.5,262.8 501.7,269.5 486.2,267.2 474.1,257.6 473.5,246.3 485.4,236.6 501.9,235.2 514.6,241.3" fill="#fbe7a6"/><polygon points="574.1,249.5 570.2,260.4 555.8,267.0 540.3,264.9 531.4,255.7 529.0,243.1 538.9,233.8 555.8,233.2 569.4,238.0" fill="#fbe7a6"/><polygon points="622.8,249.8 620.3,261.6 604.5,267.2 588.5,264.5 578.4,255.7 579.0,244.2 588.4,235.8 604.6,231.7 617.3,239.6" fill="#fbe7a6"/><polygon points="46.3,280.5 42.1,290.8 27.2,296.5 11.8,296.0 -1.1,286.6 -0.8,274.2 10.6,264.6 27.9,264.9 41.2,270.0" fill="#fbe7a6"/><polygon points="99.2,283.9 93.9,294.3 79.9,300.6 63.6,298.8 53.6,289.4 53.7,278.3 64.6,269.1 79.8,266.6 94.8,273.7" fill="#fbe7a6"/><polygon points="156.0,282.7 151.5,294.4 136.6,298.6 120.2,297.0 111.7,288.6 109.8,276.5 120.6,267.1 136.4,267.2 151.4,272.2" fill="#fbe7a6"/><polygon points="208.5,280.6 203.5,290.8 190.5,296.1 173.9,296.6 163.4,286.3 162.5,274.8 175.4,265.3 190.7,264.5 204.4,269.9" fill="#fbe7a6"/><polygon points="261.9,284.9 253.0,296.2 240.1,301.6 223.5,300.1 212.1,291.0 214.7,279.5 224.4,269.7 240.3,268.7 255.5,274.3" fill="#fbe7a6"/><polygon points="325.7,284.4 317.2,295.8 304.1,299.9 288.6,298.3 277.1,290.6 278.4,278.9 287.4,269.8 304.2,266.1 319.6,273.0" fill="#fbe7a6"/><polygon points="379.3,280.5 372.2,291.7 358.4,297.4 341.0,296.4 333.1,286.1 329.8,274.4 340.9,266.6 358.1,262.4 372.4,269.2" fill="#fbe7a6"/><polygon points="440.6,281.4 437.2,291.7 423.0,297.5 407.3,295.6 397.9,287.1 394.9,275.6 405.5,267.9 422.5,265.7 437.2,271.0" fill="#fbe7a6"/><polygon points="493.4,284.2 488.4,295.9 472.9,300.6 456.0,298.6 447.3,290.0 447.8,278.0 456.7,270.5 473.5,267.4 486.6,273.0" fill="#fbe7a6"/><polygon points="552.0,282.8 547.0,293.8 534.1,300.6 518.7,296.2 507.7,288.2 508.3,277.2 518.8,267.7 534.6,266.4 548.9,272.2" fill="#fbe7a6"/><polygon points="607.4,284.4 602.9,294.5 589.3,302.2 573.0,298.8 562.7,290.5 564.6,278.4 573.0,268.5 589.3,267.5 603.9,272.8" fill="#fbe7a6"/><polygon points="657.3,285.3 650.0,297.0 635.4,303.5 620.0,299.9 609.9,291.4 608.9,279.2 620.4,269.6 636.0,268.0 649.0,274.8" fill="#fbe7a6"/><polygon points="-30.0,317.3 0.0,317.9 30.0,317.9 60.0,317.4 90.0,316.3 120.0,314.8 150.0,313.0 180.0,311.1 210.0,309.3 240.0,307.8 270.0,306.7 300.0,306.1 330.0,306.1 360.0,306.7 390.0,307.8 420.0,309.3 450.0,311.1 480.0,313.0 510.0,314.8 540.0,316.3 570.0,317.4 600.0,317.9 630.0,317.9 640.0,460.0 -30.0,460.0" fill="#a63a34" style="filter:drop-shadow(1px -3px 4px rgba(40,20,10,.3))"/><path d="M -20 338 C 150 324 350 354 640 334" stroke="#7d1f1c" stroke-width="4" fill="none" opacity=".6"/><path d="M -20 354 C 150 340 350 370 640 350" stroke="#7d1f1c" stroke-width="4" fill="none" opacity=".6"/><path d="M -20 370 C 150 356 350 386 640 366" stroke="#7d1f1c" stroke-width="4" fill="none" opacity=".6"/><path d="M -20 386 C 150 372 350 402 640 382" stroke="#7d1f1c" stroke-width="4" fill="none" opacity=".6"/><path d="M -20 402 C 150 388 350 418 640 398" stroke="#7d1f1c" stroke-width="4" fill="none" opacity=".6"/>
+	      <polygon class="bol" points="413.4,268.0 414.5,279.6 399.8,288.5 376.4,298.4 352.0,298.5 330.6,296.3 309.1,291.9 289.3,280.9 284.0,268.0 300.1,256.6 312.5,247.8 327.9,241.1 352.0,237.7 374.7,236.7 393.1,244.4 409.6,255.8" fill="#23507c" stroke="#fbf5e9" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></svg>
+	    <svg class="syr" data-d="0.2" viewBox="0 0 600 400" style="width:100%;left:0;top:0;filter:drop-shadow(4px 7px 5px rgba(30,20,20,.35))" aria-hidden="true"><g transform="translate(350 266) rotate(45)"><rect x="-150" y="-2.5" width="150" height="5" fill="#8b98a1"/><polygon points="-150,-3 -150,3 0,2.5 -9,-2.5" fill="#8b98a1"/><g class="plg"><rect x="-420" y="-7" width="180" height="14" fill="#fffaf0" stroke="#fbf5e9" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/><rect x="-428" y="-32" width="14" height="64" rx="5" fill="#fffaf0" stroke="#fbf5e9" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/><rect x="-250" y="-21" width="16" height="42" fill="#1d1713"/></g><polygon points="-168,-9 -148,-7 -148,7 -168,9" fill="#800020" stroke="#fbf5e9" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/><rect x="-336" y="-25" width="168" height="50" rx="4" fill="#dff0f3" opacity=".45" stroke="#fbf5e9" stroke-width="5"/><g class="liq"><rect x="-234" y="-21" width="62" height="42" fill="#23507c" opacity=".9"/></g><g stroke="#1d1713" stroke-width="2.5"><path d="M-200 -22v12M-220 -22v18M-240 -22v12M-260 -22v18M-280 -22v12M-300 -22v18"/></g><rect x="-342" y="-40" width="11" height="80" rx="4" fill="#fffaf0" stroke="#fbf5e9" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/></g></svg>
+	  </div></figure>
 
+	  <p class="opening">Liquid needs somewhere to go. When a needle delivers a shot, the tissue has to stretch or soak it up. Until it does, it presses back. That pressure is linked to how much an injection hurts, and to how hard it is to give.</p>
+	  <p>Different vaccines and drugs are meant for different depths. So we asked a simple question: which layer pushes back the most? We injected pig skin and muscle in the lab, with a force sensor behind the plunger.</p>
+
+	  <h2>How thin is the needle?</h2>
+	  <section class="hair"><div class="stick"><canvas role="img" aria-label="A human hair and three needles seen end on, at the same scale. The 27-gauge needle is about 6 hairs wide, the 25-gauge about 7 and the 22-gauge about 10."></canvas></div>
+	    <div class="step"><div class="tx"><p>This is one human hair, cut across and seen from the end. It is about 0.07 millimeters wide. Keep it in mind as we zoom out.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>27 gauge, for skin.</strong> The thinnest needle we used is about 6 hairs wide. The liquid goes through the hole in the middle, which has room for just 3.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>25 gauge, for fat.</strong> A little wider, at about 7 hairs. Its hole fits almost 4.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>22 gauge, for muscle.</strong> About 10 hairs wide, with a hole that fits 6. Yes, it runs backward: the smaller the gauge number, the thicker the needle.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Why the hole matters.</strong> Pushing the same liquid at the same speed through the 27-gauge hole takes about 15 times the pressure it does through the 22-gauge one, for needles of equal length.</p><p class="note">All drawn to one scale. Hole sizes are from our paper; outer widths are <a href="https://en.wikipedia.org/wiki/Birmingham_gauge" target="_blank" rel="noopener noreferrer">standard needle sizes</a>. Hairs vary; many are <a href="https://bionumbers.hms.harvard.edu/bionumber.aspx?id=114258" target="_blank" rel="noopener noreferrer">0.06 to 0.08 millimeters</a> wide. The 15 times follows from the hole sizes, for a runny liquid like water.</p></div></div>
+	  </section>
+
+	  <h2>Three depths</h2>
+	  <section class="deep"><div class="stick"><canvas role="img" aria-label="Side view of skin, fat and muscle, with a syringe injecting into each layer in turn"></canvas></div>
+	    <div class="step"><div class="tx"><p>Under the surface there are three main layers: the dermis, a layer of fat, and muscle.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Into the skin.</strong> A 27-gauge needle goes in almost flat. The dermis is tight and stretchy, so the liquid has little room. It raises a small bump.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Into the fat.</strong> A 25-gauge needle, deeper and steeper. The same amount of liquid covered about three times the area it did in skin.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Into the muscle.</strong> A 22-gauge needle, straight down. Muscle is made of long fibers with gaps between them, and the liquid slips along them easily.</p><p class="note">Layers and needles are not drawn to scale. Shahriar and colleagues, 2021.</p></div></div>
+	  </section>
+
+	  <h2>Give the shot</h2>
+	  <p>Pick a layer and push the plunger. Watch how much force it takes as the liquid goes in.</p>
+	  <figure class="toy"><div class="tabs"><button type="button" data-v="0">Skin</button><button type="button" data-v="1">Fat</button><button type="button" data-v="2">Muscle</button></div><canvas role="img" aria-label="A syringe injecting into the chosen layer, with apples showing the force needed"></canvas>
+	    <button class="fire" type="button">Push the plunger</button>
+	    <div class="read"><span class="big"></span><span class="sub"></span></div><p class="note" aria-live="polite"></p><figcaption>Total force on the plunger, including friction, read from our published graphs. Dyed water at 1 milliliter a minute: 0.1 milliliters into skin (27 gauge) and fat (25 gauge), 0.5 into muscle (22 gauge). One newton is about the weight of a small apple. Shahriar and colleagues, 2021.</figcaption></figure>
+	  <p>In muscle, the push hardly changes once the plunger is moving. In skin, it climbs from start to finish. By our rough estimate, the pressure in the skin was about 1,000 times higher than in muscle, with fat in between.</p>
+	  <p>That doesn&rsquo;t make shots into the skin the most painful. They are small and shallow, so they probably reach fewer nerves.</p>
+
+	  <h2>Slower is easier, in skin</h2>
+	  <figure class="range grow"><p class="ct">Extra force from the tissue at the end of the shot, in newtons</p><p class="hd">Skin, 27-gauge needle</p><div class="row ours"><b>60 seconds</b><div class="track"><span class="bar" style="--a:0%;--w:37.9%"></span><span class="val">3.6</span></div></div><div class="row ours"><b>12 seconds</b><div class="track"><span class="bar" style="--a:0%;--w:71.6%"></span><span class="val">6.8</span></div></div><div class="row ours"><b>6 seconds</b><div class="track"><span class="bar" style="--a:0%;--w:84.2%"></span><span class="val">8.0</span></div></div><div class="row ours"><b>3 seconds</b><div class="track"><span class="bar" style="--a:0%;--w:100.0%"></span><span class="val">9.5</span></div></div><p class="hd">Muscle, 22-gauge needle</p><div class="row "><b>Any speed we tried</b><div class="track"><span class="bar" style="--a:0%;--w:2.1%"></span><span class="val">0.2 or less</span></div></div><p class="note">Time taken to give 0.1 milliliters into skin. Values read from our published graph, with the force of the syringe itself taken away. Shahriar and colleagues, 2021.</p></figure>
+	  <p>Taking a full minute cut the push-back from skin by more than half. In muscle, speed made no clear difference. Trying all three needle sizes made no clear difference to the push-back either, in skin or in muscle. A thinner needle does take more force overall, but that comes from the needle, not the tissue.</p>
+
+	  <h2>A surprise</h2>
+	  <figure class="bet"><p class="q">We also tried liquids much thicker than water. Did the skin push back more, or less?</p><div class="two"><button type="button" data-g="m">More</button><button type="button" data-g="l">Less</button></div>
+	    <div class="ans" hidden><p class="msg" aria-live="polite"></p><div class="range grow in"><div class="row ours"><b>Water</b><div class="track"><span class="bar" style="--a:0%;--w:98.6%"></span><span class="val">7.0</span></div></div><div class="row ours"><b>50% glycerol</b><div class="track"><span class="bar" style="--a:0%;--w:100.0%"></span><span class="val">7.1</span></div></div><div class="row ours"><b>80% glycerol</b><div class="track"><span class="bar" style="--a:0%;--w:49.3%"></span><span class="val">3.5</span></div></div><div class="row ours"><b>95% glycerol</b><div class="track"><span class="bar" style="--a:0%;--w:11.3%"></span><span class="val">0.8</span></div></div></div><p class="note">Extra force from skin at the end of the shot, in newtons, with a 27-gauge needle. Values read from our published graph. Shahriar and colleagues, 2021.</p></div></figure>
+	  <p>We hadn&rsquo;t seen this reported before, and we don&rsquo;t yet know why it happens. Thick liquids are still harder to inject overall, because more force is needed to get them through the needle.</p>
+
+	  <h2>Making room</h2>
+	  <p>One way to lower the push-back is to loosen the tissue. Hyaluronidase is an enzyme that breaks down a slippery, gel-like substance found in our tissues. We mixed it into the liquid.</p>
+	  <figure class="range grow"><p class="ct">Extra force at the end of the shot, in newtons</p><p class="hd">Fat, 25-gauge needle</p><div class="row ours"><b>No enzyme</b><div class="track"><span class="bar" style="--a:0%;--w:45.7%"></span><span class="val">3.2</span></div></div><div class="row ours"><b>Low dose</b><div class="track"><span class="bar" style="--a:0%;--w:25.0%"></span><span class="val">1.7</span></div></div><div class="row ours"><b>High dose</b><div class="track"><span class="bar" style="--a:0%;--w:20.0%"></span><span class="val">1.4</span></div></div><p class="hd">Skin, 27-gauge needle</p><div class="row "><b>No enzyme</b><div class="track"><span class="bar" style="--a:0%;--w:100.0%"></span><span class="val">7.0</span></div></div><div class="row "><b>Low dose</b><div class="track"><span class="bar" style="--a:0%;--w:92.9%"></span><span class="val">6.5</span></div></div><div class="row "><b>High dose</b><div class="track"><span class="bar" style="--a:0%;--w:100.0%"></span><span class="val">7.0</span></div></div><p class="note">Low and high are 1 and 2 milligrams per milliliter. Values read from our published graph. Shahriar and colleagues, 2021.</p></figure>
+	  <p>In fat, it cut the force by about half, and the liquid spread wider. That could make larger shots under the skin easier to give. In the dermis it made no real difference, and in muscle there was almost nothing to reduce.</p>
+
+	  <h2>What we still need to learn</h2>
+	  <p>We used pig tissue that had been frozen and thawed. It is close to ours, but it has no blood flow and can&rsquo;t feel pain. Tests in living tissue would tell us more.</p>
+	  <p>We also worked out the pressure from force and the size of the dyed patch, so those numbers are rough. The skin result matters beyond syringes, too: <a href="https://pankajrohilla.com/Projects/NFJI.html">needle-free jets</a> that raise a bump in the skin face the same push-back.</p>
+
+	  <div class="papers"><h2>The paper</h2>
+	    <p><a href="https://doi.org/10.1016/j.ijpharm.2021.120530" target="_blank" rel="noopener noreferrer">Understanding the effect of counterpressure buildup during syringe injections</a><small>Md Shahriar*, Ankit Rewanwar*, Pankaj Rohilla* and Jeremy Marston (*equal contribution). <em>International Journal of Pharmaceutics</em> <strong>602</strong>, 120530 (2021)</small></p>
+	    <p><small>Funding: National Science Foundation (CAREER Award 1749382). The authors declared no competing interests.</small></p></div>
+	</article></aside>
+  <script src="injections/story.js" defer></script>
 </body>
 </html>
