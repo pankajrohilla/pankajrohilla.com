@@ -1,0 +1,7 @@
+/* Keeps the name and the menu in place on the left while the page scrolls.
+   Wide screens only: on phones they stay at the top of the page, so they don't cover it. */
+@media (min-width: 901px) {
+  .header-img-wrapper { position: sticky; top: 0; z-index: 5; pointer-events: none; }   /* clicks pass through the empty part of this row */
+  .header-img-wrapper a { display: inline-block; pointer-events: auto; }
+  .link-box { position: sticky; top: 67px; z-index: 4; }   /* 67px = height of the name row */
+}
