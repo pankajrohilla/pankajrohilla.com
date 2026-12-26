@@ -178,10 +178,11 @@
     .cv .job { margin: 0 0 18px; } .writing-sidebar .cv .job ul, .writing-sidebar .cv .plain { list-style: disc; margin: 0; padding: 0 0 0 18px; } .cv li::marker { color: #800020; }
     .cv .num, .cv .men { list-style: none; margin: 0; padding: 0; } .cv .num li { display: flex; gap: 14px; padding: 5px 0; } .cv .n { flex: none; width: 22px; text-align: right; color: #800020; }
     .writing-sidebar .cv .note, .cv .press { font-size: 12.5px; color: #5a5a5a; } .cv .press span, .cvh p span { color: #b5aca6; } .writing-sidebar .cv .big { font-size: 1.15rem; font-weight: 700; } .cv .big small { font-size: 14px; font-weight: 400; }
-    .cv .men li { display: grid; grid-template-columns: 22px 1.1fr 1.1fr 180px; gap: 14px; padding: 2px 0; } .cv .men b { font-weight: 400; } .cv .men sup { font-size: 10px; margin-left: 2px; color: #800020; line-height: 0; }
-    @media (max-width: 700px) { .cv .row { flex-wrap: wrap; gap: 0 16px; } .cv .men li { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 5px 0; } .cv .men li > span:nth-child(3) { grid-column: 2; grid-row: 2; color: #5a5a5a; } }
-    @page { size: letter; margin: 17mm 17mm 18mm; }
-    @media print { .link-box, .header-img-wrapper, .cv a[href$=".pdf"] { display: none; } .main-wrapper { display: block; padding: 0; } .writing-sidebar { float: none; padding: 0; max-width: none; } .cv { max-width: none; font-size: 9.5pt; line-height: 1.5; } .writing-sidebar .cv p, .writing-sidebar .cv h3 { font-size: 9.5pt; line-height: 1.5; } .writing-sidebar .cv h2 { font-size: 12pt; break-after: avoid; margin-bottom: 8px; } .writing-sidebar .cv h2.t { font-size: 17pt; color: #800020; } .cv h3, .cv .adv { break-after: avoid; } .cv .s { padding-top: 18px; } .cv li, .cv .row { break-inside: avoid; } .writing-sidebar .cv .note, .cv .press { font-size: 8.5pt; } .cv .num li { padding: 3px 0; } .cv .men li { padding: 1px 0; } .cv time { font-size: 9pt; } .writing-sidebar .cvh .nm { display: block; } .cvh .cvt { display: none; } }
+    .cv .men li { display: grid; grid-template-columns: 22px 1.3fr 1.5fr 1fr 182px; gap: 12px; padding: 2px 0; } .cv .men b { font-weight: 400; } .cv .men sup { font-size: 10px; margin-left: 2px; color: #800020; line-height: 0; }
+    @media (max-width: 700px) { .cv .row { flex-wrap: wrap; gap: 0 16px; } .cv .men li { grid-template-columns: 22px 1fr auto; gap: 0 12px; padding: 5px 0; } .cv .men li > span:nth-child(3), .cv .men li > span:nth-child(4) { grid-column: 2 / 4; color: #5a5a5a; } .cv .men time { grid-column: 3; grid-row: 1; } }
+    @page { size: letter; margin: 13mm 16mm 15mm; }
+    @media print { .link-box, .header-img-wrapper, .cv a[href$=".pdf"] { display: none; } .main-wrapper { display: block; padding: 0; } .writing-sidebar { float: none; padding: 0; max-width: none; } .cv { max-width: none; font-size: 9.5pt; line-height: 1.45; } .writing-sidebar .cv p, .writing-sidebar .cv h3 { font-size: 9.5pt; line-height: 1.45; } .writing-sidebar .cv h2 { font-size: 12pt; break-after: avoid; margin-bottom: 8px; } .writing-sidebar .cv h2.t { font-size: 17pt; color: #800020; } .cv h3, .cv .adv { break-after: avoid; } .cv .s { padding-top: 18px; } .cv li, .cv .row { break-inside: avoid; } .writing-sidebar .cv .note, .cv .press { font-size: 8.5pt; } .cv .num li { padding: 3px 0; } .cv .men li { padding: 1px 0; grid-template-columns: 20px 1.3fr 1.5fr 1.1fr 152px; gap: 8px; } .cv .job > .row, .writing-sidebar .cv .note { break-after: avoid; } .cv time { font-size: 9pt; } .writing-sidebar .cvh .nm { display: block; } .cvh .cvt { display: none; } }
+        .cv u { text-decoration-thickness: 1px; text-underline-offset: 3px; }
     /* ---------- end CV ---------- */
   </style>
 </head>
@@ -209,38 +210,37 @@
 	<aside class="writing-sidebar">
 	   
 		<div class="cv">
-<header class="cvh"><h2 class="t nm">Pankaj Rohilla</h2><h2 class="t cvt">Curriculum Vitae</h2><p>Drug Delivery <span>|</span> Medical Devices <span>|</span> Biological Fluid Dynamics</p><p class="ct"><a href="mailto:pankajrohilla@gatech.edu">pankajrohilla@gatech.edu</a> <a href="https://www.linkedin.com/in/pankajrohilla">LinkedIn</a> <a href="https://scholar.google.com/citations?user=rTeuJmkAAAAJ&amp;hl=en">Google Scholar</a> <a href="CV_Pankaj_R.pdf">Download PDF</a></p></header>
+<header class="cvh"><h2 class="t nm">Pankaj Rohilla</h2><h2 class="t cvt">Curriculum Vitae</h2><p>Therapeutic Delivery &amp; Diagnostics <span>|</span> Biotransport <span>|</span> Fluid Mechanics</p><p class="ct"><a href="mailto:pankajrohilla@gatech.edu">pankajrohilla@gatech.edu</a> <a href="https://www.linkedin.com/in/pankajrohilla">LinkedIn</a> <a href="https://scholar.google.com/citations?user=rTeuJmkAAAAJ&amp;hl=en">Google Scholar</a> <a href="CV_Pankaj_R.pdf">Download PDF</a></p></header>
 <section class="s" id="cv-1"><h2>Education</h2>
 <div class="row"><div><b>Ph.D.</b>, Chemical Engineering, Texas Tech University</div><time>Aug 2017 – Aug 2022</time></div>
 <div class="row"><div><b>M.Tech</b>, Chemical Engineering, Indian Institute of Technology Kharagpur</div><time>Aug 2014 – May 2016</time></div>
 <div class="row"><div><b>B.Tech</b>, Chemical Engineering, Kurukshetra University</div><time>Aug 2009 – May 2013</time></div></section>
 <section class="s" id="cv-2"><h2>Employment</h2>
 <div class="job">
-<div class="row"><div><b>Research Scientist I</b>, Chemical and Biomolecular Engineering, Georgia Tech</div><time>Sep 2025 – Present</time></div><p class="adv">Adviser: <a href="https://www.chbe.gatech.edu/people/mark-r-prausnitz">Mark Prausnitz</a></p><ul>
-<li>Intradermal delivery of hexavalent vaccine via microneedle patches</li>
-<li>Interstitial fluid dynamics from skin post microneedle application</li>
-<li>Electroporation-mediated delivery of mRNA-erythropoietin</li></ul></div>
+<div class="row"><div><b>Research Scientist I</b>, Chemical and Biomolecular Engineering, Georgia Tech</div><time>Sep 2025 – Present</time></div><p class="adv">Advisor: <a href="https://www.chbe.gatech.edu/people/mark-r-prausnitz">Mark Prausnitz</a></p><ul>
+<li><b>Microneedle vaccine delivery.</b> Developing dissolving microneedle patches for intradermal delivery of tetanus and diphtheria antigens.</li>
+<li><b>Interstitial fluid sampling.</b> Novel fluid extraction mechanisms to improve minimally invasive interstitial fluid sampling from skin.</li>
+<li><b>mRNA therapeutics.</b> Investigating electroporation-mediated intradermal delivery of erythropoietin-encoding mRNA and its hematological response.</li></ul></div>
 <div class="job">
-<div class="row"><div><b>Eckert Postdoc Fellow</b>, Chemical and Biomolecular Engineering, Georgia Tech</div><time>Aug 2022 – Aug 2025</time></div><p class="adv">Advisers: <a href="https://www.chbe.gatech.edu/people/saad-bhamla">Saad Bhamla</a> and <a href="https://www.chbe.gatech.edu/people/mark-r-prausnitz">Mark Prausnitz</a></p><ul>
-<li>Low-cost hardware for intradermal delivery of nucleic acid therapeutics and vaccines.</li>
-<li>Human tolerance of electroporation in human subjects.</li>
-<li>In vivo protein and gene expression, humoral immune response, serum biomarkers, reticulocyte counts, and hematocrit levels for Erythropoietin encoding mRNA and SARS-CoV-2 antigens.</li>
-<li>Fluid ejection in nature and interfacial fluid dynamics in water-walking insects to inform bioinspired designs for applications in drug delivery and additive manufacturing.</li></ul></div>
+<div class="row"><div><b>Eckert Postdoc Fellow</b>, Chemical and Biomolecular Engineering, Georgia Tech</div><time>Aug 2022 – Aug 2025</time></div><p class="adv">Advisors: <a href="https://www.chbe.gatech.edu/people/saad-bhamla">Saad Bhamla</a> and <a href="https://www.chbe.gatech.edu/people/mark-r-prausnitz">Mark Prausnitz</a></p><ul>
+<li><b>Low-cost nucleic acid delivery.</b> Developed handheld electroporation hardware for intradermal delivery of mRNA, DNA, and their therapeutics.</li>
+<li><b>Human tolerability.</b> Evaluated tolerability of microneedle electroporation in human subjects.</li>
+<li><b>Bioinspired fluid mechanics.</b> Investigated biological fluid ejection and vortex-mediated locomotion to reveal interfacial flow mechanisms and inform bioinspired engineering designs.</li></ul></div>
 <div class="job">
-<div class="row"><div><b>Graduate Research Assistant</b>, Chemical Engineering, Texas Tech University</div><time>Aug 2017 – May 2022</time></div><p class="adv">Adviser: <a href="https://www.depts.ttu.edu/che/faculty/Jeremy_Marston/index.php">Jeremy Marston</a></p><ul>
-<li>Optimized drug delivery efficiency of spring-powered needle-free jet injectors to nearly 100% by analyzing and leveraging the underlying injection hydrodynamics.</li>
-<li>Feasibility of novel intradermal drug delivery methods, including tattooing, laser-induced jetting, and spark-induced jetting.</li>
-<li>Spreading of eye medication droplets on an eye replica to reduce drug wastage.</li>
-<li>Studied fluid driven cracking in hydrogels for applications in drug delivery and hydraulic fracturing.</li></ul></div>
+<div class="row"><div><b>Graduate Research Assistant</b>, Chemical Engineering, Texas Tech University</div><time>Aug 2017 – May 2022</time></div><p class="adv">Advisor: <a href="https://www.depts.ttu.edu/che/faculty/Jeremy_Marston/index.php">Jeremy Marston</a></p><ul>
+<li><b>Needle-free jet injections.</b> Studied hydrodynamics and skin-loading effects to improve drug delivery efficiency to ∼95%.</li>
+<li><b>Alternative intradermal delivery.</b> Investigated tattoo-based, laser- and spark-induced liquid microjetting for drug delivery.</li>
+<li><b>Ophthalmic liquid deposition.</b> Studied fluid dynamics of viscous drop spreading on eye replicas to understand medication delivery and waste.</li>
+<li><b>Hydrogel mechanics.</b> Studied fluid-driven cracking in compliant hydrogel systems relevant to injection and hydraulic fracture.</li></ul></div>
 <div class="job">
-<div class="row"><div><b>Project Officer</b>, Chemical Engineering, IIT Madras</div><time>Dec 2016 – Jun 2017</time></div><p class="adv">Advisers: <a href="https://che.iitm.ac.in/basa/">M. G. Basavaraj</a>, <a href="https://che.iitm.ac.in/sumesh/">S. Thampi</a>, and <a href="https://publications.iitm.ac.in/researcher/manivannan-muniyandi">M. Manivannan</a></p><ul>
-<li>Detection of critical micelle concentration via spreading oil drops on surfactant solutions.</li></ul></div>
+<div class="row"><div><b>Project Officer</b>, Chemical Engineering, IIT Madras</div><time>Dec 2016 – Jun 2017</time></div><p class="adv">Advisors: <a href="https://che.iitm.ac.in/basa/">M. G. Basavaraj</a>, <a href="https://che.iitm.ac.in/sumesh/">S. Thampi</a>, and <a href="https://publications.iitm.ac.in/researcher/manivannan-muniyandi">M. Manivannan</a></p><ul>
+<li><b>Interfacial flows.</b> Developed an oil-drop spreading approach to identify the critical micelle concentration of surfactant solutions.</li></ul></div>
 <div class="job">
-<div class="row"><div><b>Junior Research Fellow</b>, Chemical Engineering, IIT Bombay</div><time>Jun 2016 – Dec 2016</time></div><p class="adv">Adviser: <a href="https://www.che.iitb.ac.in/faculty/jyoti-seth">Jyoti Seth</a></p><ul>
-<li>Stochastic modeling of particle aggregation using Stokesian Dynamics.</li></ul></div>
+<div class="row"><div><b>Junior Research Fellow</b>, Chemical Engineering, IIT Bombay</div><time>Jun 2016 – Dec 2016</time></div><p class="adv">Advisor: <a href="https://www.che.iitb.ac.in/faculty/jyoti-seth">Jyoti Seth</a></p><ul>
+<li><b>Suspension mechanics.</b> Modeled particle aggregation using Stokesian dynamics.</li></ul></div>
 <div class="job">
-<div class="row"><div><b>Graduate Assistant</b>, Chemical Engineering, IIT Kharagpur</div><time>Mar 2015 – Jun 2016</time></div><p class="adv">Adviser: <a href="https://iitkgp.irins.org/profile/158048#pt_information_panel">Somenath Ganguly</a></p><ul>
-<li>Charge transport in carbon electrodes for supercapacitors.</li></ul></div></section>
+<div class="row"><div><b>Graduate Assistant</b>, Chemical Engineering, IIT Kharagpur</div><time>Mar 2015 – Jun 2016</time></div><p class="adv">Advisor: <a href="https://iitkgp.irins.org/profile/158048#pt_information_panel">Somenath Ganguly</a></p><ul>
+<li><b>Electrochemical transport.</b> Investigated charge transport in carbon-based electrodes for supercapacitor applications.</li></ul></div></section>
 <section class="s" id="cv-3"><h2>Awards and Honors</h2>
 <div class="row"><div><b>Top 20 Scientific Contributions</b>, Controlled Release Society Meeting, Bologna, Italy</div><time>2024</time></div>
 <div class="row"><div><b>Robert M. Nerem Travel Award</b>, Georgia Tech</div><time>2023</time></div>
@@ -257,42 +257,47 @@
 <div class="row"><div><b>Graduate Student Research Support Award</b>, Texas Tech University</div><time>Spring 2020</time></div>
 <div class="row"><div><b>MHRD Scholarship</b>, Indian Institute of Technology, Kharagpur</div><time>2014 – 2016</time></div></section>
 <section class="s" id="cv-4"><h2>Patents</h2><ol class="num">
-<li><span class="n">1</span><div>Azizoglu, E., <b>Rohilla, P.</b>, Bhamla, S., and Prausnitz, M. S. “Multiple pulse generator”, U.S. Provisional Patent Application No. 63/398,123, filed July 3, 2025.</div></li></ol></section>
-<section class="s" id="cv-5"><h2>Publications</h2><p class="note"><a href="https://scholar.google.com/citations?user=rTeuJmkAAAAJ&amp;hl=en">Google Scholar</a> &nbsp; * Equal contribution</p><ol class="num">
-<li><span class="n">20</span><div>Challita, E. J., Ames, D. C., Harrison, J. S., McDonald, C., <b>Rohilla, P.</b>, Sehgal, P., Nickle, D. A., Mueller, J., and Bhamla, S. “Viscoelastic liquid lassos extend the defensive reach of termite soldiers”, <a href="https://doi.org/10.64898/2026.10.27.762288">bioRxiv</a> (2026).</div></li>
-<li><span class="n">19</span><div><b>Rohilla, P.</b>*, Azizoglu, E*, Park, S., Lele, A., Prausnitz, M., and Bhamla, S. “Low-cost, handheld, multi-pulse electroporators for simplified nucleic acid delivery in skin”, <i>Bioengineering and Translational Medicine</i>, e70070 (2025).</div></li>
-<li><span class="n">18</span><div>Ortega, V.M., Yee, T., <b>Rohilla, P.</b>, Seleb, B.R., Belair, J., and Bhamla, M.S. “Flamingos use L-shaped beak and morphing feet to induce vortical traps for prey capture”, <i>PNAS</i>, 122 (21), e2503495122 (2025).<div class="press">In the news: <a href="https://www.sciencedaily.com/releases/2025/05/250512172601.htm">ScienceDaily</a> <span>|</span> <a href="https://scitechdaily.com/water-tornadoes-flamingos-use-this-clever-trick-to-trap-prey/">SciTechDaily</a> <span>|</span> <a href="https://greekreporter.com/2025/05/14/flamingos-water-tornadoes-capture-prey/">Greek Reporter</a></div></div></li>
-<li><span class="n">17</span><div><b>Rohilla, P.*</b>, Choi, D.*, Wallace, H., Yung, K., Deora, J., Lele, A. and Bhamla, M.S. “Mastering the Manu – How humans create large splashes”, <i>Royal Society - Interface Focus</i>, 15: 20240056 (2025).<div class="press">In the news: <a href="https://theconversation.com/manu-jumping-the-physics-behind-making-humongous-splashes-in-the-pool-255837">The Conversation</a> <span>|</span> <a href="https://www.wsj.com/science/physics/big-splash-water-jump-3279a015?st=3KXaU6&amp;reflink=desktopwebshare_permalink">WSJ</a> <span>|</span> <a href="https://www.sciencenews.org/article/biggest-splash-pool-manu-science">ScienceNews</a> <span>|</span> <a href="https://www.newscientist.com/article/2461030-how-to-make-the-biggest-splash-in-a-pool-according-to-science/">New Scientist</a> <span>|</span> <a href="https://www.usatoday.com/story/news/nation/2025/05/21/scientists-study-new-zealand-manu-splash-diving/83730888007/">USA Today</a> <span>|</span> <a href="https://podcasts.apple.com/us/podcast/as-it-happens/id151485559?i=1000681495571">CBC Radio</a> <span>|</span> <a href="https://www.newswise.com/articles/making-a-big-splash-the-science-behind-m-ori-manu-jumping">Newswise</a></div></div></li>
-<li><span class="n">16</span><div>Lawal, I.*, <b>Rohilla, P.</b>*, Rodriguez, E., Pham, P. and Marston, J. O. “Delivery of viscous drops and jets to eyeball replicas”, <i>International Journal of Pharmaceutics</i>, 674 (125400), (2025).</div></li>
-<li><span class="n">15</span><div><b>Rohilla, P.</b>*, O’Neil, J.*, Jimenez, V. O., Choi, D., and Bhamla, M. S., “Interfacial vortex recapture enhances thrust in tiny water skaters”, <a href="https://www.biorxiv.org/content/10.1101/2024.06.17.599397v2">bioRxiv</a> (2025).</div></li>
-<li><span class="n">14</span><div>Lu, C*, <b>Rohilla, P.</b>*, Felner, E. I., Byagathvalli, G., Azizoglu, E., Bhamla, M. S. and Prausnitz, M. R. “Tolerability of a piezoelectric microneedle electroporator in human subjects”, <i>Bioengineering and Translational Medicine</i>, 9 (4), e10662 (2024).</div></li>
-<li><span class="n">13</span><div>O’Neil, J., Yung, K. L., Difini, G., <b>Rohilla, P.</b>, and Bhamla, M. S. “Limb loss and specialized leg dynamics in tiny water-walking insects”, <i>Integrative and Comparative Biology</i>, 64 (3), 1034-1043 (2024)</div></li>
-<li><span class="n">12</span><div>Challita, E. J., <b>Rohilla, P.</b>, and Bhamla, M. Saad. “Fluid ejections in nature”, <i>Annual Review of Chemical and Biomolecular Engineering</i>, <i>15</i> (2024).<div class="press">In the news: <a href="https://arstechnica.com/science/2024/03/study-cicadas-pee-in-jets-not-droplets-heres-why-thats-kinda-weird/">ARS Technica</a></div></div></li>
-<li><span class="n">11</span><div><b>Rohilla, P.</b>, and Marston, J. O. “Focused high-speed liquid jets induced via low-voltage sparks in capillary tubes”, <i>Experiments in Fluids</i>, 64 (5), 90 (2023).</div></li>
-<li><span class="n">10</span><div><b>Rohilla, P.</b>, Khusnatdinov, E., and Marston, J. O. “Effect of air pockets in drug delivery via jet injections”, <i>International Journal of Pharmaceutics</i>, 602, 120547 (2021).</div></li>
-<li><span class="n">9</span><div>Lawal, I., <b>Rohilla, P.</b>, and Marston, J. O. “Visualization of drug delivery via tattooing: effect of needle reciprocating frequency and fluid properties”, <i>Journal of Visualization</i>, 1-9 (2022).</div></li>
-<li><span class="n">8</span><div>Shahriar, M.*, Rewanwar, A.*, <b>Rohilla, P.</b>*, and Marston, J. O. “Understanding the effect of counterpressure buildup during syringe injections”, <i>International Journal of Pharmaceutics</i>, 602, 120530 (2021).</div></li>
-<li><span class="n">7</span><div><b>Rohilla, P.</b>, and Marston, J. O. “Feasibility of laser induced jets in needle-free jet injections”, <i>International Journal of Pharmaceutics</i>, 589, 119714 (2020).<div class="press">In the news: <a href="https://www.newscientist.com/article/2236347-laser-powered-liquid-jets-could-inject-drugs-into-skin-without-needles/">New Scientist</a></div></div></li>
-<li><span class="n">6</span><div><b>Rohilla, P.</b>, Lawal, I., Blanc, A.L., O’Brien, V., Weeks, C., Tran, W., Rane, Y.S., Khusnatdinov, E., and Marston, J.O. “Loading effects on the performance of needle-free jet injections in different skin models”, <i>Journal of Drug Delivery Science and Technology</i>, 60, 102043 (2020).</div></li>
-<li><span class="n">5</span><div>Deodhar, S., <b>Rohilla, P.</b>, Manivannan, M., Thampi, S.P., and Basavaraj, M.G. “Robust method to determine critical micelle concentration via spreading oil drops on surfactant solutions”, <i>Langmuir</i>, 36 (28): 8100-8110 (2020).</div></li>
-<li><span class="n">4</span><div><b>Rohilla, P.</b>, Rane, Y.S., Lawal, I., Blanc, A.L., Davis, J., Thomas, J.B., Weeks, C., Tran, W., Fisher, P., Broderick, K.E., Simmons, J.A. and Marston J.O., “Characterization of jets for impulsively-started needle-free jet injectors: Influence of fluid properties”, <i>Journal of Drug Delivery Science and Technology</i>, 53, 101167 (2019).</div></li>
-<li><span class="n">3</span><div><b>Rohilla, P.</b> and Marston, J. O. “In-vitro studies of jet injections”, <i>International Journal of Pharmaceutics</i>, 568, 118503 (2019).</div></li>
-<li><span class="n">2</span><div><b>Pankaj</b>, Chavhan, M.P. and Ganguly, S., “Charge transport in activated carbon electrodes: the behaviour of three electrolytes vis-à-vis their specific conductance”, <i>Ionics</i>, 23, 2037 (2017).</div></li>
-<li><span class="n">1</span><div>Chavhan, M.P., <b>Pankaj</b> and Ganguly, S. “Charge transport in carbon electrodes made by electrospray of precursor sol and subsequent carbonization in situ”, <i>Journal of Solid State Electrochemistry</i>, 22 (7): 2149-2157 (2018).</div></li></ol></section>
-<section class="s" id="cv-6"><h2>Work in Progress</h2><ol class="num">
-<li><span class="n">3</span><div><b>Rohilla, P.</b>, Bhamla, M.S., and Prausnitz, M.R., “An ultra-low-cost electroporator for mRNA delivery”, <i>In preparation</i> (2025).</div></li>
-<li><span class="n">2</span><div><b>Rohilla, P.</b>, Lawal, I., Williams, N., and Marston, J. O., “Early-time dynamics of fluid driven cracks”, <i>To be submitted</i> (2025).</div></li>
-<li><span class="n">1</span><div><b>Rohilla, P.</b>, Williams, N., and Marston, J.O., “Fluid driven cracking in multilayered hydrogels with high-speed liquid jets”, <i>To be submitted</i> (2025).</div></li></ol></section>
-<section class="s" id="cv-7"><h2>Funding</h2><p class="big">$210,000+ <small>total funds raised</small></p>
-<div class="row"><div><b>Eckert Postdoctoral Fellowship Award</b><br>Won the competitive fellowship to obtain funding for 2 years towards monthly salary and travel funds.</div><time>&gt;$110,000</time></div>
-<div class="row"><div><b>Georgia Research Alliance Grants, Phase I &amp; II</b> (PIs: Saad Bhamla &amp; Mark R. Prausnitz)<br>Drafted grant proposal and reports.</div><time>&gt;$100,000</time></div></section>
-<section class="s" id="cv-8"><h2>Presentations</h2>
+<li><span class="n">1</span><div>Azizoglu, E., <b>Rohilla, P.</b>, Bhamla, S., and Prausnitz, M. S. “Devices, Systems, and Methods for Generating Multiple Electric Pulses For Electroporation”, International Patent Application No. PCT/US2026/035543, filed 2026. Pending</div></li></ol></section>
+<section class="s" id="cv-5"><h2>Publications</h2><p class="note"><a href="https://scholar.google.com/citations?user=rTeuJmkAAAAJ&amp;hl=en">Google Scholar</a> &nbsp; * Equal contribution &nbsp; <u>Underline</u>: student mentored</p>
+<h3>Preprints and Under Revision</h3><ol class="num">
+<li><span class="n">20</span><div>Challita, E. J., Ames, D. C., Harrison, J. S., McDonald, C., <b>Rohilla, P.</b>, Sehgal, P., Nickle, D. A., Mueller, J., and Bhamla, M. S., “Viscoelastic liquid lassos extend the defensive reach of termite soldiers,” <a href="https://doi.org/10.64898/2026.10.27.762288"><i>bioRxiv</i></a> 2026.10.27.762288 (2026).</div></li>
+<li><span class="n">19</span><div><b>Rohilla, P.</b>*, <u>O’Neil, J.</u>*, Singh, P., Choi, D., Bose, C., and Bhamla, M. S., “Interfacial vortex recapture enhances thrust in tiny water skaters,” <a href="https://www.biorxiv.org/content/10.1101/2024.06.17.599397v2"><i>bioRxiv</i></a> 2024.06.17.599397 (2026). <i>In revision, J. R. Soc. Interface.</i></div></li></ol>
+<h3>Peer-reviewed Journal Articles</h3><ol class="num">
+<li><span class="n">18</span><div><b>Rohilla, P.</b>, Azizoglu, E., <u>Park, S.</u>, <u>Lele, A.</u>, Prausnitz, M. R., and Bhamla, M. S., “Low-cost, handheld, multi-pulse electroporators for simplified nucleic acid delivery in skin,” <a href="https://doi.org/10.1002/btm2.70070"><i>Bioengineering &amp; Translational Medicine</i></a>, e70070 (2026).</div></li>
+<li><span class="n">17</span><div>Ortega-Jimenez, V. M., Yee, T., <b>Rohilla, P.</b>, Seleb, B., Belair, J., and Bhamla, M. S., “Flamingos use their L-shaped beak and morphing feet to induce vortical traps for prey capture,” <a href="https://doi.org/10.1073/pnas.2503495122"><i>PNAS</i></a>, 122(21), e2503495122 (2025).<div class="press">In the news: <a href="https://www.sciencedaily.com/releases/2025/05/250512172601.htm">ScienceDaily</a> <span>|</span> <a href="https://greekreporter.com/2025/05/14/flamingos-water-tornadoes-capture-prey/">Greek Reporter</a> <span>|</span> <a href="https://scitechdaily.com/water-tornadoes-flamingos-use-this-clever-trick-to-trap-prey/">SciTechDaily</a></div></div></li>
+<li><span class="n">16</span><div><b>Rohilla, P.</b>*, Choi, D.*, Wallace, H., Yung, K. L., Deora, J., <u>Lele, A.</u>, and Bhamla, M. S., “Mastering the Manu – how humans create large splashes,” <a href="https://doi.org/10.1098/rsfs.2024.0056"><i>Interface Focus</i></a>, 15, 20240056 (2025).<div class="press">In the news: <a href="https://theconversation.com/manu-jumping-the-physics-behind-making-humongous-splashes-in-the-pool-255837">The Conversation</a> <span>|</span> <a href="https://www.sciencenews.org/article/biggest-splash-pool-manu-science">Science News</a> <span>|</span> <a href="https://www.newscientist.com/article/2461030-how-to-make-the-biggest-splash-in-a-pool-according-to-science/">New Scientist</a> <span>|</span> <a href="https://podcasts.apple.com/us/podcast/as-it-happens/id151485559?i=1000681495571">CBC Radio</a> <span>|</span> <a href="https://www.newswise.com/articles/making-a-big-splash-the-science-behind-m-ori-manu-jumping">Newswise</a></div></div></li>
+<li><span class="n">15</span><div><u>Lawal, I.</u>*, <b>Rohilla, P.</b>*, <u>Rodriguez, E.</u>, Pham, P., and Marston, J. O., “Delivery of viscous drops and jets to eyeball replicas,” <a href="https://doi.org/10.1016/j.ijpharm.2025.125400"><i>International Journal of Pharmaceutics</i></a>, 674, 125400 (2025).</div></li>
+<li><span class="n">14</span><div><u>O’Neil, J.</u>, Yung, K. L., Difini, G., <b>Rohilla, P.</b>, and Bhamla, M. S., “Limb loss and specialized leg dynamics in tiny water-walking insects,” <i>Integrative and Comparative Biology</i>, 64(3), 1034–1043 (2024).</div></li>
+<li><span class="n">13</span><div>Lu, C.-Y.*, <b>Rohilla, P.</b>*, Felner, E. I., Byagathvalli, G., Azizoglu, E., Bhamla, M. S., and Prausnitz, M. R., “Tolerability of a piezoelectric microneedle electroporator in human subjects,” <a href="https://doi.org/10.1002/btm2.10662"><i>Bioengineering &amp; Translational Medicine</i></a>, 9(4), e10662 (2024).</div></li>
+<li><span class="n">12</span><div>Challita, E. J., <b>Rohilla, P.</b>, and Bhamla, M. S., “Fluid ejections in nature,” <a href="https://doi.org/10.1146/annurev-chembioeng-100722-113148"><i>Annual Review of Chemical and Biomolecular Engineering</i></a>, 15, 187–217 (2024).<div class="press">In the news: <a href="https://arstechnica.com/science/2024/03/study-cicadas-pee-in-jets-not-droplets-heres-why-thats-kinda-weird/">Ars Technica</a></div></div></li>
+<li><span class="n">11</span><div><b>Rohilla, P.</b> and Marston, J. O., “Focused, high-speed liquid jets induced via low-voltage sparks in capillary tubes,” <i>Experiments in Fluids</i>, 64(5), 90 (2023).</div></li>
+<li><span class="n">10</span><div><u>Lawal, I.</u>, <b>Rohilla, P.</b>, and Marston, J. O., “Visualization of drug delivery via tattooing: effect of needle reciprocating frequency and fluid properties,” <a href="https://doi.org/10.1007/s12650-021-00816-5"><i>Journal of Visualization</i></a>, 25(3), 501–509 (2022).</div></li>
+<li><span class="n">9</span><div><b>Rohilla, P.</b>, <u>Khusnatdinov, E.</u>, and Marston, J. O., “Effect of air pockets in drug delivery via jet injections,” <a href="https://doi.org/10.1016/j.ijpharm.2021.120547"><i>International Journal of Pharmaceutics</i></a>, 602, 120547 (2021).</div></li>
+<li><span class="n">8</span><div><u>Shahriar, M.</u>*, <u>Rewanwar, A.</u>*, <b>Rohilla, P.</b>*, and Marston, J. O., “Understanding the effect of counterpressure buildup during syringe injections,” <i>International Journal of Pharmaceutics</i>, 602, 120530 (2021).</div></li>
+<li><span class="n">7</span><div><b>Rohilla, P.</b>, <u>Lawal, I.</u>, <u>Le Blanc, A.</u>, <u>O’Brien, V.</u>, <u>Weeks, C.</u>, <u>Tran, W.</u>, Rane, Y. S., <u>Khusnatdinov, E.</u>, and Marston, J. O., “Loading effects on the performance of needle-free jet injections in different skin models,” <a href="https://doi.org/10.1016/j.jddst.2020.102043"><i>Journal of Drug Delivery Science and Technology</i></a>, 60, 102043 (2020).</div></li>
+<li><span class="n">6</span><div><b>Rohilla, P.</b> and Marston, J. O., “Feasibility of laser induced jets in needle free jet injections,” <i>International Journal of Pharmaceutics</i>, 589, 119714 (2020).<div class="press">In the news: <a href="https://www.newscientist.com/article/2236347-laser-powered-liquid-jets-could-inject-drugs-into-skin-without-needles/">New Scientist</a></div></div></li>
+<li><span class="n">5</span><div>Deodhar, S., <b>Rohilla, P.</b>, Manivannan, M., Thampi, S. P., and Basavaraj, M. G., “Robust method to determine critical micelle concentration via spreading oil drops on surfactant solutions,” <i>Langmuir</i>, 36(28), 8100–8110 (2020).</div></li>
+<li><span class="n">4</span><div><b>Rohilla, P.</b>, Rane, Y. S., <u>Lawal, I.</u>, <u>Le Blanc, A.</u>, <u>Davis, J.</u>, <u>Thomas, J. B.</u>, <u>Weeks, C.</u>, <u>Tran, W.</u>, Fisher, P., Broderick, K. E., Simmons, J. A., and Marston, J. O., “Characterization of jets for impulsively-started needle-free jet injectors: Influence of fluid properties,” <a href="https://doi.org/10.1016/j.jddst.2019.101167"><i>Journal of Drug Delivery Science and Technology</i></a>, 53, 101167 (2019).</div></li>
+<li><span class="n">3</span><div><b>Rohilla, P.</b> and Marston, J. O., “In-vitro studies of jet injections,” <i>International Journal of Pharmaceutics</i>, 568, 118503 (2019).</div></li>
+<li><span class="n">2</span><div>Chavhan, M. P., <b>Pankaj</b>, and Ganguly, S., “Charge transport in carbon electrodes made by electrospray of precursor sol and subsequent carbonization in situ,” <i>Journal of Solid State Electrochemistry</i>, 22(7), 2149–2157 (2018).</div></li>
+<li><span class="n">1</span><div><b>Pankaj</b>, Chavhan, M. P., and Ganguly, S., “Charge transport in activated carbon electrodes: the behaviour of three electrolytes vis-à-vis their specific conductance,” <i>Ionics</i>, 23, 2037 (2017).</div></li></ol>
+<h3>Manuscripts in Preparation or Submission</h3><ol class="num">
+<li><span class="n">4</span><div><b>Rohilla, P.</b>, <u>Park, S.</u>, <u>Lele, A.</u>, Bhamla, M. S., and Prausnitz, M. R., “An ultra-low-cost electroporator enhances intradermal mRNA delivery and systemic erythropoiesis,” <i>Manuscript in preparation.</i></div></li>
+<li><span class="n">3</span><div><b>Rohilla, P.</b>, <u>Holmes, J.</u>, <u>Bender, S.</u>, <u>Lele, A.</u>, and Bhamla, M. S., “Run-and-turn-like motion in tiny water-walking insects,” <i>Manuscript in submission.</i></div></li>
+<li><span class="n">2</span><div><b>Rohilla, P.</b>, <u>Lawal, I.</u>, <u>Williams, N.</u>, and Marston, J. O., “Early-time dynamics of fluid-driven cracks,” <i>in submission.</i></div></li>
+<li><span class="n">1</span><div><b>Rohilla, P.</b>, <u>Williams, N.</u>, and Marston, J. O., “Fluid-driven cracking in multilayered hydrogels with high-speed liquid jets,” <i>in submission.</i></div></li></ol></section>
+<section class="s" id="cv-6"><h2>Funding and Grant Contributions</h2><p class="big">&gt;$210,000 <small>total funds raised</small></p>
+<div class="row"><div><b>Eckert Postdoctoral Fellowship Award</b><br>Awarded a competitive postdoctoral fellowship supporting salary and research-related travel for two years.</div><time>$110,000</time></div>
+<div class="row"><div><b>Georgia Research Alliance Grants, Phase I &amp; II</b> (PIs: Saad Bhamla &amp; Mark R. Prausnitz)<br>Contributed to grant proposal development and technical reporting; grants awarded to the listed PIs.</div><time>&gt;$100,000</time></div></section>
+<section class="s" id="cv-7"><h2>Presentations</h2>
 <h3>Invited</h3><ol class="num">
 <li><span class="n">4</span><div>Keynote Lecture - 4th International Conference on Future Technologies in Manufacturing, Automation, Design &amp; Energy (NIT Trichy, India), <i>Fluid ejections in nature</i> (Dec 2024)</div></li>
 <li><span class="n">3</span><div>University of Alabama (Tuscaloosa, AL), Chemical and Biological Engineering <i>Addressing global health challenges using high-speed liquid jets and ultra-low-cost tools</i> (Jan 2024)</div></li>
 <li><span class="n">2</span><div>Georgia Institute of Technology (Atlanta, US), Quantitative Biosciences, <i>Principles of locomotion - Water walkers</i> (Nov 2023)</div></li>
-<li><span class="n">1</span><div>Karolinska Institutet (Stockholm, Sweden), April 2023. <i>Ultra-low-cost electroporator for intradermal delivery of nucleic acids.</i> (Apr 2023)</div></li></ol>
+<li><span class="n">1</span><div>Karolinska Institutet (Stockholm, Sweden), <i>Ultra-low-cost electroporator for intradermal delivery of nucleic acids.</i> (Apr 2023)</div></li></ol>
 <h3>Contributed</h3><ol class="num">
+<li><span class="n">26</span><div>AIChE Annual Meeting, Minneapolis, MN, 2026, <i>Low-Cost, Handheld, Multi-Pulse Electroporators for mRNA Delivery In Skin.</i> (Oral)</div></li>
+<li><span class="n">25</span><div>The Society for Integrative and Comparative Biology - Annual Meeting, Portland, OR, 2026, <i>Run-and-turn locomotion in tiny water striders.</i> (Oral)</div></li>
 <li><span class="n">24</span><div>Interdisciplinary Science Summit, Pasadena, CA, 2025, <i>An ultra-low-cost piezoelectric low-cost electroporator for mRNA delivery</i> (Poster)</div></li>
 <li><span class="n">23</span><div>Microneedles Conference, Brisbane, Australia, 2025, <i>A piezoelectric low-cost electroporator for mRNA delivery</i> (Oral)</div></li>
 <li><span class="n">22</span><div>Global Physics Summit, Anaheim, CA, 2025, <i>Fluid ejection via micron-scale soft nozzles enables Marangoni propulsion in tiny water skaters</i> (Oral)</div></li>
@@ -317,36 +322,38 @@
 <li><span class="n">3</span><div>American Physical Society - Division of Fluid Dynamics Meeting, Atlanta, GA, 2018. <i>In-vitro studies of jet injection dynamics.</i> (Oral)</div></li>
 <li><span class="n">2</span><div>International Conference on Material Science and Engineering, Kottayam, India, 2016. <i>Impedance Spectroscopy Studies for Supercapacitors based on different electrolytes.</i> (Poster).</div></li>
 <li><span class="n">1</span><div>Annual Session of Indian Institute of Chemical Engineers, IIT Guwahati, India, 2015. <i>Modeling of Electric Double layer Capacitors.</i> (Poster).</div></li></ol></section>
-<section class="s" id="cv-9"><h2>Teaching Experience</h2>
+<section class="s" id="cv-8"><h2>Teaching Experience</h2>
 <div class="row"><div><b>Advanced Chemical Engineering Techniques</b>, CHE 5310 (Teaching Assistant)</div><time>Fall 2018</time></div>
 <div class="row"><div><b>Engineering Materials Science</b>, CHE 3330 (Teaching Assistant)</div><time>Spring 2018</time></div>
 <div class="row"><div><b>Chemical Engineering Thermodynamics II</b>, CHE 3322 (Teaching Assistant)</div><time>Fall 2017</time></div></section>
-<section class="s" id="cv-10"><h2>Mentorship</h2><p>Individually supervised <b>24 students</b> in summer and semester-long research projects.</p><p class="note">β Undergraduate &nbsp; † Co-author in peer-reviewed publications &nbsp; ‡ Won the President’s Undergraduate Research Award (Georgia Tech) or the Undergraduate Research Award (Texas Tech) in my mentorship</p><ol class="men">
-<li><span class="n">24</span><b>Sion Park<sup>β,‡</sup></b><span>Georgia Tech</span><time>Fall 2024 – Present</time></li>
-<li><span class="n">23</span><b>Jace Holmes<sup>β</sup></b><span>Georgia Tech</span><time>Fall 2024</time></li>
-<li><span class="n">22</span><b>Sarah Bender<sup>β</sup></b><span>Georgia Tech</span><time>Fall 2024 – Spring 2025</time></li>
-<li><span class="n">21</span><b>Atharva Lele<sup>β,‡</sup></b><span>Georgia Tech</span><time>Fall 2023 – Present</time></li>
-<li><span class="n">20</span><b>Annika Joshi<sup></sup></b><span></span><time>Fall 2023 – Summer 2024</time></li>
-<li><span class="n">19</span><b>Johnathan O’Neil<sup>†</sup></b><span>Georgia Tech</span><time>2022 – 2024</time></li>
-<li><span class="n">18</span><b>Holden Walker<sup>β,†,‡</sup></b><span>Georgia Tech</span><time>Fall 2022 – Spring 2023</time></li>
-<li><span class="n">17</span><b>Nihanth Pinakka<sup>β</sup></b><span>Georgia Tech</span><time>2022 – 2023</time></li>
-<li><span class="n">16</span><b>Breanna Carruth<sup>β</sup></b><span>Texas Tech University</span><time>2021 – 2022</time></li>
-<li><span class="n">15</span><b>Eliana Rodriguez<sup>β</sup></b><span>Texas Tech University</span><time>Spring 2022</time></li>
-<li><span class="n">14</span><b>Elina Khusnatdinov<sup>β</sup></b><span>Texas Tech University</span><time>2021 – 2022</time></li>
-<li><span class="n">13</span><b>Emil Khusnatdinov<sup>β,†</sup></b><span>Texas Tech University</span><time>2020 – 2022</time></li>
-<li><span class="n">12</span><b>Noah Williams<sup>β</sup></b><span>Texas Tech University</span><time>2020 – 2022</time></li>
-<li><span class="n">11</span><b>Md. Shahriar<sup>†</sup></b><span>Texas Tech University</span><time>2019 – 2020</time></li>
-<li><span class="n">10</span><b>Ankit Rewanwar<sup>†</sup></b><span>Texas Tech University</span><time>2019 – 2020</time></li>
-<li><span class="n">9</span><b>Cormak Weeks<sup>β,†,‡</sup></b><span>Texas Tech University</span><time>2019 – 2022</time></li>
-<li><span class="n">8</span><b>Whitney Tran<sup>β,†</sup></b><span>Texas Tech University</span><time>2019 – 2022</time></li>
-<li><span class="n">7</span><b>Veronica O’Brien<sup>†</sup></b><span></span><time>Summer 2019</time></li>
-<li><span class="n">6</span><b>Pedro Mallet<sup></sup></b><span>Fed. Flum. University, Brazil</span><time>Summer 2019</time></li>
-<li><span class="n">5</span><b>Andrew Le-Blanc<sup>β,†</sup></b><span>Texas Tech University</span><time>Spring 2019</time></li>
-<li><span class="n">4</span><b>Justin Davis<sup>β,†</sup></b><span>Texas Tech University</span><time>2019</time></li>
-<li><span class="n">3</span><b>Idera Lawal<sup>†</sup></b><span>Texas Tech University</span><time>2018 – 2019</time></li>
-<li><span class="n">2</span><b>James B. Thomas<sup>β,†</sup></b><span>Texas Tech University</span><time>2018</time></li>
-<li><span class="n">1</span><b>Haley Slook<sup>β</sup></b><span>Texas Tech University</span><time>Fall 2018</time></li></ol></section>
-<section class="s" id="cv-11"><h2>Service</h2>
+<section class="s" id="cv-9"><h2>Mentorship</h2><p>Individually supervised <b>25 students</b> in a variety of research projects, with one more starting in January 2027.</p><p class="note">† Co-author in peer-reviewed publications &nbsp; ‡ Won the President’s Undergraduate Research Award (Georgia Tech) or the Undergraduate Research Award (Texas Tech) in my mentorship</p><ol class="men">
+<li><span class="n">26</span><b>Fernando Remolina Sanchez Rucobo<sup></sup></b><span class="pj">Interstitial fluid collection</span><span>Georgia Tech</span><time>Starting Jan 2027</time></li>
+<li><span class="n">25</span><b>Aungel Schultz<sup></sup></b><span class="pj">Microneedles for drug delivery</span><span>Georgia Tech</span><time>Summer 2026 – Present</time></li>
+<li><span class="n">24</span><b>Sion Park<sup>‡,†</sup></b><span class="pj">Low-cost electroporators</span><span>Georgia Tech</span><time>Fall 2024 – Spring 2026</time></li>
+<li><span class="n">23</span><b>Jace Holmes<sup></sup></b><span class="pj">Water-walking insects</span><span>Georgia Tech</span><time>Fall 2024</time></li>
+<li><span class="n">22</span><b>Sarah Bender<sup></sup></b><span class="pj">Water-walking insects</span><span>Georgia Tech</span><time>Fall 2024 – Spring 2025</time></li>
+<li><span class="n">21</span><b>Atharva Lele<sup>‡,†</sup></b><span class="pj">Low-cost electroporators, Manu splashes</span><span>Georgia Tech</span><time>Fall 2023 – Present</time></li>
+<li><span class="n">20</span><b>Annika Joshi<sup></sup></b><span class="pj">Piezoelectric membranes</span><span></span><time>Fall 2023 – Summer 2024</time></li>
+<li><span class="n">19</span><b>Johnathan O’Neil<sup>†</sup></b><span class="pj">Water-walking insects</span><span>Georgia Tech</span><time>2022 – 2024</time></li>
+<li><span class="n">18</span><b>Holden Walker<sup>‡</sup></b><span class="pj">Water-walking insects</span><span>Georgia Tech</span><time>Fall 2022 – Spring 2023</time></li>
+<li><span class="n">17</span><b>Nihanth Pinakka<sup></sup></b><span class="pj">Water-walking insects</span><span>Georgia Tech</span><time>2022 – 2023</time></li>
+<li><span class="n">16</span><b>Breanna Carruth<sup></sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>2021 – 2022</time></li>
+<li><span class="n">15</span><b>Eliana Rodriguez<sup>†</sup></b><span class="pj">Eye drops</span><span>Texas Tech</span><time>Spring 2022</time></li>
+<li><span class="n">14</span><b>Elina Khusnatdinov<sup></sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>2021 – 2022</time></li>
+<li><span class="n">13</span><b>Emil Khusnatdinov<sup>†</sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>2020 – 2022</time></li>
+<li><span class="n">12</span><b>Noah Williams<sup></sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>2020 – 2022</time></li>
+<li><span class="n">11</span><b>Md. Shahriar<sup>†</sup></b><span class="pj">Syringe injections</span><span>Texas Tech</span><time>2019 – 2020</time></li>
+<li><span class="n">10</span><b>Ankit Rewanwar<sup>†</sup></b><span class="pj">Syringe injections</span><span>Texas Tech</span><time>2019 – 2020</time></li>
+<li><span class="n">9</span><b>Cormak Weeks<sup>†,‡</sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>2019 – 2022</time></li>
+<li><span class="n">8</span><b>Whitney Tran<sup>†</sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>2019 – 2022</time></li>
+<li><span class="n">7</span><b>Veronica O’Brien<sup>†</sup></b><span class="pj">Jet injection</span><span></span><time>Summer 2019</time></li>
+<li><span class="n">6</span><b>Pedro Mallet (REU)<sup></sup></b><span class="pj">Droplet spreading on eye replicas</span><span>Federal Fluminense University, Brazil</span><time>Summer 2019</time></li>
+<li><span class="n">5</span><b>Andrew Le-Blanc<sup>†</sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>Spring 2019</time></li>
+<li><span class="n">4</span><b>Justin Davis<sup>†</sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>2019</time></li>
+<li><span class="n">3</span><b>Idera Lawal<sup>†</sup></b><span class="pj">Jet injection, eye drops, tattooing</span><span>Texas Tech</span><time>2018 – 2019</time></li>
+<li><span class="n">2</span><b>James B. Thomas<sup>†</sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>2018</time></li>
+<li><span class="n">1</span><b>Haley Slook<sup></sup></b><span class="pj">Jet injection</span><span>Texas Tech</span><time>Fall 2018</time></li></ol></section>
+<section class="s" id="cv-10"><h2>Service</h2>
 <h3>Session chair</h3><ul class="plain">
 <li>American Physical Society March Meeting (2023)</li>
 <li>American Physical Society, Division of Fluid Dynamics Meeting (2023)</li>
@@ -354,29 +361,18 @@
 <h3>Leadership</h3><ul class="plain">
 <li>Vice-President, Chemical Engg. Graduate Student Association, Texas Tech (2018 – 2019)</li>
 <li>Graduate Student Rep., Chemical Engg. Student Advisory Council, Texas Tech (2018 – 2019)</li></ul>
-<h3>Reviewer</h3><ul class="plain">
-<li>Bioengineering and Translational Medicine</li>
-<li>Journal of Drug Delivery Science and Technology</li>
-<li>Journal of Heat and Mass Transfer</li>
-<li>Scientific Reports</li>
-<li>Royal Society Proceedings B</li>
-<li>HardwareX</li></ul>
+<h3>Reviewer</h3><p>Bioengineering and Translational Medicine, Journal of Drug Delivery Science and Technology, Journal of Heat and Mass Transfer, Scientific Reports, Royal Society Proceedings B, HardwareX</p>
 <h3>Volunteer</h3><ul class="plain">
-<li>Squish Science, Global Physics Summit, Anaheim, CA (2025)</li>
 <li>Zoo Biomechanics Day, Atlanta, GA (2023, 2024)</li>
 <li>Atlanta Science Festival, Atlanta, GA (2024)</li>
-<li>Scientific Workshops in Peru (Rural and Local Girls’ Primary Schools, Porto Maldonado &amp; Lima) (2022)</li>
+<li>Workshops in Peru (Rural and Local Girls’ Primary Schools, Puerto Maldonado and Lima) (2022)</li>
 <li>Annual Science Fair, Lubbock, TX (2019)</li></ul></section>
-<section class="s" id="cv-12"><h2>Professional Memberships</h2><ul class="plain">
+<section class="s" id="cv-11"><h2>Professional Memberships</h2><ul class="plain">
 <li>American Institute of Chemical Engineers (AIChE)</li>
 <li>American Physical Society (APS)</li>
 <li>Controlled Release Society (CRS)</li>
 <li>The Society of Integrative and Comparative Biology (SICB)</li>
-<li>Society of Plastic Engineers</li></ul></section>
-<section class="s" id="cv-13"><h2>References</h2>
-<div class="row"><div><b>Saad Bhamla</b>, Assoc. Professor, Georgia Institute of Technology</div></div>
-<div class="row"><div><b>Mark R. Prausnitz</b>, Professor, Georgia Institute of Technology</div></div>
-<div class="row"><div><b>Jeremy O. Marston</b>, Assoc. Professor, Texas Tech University</div></div></section>
+<li>Society of Plastics Engineers</li></ul></section>
 </div>
 	</aside>
  </div>
