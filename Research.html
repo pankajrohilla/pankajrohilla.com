@@ -275,6 +275,12 @@
 	.role-tag.co { border-color: #800020; color: #800020; }
 	.role-tag.led { background: #800020; border-color: #800020; color: #fff; }
 	/* ---------- end Role tags ---------- */
+	/* ---------- Opener: headline, intro and the water line (Projects/waterline.js) ---------- */
+	.opener { position: relative; padding: 0 0 62px; }
+	.writing-sidebar .opener h1 { font-size: clamp(1.5rem, 3.1vw, 2.05rem); line-height: 1.25; letter-spacing: -0.01em; margin: 0 0 0.7rem; text-wrap: balance; }
+	.writing-sidebar .opener .research-intro { margin: 0; max-width: 62ch; line-height: 1.7; color: #444; }
+	.opener canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+	.writing-sidebar .opener + .theme { border-top: 0; margin-top: 0; padding-top: 1rem; }
 </style>
 </head>
 <body>
@@ -301,10 +307,11 @@
     <!-- Center: Bio text -->
 	<aside class="writing-sidebar">
 	   
-	   <h1>Research</h1>
-	   <p class="research-intro">
-	     I use fluid dynamics to address human health. My projects range from low-cost devices for drug delivery to the ways animals move through and on water. Select an image to read more about a project, or a title to open the paper.
-	   </p>
+	   <header class="opener">
+	     <h1>I use fluid dynamics to address human health.</h1>
+	     <p class="research-intro">My work is in biotransport engineering: low-cost devices that move drugs in and biofluids out, and the physics of how animals move through and on water.</p>
+	     <canvas aria-hidden="true"></canvas>
+	   </header>
 
 	   <!-- Low-Cost Devices for Nucleic Acid Delivery -->
 	   <section class="theme">
@@ -437,6 +444,7 @@
 	</aside>
  </div>
 
+<script defer src="Projects/waterline.js?v=1"></script>
 <script defer src="Projects/epo.js?v=9"></script>
 <script defer src="Projects/needles.js?v=3"></script>
 <script defer src="Projects/jets.js?v=3"></script>
