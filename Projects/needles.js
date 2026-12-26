@@ -1,5 +1,5 @@
 /* Microneedles, one piece of skin used in both directions: on the left a patch dissolves and leaves its vaccine behind, on the right
-   interstitial fluid is drawn out in two ways. The skin is at the same scale as in the electroporation scene (epo.js): both are 880 units
+   interstitial fluid is drawn out by suction. The skin is at the same scale as in the electroporation scene (epo.js): both are 880 units
    tall and end up equally tall on the page. On narrow screens the view moves from the left half to the right half.
    Illustrative, not to scale. That suction collects more than diffusion follows Samant and Prausnitz, PNAS 2018 (doi.org/10.1073/pnas.1716772115).
    Without JavaScript, or with "reduce motion" switched on, the still pictures stay. */
@@ -17,7 +17,6 @@
   function row(C) { for (var i = 0, a = []; i < n; i++) a.push(C + (i - (n - 1) / 2) * GAP); return a; }   // where the needles of an array centred on C stand
   function half() { return (n - 1) * GAP / 2 + 76; }   // half the width of the patch
   function bead(c, x, y, r, al) { c.globalAlpha = al === undefined ? 1 : al; c.fillStyle = '#7fc3e6'; c.strokeStyle = '#3f8dbb'; c.lineWidth = Math.max(1, r * .2); c.beginPath(); c.arc(x, y, r, 0, TAU); c.fill(); c.stroke(); c.fillStyle = 'rgba(255,255,255,.85)'; c.beginPath(); c.arc(x - r * .3, y - r * .35, r * .3, 0, TAU); c.fill(); c.globalAlpha = 1; }
-  function marker(c, x, y, r, al) { c.globalAlpha = al === undefined ? 1 : al; c.fillStyle = '#f0a22e'; c.strokeStyle = '#a8620f'; c.lineWidth = 2; c.beginPath(); for (var i = 0; i < 6; i++) { var a = i * TAU / 6; c.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } c.closePath(); c.fill(); c.stroke(); c.globalAlpha = 1; }
 
   /* ---------- 1. vaccine patch ---------- */
   var CELLS = [[-470, 610, 1], [-275, 700, .9], [-90, 600, .95], [110, 700, 1], [290, 605, .9], [480, 690, .95]].map(function (q) { return [q[0] + CV, q[1], q[2]]; });
@@ -40,7 +39,7 @@
   }
 
   /* ---------- 2. interstitial fluid: an array punctures the skin and is removed, the cavities shrink, then fluid is collected from them ---------- */
-  var MODES = ['Diffusion: slow seepage', 'Suction: pulls out more fluid'], TIP = 540, HALF = 42, LOOP = 10, OUT = .17, GO = .4;
+  var TIP = 540, HALF = 42, LOOP = 10, OUT = .17, GO = .4;
   function tip(k) { return TIP - (1 - k) * 70; }
   function pore(c, k, X) { var T = tip(k); c.beginPath(); c.moveTo(X - HALF * k, TOP); c.quadraticCurveTo(X - HALF * .56 * k, TOP + (T - TOP) * .55, X, T); c.quadraticCurveTo(X + HALF * .56 * k, TOP + (T - TOP) * .55, X + HALF * k, TOP); c.closePath(); }
   function near(x) { return clamp(Math.round((x - CF) / GAP + (n - 1) / 2), 0, n - 1); }
@@ -49,23 +48,22 @@
   function flow(c, t, N, speed, k, r, al) { for (var i = 0; i < N; i++) { var v = (rnd(i) + t * speed * (.7 + .6 * rnd(i + 50))) % 1, a = start(i), b = land(i, a[0], k); bead(c, mix(a[0], b[0], ease(v)), mix(a[1], b[1], v) + 7 * Math.sin(v * 9 + i), r, al * Math.min(1, v * 6, (1 - v) * 9)); } }
   function level(c, k, f, X) { if (f <= 0) return; var T = tip(k), y = mix(T, TOP, f); c.save(); pore(c, k, X); c.clip(); c.fillStyle = '#62b2dc'; c.beginPath(); c.moveTo(X - 50, y - 4); c.quadraticCurveTo(X, y + 7, X + 50, y - 4); c.lineTo(X + 50, T + 9); c.lineTo(X - 50, T + 9); c.closePath(); c.fill(); c.restore(); }
   /* zoom on the dermis: the fluid has to find its way between collagen fibres, and that sets the pace */
-  function lens(c, m, al, t) { var X = 915, Y = 648, R = 116, i, j; c.save(); if (wide) { c.translate(3130, 575); c.scale(1.75, 1.75); c.translate(-X, -Y); } else c.translate(CF - 602, 0); c.globalAlpha = al; c.strokeStyle = '#6d6a70'; c.lineWidth = wide ? 1.6 : 2.4; c.beginPath(); if (wide) { c.arc(738, 672, 9, 0, TAU); c.moveTo(741, 663); c.lineTo(869, 541); c.moveTo(742, 680); c.lineTo(865, 753); } else { c.arc(748, 566, 15, 0, TAU); c.moveTo(757, 553); c.lineTo(865, 543); c.moveTo(752, 581); c.lineTo(824, 720); } c.stroke();
+  function lens(c, al, t) { var X = 915, Y = 648, R = 116, i, j; c.save(); if (wide) { c.translate(3130, 575); c.scale(1.75, 1.75); c.translate(-X, -Y); } else c.translate(CF - 602, 0); c.globalAlpha = al; c.strokeStyle = '#6d6a70'; c.lineWidth = wide ? 1.6 : 2.4; c.beginPath(); if (wide) { c.arc(738, 672, 9, 0, TAU); c.moveTo(741, 663); c.lineTo(869, 541); c.moveTo(742, 680); c.lineTo(865, 753); } else { c.arc(748, 566, 15, 0, TAU); c.moveTo(757, 553); c.lineTo(865, 543); c.moveTo(752, 581); c.lineTo(824, 720); } c.stroke();
     c.beginPath(); c.arc(X, Y, R, 0, TAU); c.fillStyle = '#eef7fb'; c.fill(); c.save(); c.clip(); c.lineCap = 'round';
     [[-20, .16, '#b9a0dc', 9], [30, -.3, '#9a86c9', 9], [-74, -.1, '#cdb8e8', 8], [82, .1, '#b9a0dc', 9], [4, 1.15, '#8f7fc4', 8]].forEach(function (f, n) { c.save(); c.translate(X, Y + f[0]); c.rotate(f[1]); for (j = 0; j < 2; j++) { c.beginPath(); for (i = -140; i <= 140; i += 6) c.lineTo(i, 7 * Math.sin(i / 15 + j * Math.PI + n)); c.strokeStyle = '#64549a'; c.lineWidth = f[3] + 3; c.stroke(); c.strokeStyle = f[2]; c.lineWidth = f[3]; c.stroke(); } c.restore(); });
-    for (i = 0; i < [12, 30][m]; i++) { var q = rnd(i + 710), v = (rnd(i + 740) + t * [.05, .5][m] * (.8 + .4 * rnd(i + 770))) % 1, s = mix(150, -150, v), o = (q - .5) * 210, w = m ? 0 : 1; bead(c, X + s * .8 + o * .5 + 9 * Math.sin(v * 14 + i) + w * 8 * Math.sin(t * 2 + i * 2), Y + s * .55 - o * .8 + 9 * Math.cos(v * 12 + i) + w * 8 * Math.cos(t * 1.7 + i), 7, al); if (!m && i % 2) marker(c, X + (rnd(i + 800) - .5) * 180 + 12 * Math.sin(t * 1.3 + i), Y + (rnd(i + 830) - .5) * 180 + 12 * Math.cos(t * 1.1 + i * 2), 9, al); }
+    for (i = 0; i < 30; i++) { var q = rnd(i + 710), v = (rnd(i + 740) + t * .5 * (.8 + .4 * rnd(i + 770))) % 1, s = mix(150, -150, v), o = (q - .5) * 210; bead(c, X + s * .8 + o * .5 + 9 * Math.sin(v * 14 + i), Y + s * .55 - o * .8 + 9 * Math.cos(v * 12 + i), 7, al); }
     c.restore(); c.globalAlpha = al; c.strokeStyle = '#a9a6ab'; c.lineWidth = wide ? 4.5 : 7; c.beginPath(); c.arc(X, Y, R, 0, TAU); c.stroke(); c.restore(); }
-  function fluid(c, m, u, t) {
+  function fluid(c, u, t) {
     var NX = row(CF), hw0 = half(), L0 = CF - hw0, R0 = CF + hw0, i, g, y, z = size(c), inn = ease(lin(u, .02, .11)), out = ease(lin(u, OUT, .28)), p = lin(u, GO, .97), e = ease(lin(u, GO, .52)), k = mix(1, .68, ease(lin(u, .2, .38)));
     for (i = 0; i < 46; i++) { c.fillStyle = 'rgba(112,184,222,.34)'; c.beginPath(); c.ellipse(1690 + 1680 * rnd(i + 300), 420 + 330 * rnd(i + 340), 15 + 17 * rnd(i + 380), 4.5 + 3 * rnd(i + 420), (rnd(i + 460) - .5) * .5, 0, TAU); c.fill(); }
     if (u > OUT) {
       NX.forEach(function (X) { pore(c, k, X); c.fillStyle = 'rgba(246,238,232,.97)'; c.fill(); });
       if (p > 0) {
-        flow(c, t, [5, 17][m] * n, [.1, .7][m], k, 6.5, e);
-        NX.forEach(function (X) { level(c, k, m === 0 ? .6 * Math.sqrt(p) : Math.min(1, p * 6), X); });
-        if (m === 0) for (i = 0; i < 8 * n; i++) { var a = start(i + 500), b = land(i + 500, a[0], k), v = i % 2 ? ease(lin(p, .5 * rnd(i + 95), .55 + .45 * rnd(i + 95))) : 0, yy = 440 + (tip(k) - 470) * rnd(i + 65); marker(c, mix(a[0], NX[near(a[0])], v) + (1 - .8 * v) * 9 * Math.sin(t * 2.1 + i * 1.7), mix(a[1], yy, v) + (1 - .6 * v) * 9 * Math.cos(t * 1.8 + i * 2.3), 6.5, e); }
+        flow(c, t, 17 * n, .7, k, 6.5, e);
+        NX.forEach(function (X) { level(c, k, Math.min(1, p * 6), X); });
       }
       NX.forEach(function (X) { pore(c, k, X); c.strokeStyle = 'rgba(150,84,76,.8)'; c.lineWidth = 3.4; c.lineJoin = 'round'; c.stroke(); });
-      if (m === 1 && p > 0) {
+      if (p > 0) {
         var P = ease(lin(p, .14, 1)), T = tip(k);
         if (p > .16) for (i = 0; i < 5 * n; i++) { var f = (rnd(i + 21) + t * .9) % 1, by = mix(T - 50, TOP - 6, f); bead(c, NX[i % n] + (rnd(i + 44) - .5) * HALF * k * (T - by) / (T - TOP), by, 4); }
         if (P > 0) { c.save(); c.beginPath(); c.rect(0, 0, W, TOP); c.clip(); c.beginPath(); NX.forEach(function (X) { var r = 18 + 70 * P; c.moveTo(X + r, TOP); c.ellipse(X, TOP, r, 6 + 44 * P, 0, 0, TAU); }); c.strokeStyle = '#3f8dbb'; c.lineWidth = 6; c.stroke(); c.fillStyle = '#62b2dc'; c.fill(); c.restore(); }
@@ -73,20 +71,19 @@
         c.fillStyle = '#800020'; for (i = 0; i < 3; i++) { f = (t * .7 + i / 3) % 1; y = mix(160, 6, f); c.globalAlpha = e * Math.min(1, f * 4, (1 - f) * 4); c.beginPath(); c.moveTo(CF, y - 16); c.lineTo(CF + 17, y + 8); c.lineTo(CF - 17, y + 8); c.fill(); }
         c.globalAlpha = 1; }
     }
-    if (e > 0) lens(c, m, e, t);
+    if (e > 0) lens(c, e, t);
     /* the solid needle array: in, then out */
     if (out < 1) { y = TOP - 400 * (1 - inn) - 600 * out; NX.forEach(function (X) { c.beginPath(); c.moveTo(X - HALF, y); c.lineTo(X, y + TIP - TOP); c.lineTo(X + HALF, y); c.closePath(); g = c.createLinearGradient(X - HALF, 0, X + HALF, 0); g.addColorStop(0, '#7d8a91'); g.addColorStop(.36, '#f1f5f6'); g.addColorStop(.62, '#aab5ba'); g.addColorStop(1, '#5f6b72'); c.fillStyle = g; c.fill(); c.strokeStyle = '#48545a'; c.lineWidth = 2.6; c.lineJoin = 'round'; c.stroke(); }); c.fillStyle = '#c3ccd0'; c.beginPath(); c.rect(L0, y - 40, hw0 * 2, 42); c.fill(); c.stroke(); }
-    chip(c, u < OUT ? 'Microneedles puncture the skin' : u < GO ? 'Needles out, the cavities shrink' : MODES[m], CF, H - z * 1.8 - 18, z);
+    chip(c, u < OUT ? 'Microneedles puncture the skin' : u < GO ? 'Needles out, the cavities shrink' : 'Suction pulls the fluid out', CF, H - z * 1.8 - 18, z);
   }
 
   /* ---------- running it ---------- */
-  var box = strip.querySelector('.shot'), btns = [].slice.call(strip.querySelectorAll('.modes button')), VAX = 11, mode = 0, clock = 0, m0 = 0, picked = false, paused = false, on = false, prev = 0, seen = false, cam = 0, cv;
-  function press() { btns.forEach(function (b, i) { b.setAttribute('aria-pressed', i === mode); }); }
+  var box = strip.querySelector('.shot'), VAX = 11, clock = 0, m0 = 0, paused = false, on = false, prev = 0, seen = false, cam = 0, cv;
   function narrow() { return box.clientWidth / box.clientHeight < 2; }
   /* wide: both halves run together. narrow: vaccine first, then fluid, and the view follows. m0 is when the current round of fluid sampling starts */
   function step(dt) {
     var small = narrow(); clock += dt; if (!small && m0 > clock) m0 = clock;
-    if (clock - m0 > LOOP) { if (small && (picked || mode === 1)) m0 = clock + VAX; else m0 = clock; if (!picked) { mode = (mode + 1) % 2; press(); } }
+    if (clock - m0 > LOOP) m0 = small ? clock + VAX : clock;
     if (small && !started) { m0 = clock + VAX; started = true; }
     cam += ((small && clock >= m0 - .3 ? 1 : 0) - cam) * (1 - Math.exp(-dt * 5));
   }
@@ -94,7 +91,7 @@
   function render(tv, tm) {
     var bw = box.clientWidth, bh = box.clientHeight, w = Math.round(bw * Math.min(2, window.devicePixelRatio || 1)), h = Math.round(w * bh / bw), k = h / H; if (!w || !h) return; if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
     var c = cv.getContext('2d'), view = w / k, small = narrow(); wide = !small; GAP = small ? 145 : 170; c.unit = H / bh; c.setTransform(k, 0, 0, k, 0, 0); if (small) c.translate(view / 2 - mix(CV, CF, cam), 0); else c.scale(view / W, 1);
-    c.drawImage(skin, 0, 0, W, H); if (!small || cam < .99) vaccine(c, tv, clock); if (!small || cam > .01) fluid(c, mode, tm, clock);
+    c.drawImage(skin, 0, 0, W, H); if (!small || cam < .99) vaccine(c, tv, clock); if (!small || cam > .01) fluid(c, tm, clock);
   }
   function draw() { var small = narrow(); render(small ? clamp(1 - (m0 - clock) / VAX, 0, 1) % 1 : clock / VAX % 1, clamp((clock - m0) / LOOP, 0, 1)); }
   function frame(now) { if (!on) return; var dt = Math.min(.05, (now - prev) / 1000); prev = now; if (!paused) { step(dt); draw(); } requestAnimationFrame(frame); }
@@ -103,9 +100,9 @@
   skin.onload = function () {
     ready = true; cv = document.createElement('canvas'); cv.className = 'live'; cv.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
     var p = document.createElement('button'); p.type = 'button'; p.className = 'live-btn'; p.textContent = 'Pause'; p.setAttribute('aria-label', 'Pause the microneedle animation'); p.onclick = function () { paused = !paused; p.textContent = paused ? 'Play' : 'Pause'; p.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the microneedle animation'); }; if (!calm.matches) strip.appendChild(p);
-    press(); btns.forEach(function (b, i) { b.onclick = function () { mode = i; picked = true; started = true; m0 = clock - OUT * LOOP; press(); if (narrow() && (paused || calm.matches)) cam = 1; if (paused || calm.matches) render(calm.matches ? .5 : clock / VAX % 1, .8); }; }); still(); run();
+    still(); run();
   };
   skin.src = 'Projects/needles/skin_wide.webp'; window.addEventListener('resize', still); document.addEventListener('visibilitychange', run);
   if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[e.length - 1].isIntersecting; run(); }, { rootMargin: '80px' }).observe(strip); else { seen = true; run(); }
-  window.__needles = { at: function (tv, tm, m, t, side) { on = false; paused = true; clock = t; mode = m; press(); cam = side || 0; render(tv, tm); return cv; } };
+  window.__needles = { at: function (tv, tm, t, side) { on = false; paused = true; clock = t; cam = side || 0; render(tv, tm); return cv; } };
 })();
