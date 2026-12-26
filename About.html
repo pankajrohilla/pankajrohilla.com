@@ -178,15 +178,6 @@
     @media (max-width: 900px) {
       .bio-image { box-sizing: border-box; padding: 2rem 0; }
     }
-    /* ---------- LAB: skin lab under the bio ---------- */
-    .lab { margin-top: 1rem; }
-    .lab canvas { display: block; width: 100%; height: 360px; cursor: crosshair; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
-    .lab .bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 12px 12px; }
-    .lab button { font: 13px 'Libre Baskerville', Baskerville, Georgia, serif; color: #800020; background: #fff; border: 1px solid #800020; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
-    .lab button.on, .lab button:hover { background: #800020; color: #fff; }
-    .lab p { text-align: center; font-size: 13.5px; margin: 6px 20px 0; min-height: 3.2em; }
-    @media (max-width: 900px) { .lab button { padding: 7px 10px; font-size: 12px; } }
-    /* ---------- end LAB ---------- */
   </style>
 </head>
 <body>
@@ -242,17 +233,9 @@
 	</div>
     
 
-  <!-- Skin lab: Projects/skin_lab.js -->
-  <section class="lab main" aria-label="Skin lab: try four ways to deliver a drug through skin">
-    <div class="bar"><button type="button" data-t="jet">Jet injector</button><button type="button" data-t="ink">Tattoo needle</button><button type="button" data-t="zap">Electroporator</button><button type="button" data-t="mn">Microneedle patch</button></div>
-    <canvas></canvas>
-    <p></p>
-  </section>
-
   <footer>
     &copy; 2026 Pankaj Rohilla. All rights reserved.  
   </footer>
 
-<script defer src="Projects/skin_lab.js?v=1"></script>
 </body>
 </html>
