@@ -254,6 +254,14 @@
 	.writing-sidebar .go a:hover, .writing-sidebar .go a:focus-visible { background: #800020; color: #fff; text-decoration: none; }
 	.go a:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
 	.writing-sidebar .theme h3 { font-size: 1.1rem; line-height: 1.4; margin: 0 0 0.6rem; } .theme .pubs + h3 { margin-top: 2.4rem !important; } .theme p + .go { margin: 0 0 1.4rem; }   /* Earlier Work: two projects */
+	/* People: a web joined through the PIs */
+	.net { position: relative; overflow: hidden; margin: 0 0 1rem; min-height: 300px; cursor: default; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+	.net canvas { position: absolute; inset: 0; width: 100%; height: 100%; } .net .node { position: absolute; left: 0; top: 0; border-radius: 50%; overflow: hidden; background: #ebe8e4; box-shadow: 0 0 0 2px #fff, 0 2px 8px rgba(50, 35, 25, 0.25); pointer-events: none; will-change: transform; }
+	.net .node img { display: block; pointer-events: none; -webkit-user-drag: none; -webkit-touch-callout: none; width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.05); } .net .node svg { display: block; width: 100%; height: 100%; fill: #bcb6ae; }
+	.net .k0, .net .k1, .net .k2 { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px #800020, 0 2px 8px rgba(50, 35, 25, 0.28); } .net .dim { box-shadow: 0 0 0 2px #fff; background: #fff; } .net .hot { box-shadow: 0 0 0 2px #fff, 0 0 0 4.5px #800020, 0 6px 18px rgba(50, 35, 25, 0.35); z-index: 3; }
+	.net > b { position: absolute; left: 0; top: 0; padding: 1px 6px; border-radius: 4px; background: rgba(255, 255, 255, 0.86); font-size: 11px; line-height: 1.35; font-weight: 400; color: #5a5a5a; white-space: nowrap; pointer-events: none; z-index: 2; }
+	.net .tip { position: absolute; left: 0; top: 0; z-index: 5; max-width: 220px; padding: 7px 11px; border-radius: 6px; background: #fffdf6; box-shadow: 0 2px 10px rgba(50, 35, 25, 0.28); font-size: 12px; line-height: 1.4; text-align: center; color: #5a5a5a; opacity: 0; transition: opacity 0.15s; pointer-events: none; } .net .tip.show { opacity: 1; } .net .tip b { display: block; font-size: 13px; color: #800020; }
+	.crew .names { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } @media (max-width: 700px) { .net > b { font-size: 10px; padding: 0 4px; } }
 	.pubs { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.5rem; }
 	.writing-sidebar .pubs ul { list-style: none; margin: 0; padding: 0; }
 	.writing-sidebar .pubs li { display: grid; grid-template-columns: 3.2rem 1fr; line-height: 1.45; margin-bottom: 0.6rem; font-size: 1rem; }
@@ -418,6 +426,14 @@
 	     </div>
 	   </section>
 
+	   <!-- People -->
+	   <section class="theme crew">
+	     <h2>People I Worked With</h2>
+	     <p>None of this was solo work. These are the collaborators and mentees behind it, joined through the principal investigators who supervised each project. <strong>Point at or tap a face to see who it is and what we worked on.</strong></p>
+	     <div class="net" aria-hidden="true"></div>
+	     <ul class="names"><li>Saad Bhamla: Flamingos, Manu splashes, Water walking, Electroporators, Fluid ejections</li><li>Mark R. Prausnitz: Electroporators</li><li>Jeremy Marston: Jet injection, Eye drops, Injections, Microjets, Tattooing</li><li>Somenath Ganguly: Supercapacitors</li><li>Madivala G. Basavaraj: Spreading drops</li><li>Sumesh P. Thampi: Spreading drops</li><li>M. Manivannan: Spreading drops</li><li>Victor M. Ortega-Jimenez: Flamingos</li><li>Tien Yee: Flamingos</li><li>Benjamin Seleb: Flamingos</li><li>Jake Belair: Flamingos</li><li>Daehyun Choi: Manu splashes, Water walking</li><li>Halley Wallace: Manu splashes</li><li>Kai Lauren Yung: Manu splashes, Water walking</li><li>Juhi Deora: Manu splashes</li><li>Atharva Lele: Manu splashes, Electroporators</li><li>Idera Lawal: Jet injection, Eye drops, Tattooing</li><li>Andrew Le Blanc: Jet injection</li><li>Veronica O’Brien: Jet injection</li><li>Cormak Weeks: Jet injection</li><li>Whitney Tran: Jet injection</li><li>Yatish Rane: Jet injection</li><li>Emil Khusnatdinov: Jet injection</li><li>Justin Davis: Jet injection</li><li>James B. Thomas: Jet injection</li><li>Paul Fisher: Jet injection</li><li>Kate E. Broderick: Jet injection</li><li>Jonathan A. Simmons: Jet injection</li><li>Johnathan N. O’Neil: Water walking</li><li>Paras Singh: Water walking</li><li>Chandan Bose: Water walking</li><li>Gaetano Difini: Water walking</li><li>Erkan Azizoglu: Electroporators</li><li>Chao-Yi Lu: Electroporators</li><li>Sion Park: Electroporators</li><li>Eric I. Felner: Electroporators</li><li>Gaurav Byagathvalli: Electroporators</li><li>Eliana Rodriguez: Eye drops</li><li>Phuong Pham: Eye drops</li><li>Elio J. Challita: Fluid ejections</li><li>Md Shahriar: Injections</li><li>Ankit Rewanwar: Injections</li><li>Swaraj Deodhar: Spreading drops</li><li>Madhav P. Chavhan: Supercapacitors</li><li>Holden Walker: Mentee, 2022–2023: water-walking insects</li><li>Nihanth Pinakka: Mentee, 2022–2023: water-walking insects</li><li>Annika Joshi: Mentee, 2023–2024: piezoelectric membranes</li><li>Sarah Bender: Mentee, 2024–2025: water-walking insects</li><li>Jace Holmes: Mentee, 2024: water-walking insects</li><li>Haley Slook: Mentee, 2018: jet injection</li><li>Pedro Mallet: Mentee, 2019: droplet spreading on eye replicas</li><li>Noah Williams: Mentee, 2020–2022: jet injection</li><li>Elina Khusnatdinov: Mentee, 2021–2022: jet injection</li><li>Breanna Carruth: Mentee, 2021–2022: jet injection</li><li>Fernando Remolina Sanchez Rucobo: Joining in January 2027</li><li>Aungel Schultz: Joined in summer 2026</li></ul>
+	   </section>
+
 	</aside>
  </div>
 
@@ -425,6 +441,7 @@
 <script defer src="Projects/needles.js?v=3"></script>
 <script defer src="Projects/jets.js?v=3"></script>
 <script defer src="Projects/living_scene.js?v=3"></script>
+<script defer src="Projects/network.js?v=1"></script>
 <script defer src="Projects/progress.js?v=3"></script>
 </body>
 </html>
