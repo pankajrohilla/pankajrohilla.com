@@ -178,6 +178,15 @@
     @media (max-width: 900px) {
       .bio-image { box-sizing: border-box; padding: 2rem 0; }
     }
+    /* ---------- LAB: skin lab under the bio ---------- */
+    .lab { margin-top: 1rem; }
+    .lab canvas { display: block; width: 100%; height: 360px; cursor: crosshair; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+    .lab .bar { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 0 12px 12px; }
+    .lab button { font: 13px 'Libre Baskerville', Baskerville, Georgia, serif; color: #800020; background: #fff; border: 1px solid #800020; border-radius: 6px; padding: 7px 14px; cursor: pointer; }
+    .lab button.on, .lab button:hover { background: #800020; color: #fff; }
+    .lab p { text-align: center; font-size: 13.5px; margin: 6px 20px 0; min-height: 3.2em; }
+    @media (max-width: 900px) { .lab button { padding: 7px 10px; font-size: 12px; } }
+    /* ---------- end LAB ---------- */
   </style>
 </head>
 <body>
@@ -204,13 +213,13 @@
     <main class="content">
      <h2>Developing tools for drug delivery/diagnostics &amp; deciphering the physics of living systems.</h2>
 		
-      <p>Pankaj develops low-cost tools for drug delivery and diagnostics (w/ <a href="https://drugdelivery.chbe.gatech.edu/" target="_blank" rel="noopener noreferrer">Mark Prausnitz</a>) and studies the physics of living systems (previously w/ <a href="https://bhamla.com/people" target="_blank" rel="noopener noreferrer">Saad Bhamla</a>) at the Georgia Institute of Technology. He earned his Ph.D. in Chemical Engineering from Texas Tech University under the guidance of <a href="https://www.depts.ttu.edu/che/faculty/jeremy_marston/index.php" target="_blank" rel="noopener noreferrer">Jeremy Marston</a>.
-From hair-thin microjets and fluidic tattooing to a barbecue-lighter–inspired electroporator, his work combines creativity with function to enable innovative ways of delivering drugs across the skin. Charged by curiosity, he has investigated how organisms interact with fluids, both on the surface and beneath the water.
-His research contributions have been recognized through numerous honors, including the <em>Eckert Postdoctoral Fellowship</em> and the <em>Horn Distinguished Professors Graduate Achievement Award</em>.	  </p>
-     
-	  <p>He has published 19 peer-reviewed research articles spanning drug delivery, fluid dynamics, and biophysics. His work has appeared in leading journals such as PNAS, International Journal of Pharmaceutics, Langmuir, and Journal of Drug Delivery Science and Technology. His research has also been featured in prominent media outlets, including <em>The Wall Street Journal, New Scientist, The Conversation, and Science News</em>.  </p>
-	  
-	  <p> Born and raised in Yamunanagar, he currently resides in Atlanta.</p>
+      <p>Pankaj develops low-cost technologies for drug delivery and diagnostics with <a href="https://drugdelivery.chbe.gatech.edu/" target="_blank" rel="noopener noreferrer">Mark Prausnitz</a> at the Georgia Institute of Technology, where he has also studied the physics of living systems with <a href="https://bhamla.com/people" target="_blank" rel="noopener noreferrer">Saad Bhamla</a>. He earned his Ph.D. in Chemical Engineering from Texas Tech University under the guidance of <a href="https://www.depts.ttu.edu/che/faculty/jeremy_marston/index.php" target="_blank" rel="noopener noreferrer">Jeremy Marston</a>.</p>
+
+      <p>From hair-thin microjets and fluidic tattooing to a barbecue lighter–inspired electroporator, his research combines fluid mechanics, creativity, and engineering to develop new approaches for drug delivery across the skin. Driven by curiosity, he also explores how living organisms interact with fluids, both at and beneath the water surface.</p>
+
+      <p>He has published 18 peer-reviewed research articles and 2 preprints spanning drug delivery, fluid dynamics, and biophysics, with publications in journals including <em>PNAS</em>, <em>International Journal of Pharmaceutics</em>, <em>Langmuir</em>, and <em>Journal of Drug Delivery Science and Technology</em>. His research has been featured in <a href="https://www.wsj.com/science/physics/big-splash-water-jump-3279a015" target="_blank" rel="noopener noreferrer">The Wall Street Journal</a>, <a href="https://www.newscientist.com/article/2461030-how-to-make-the-biggest-splash-in-a-pool-according-to-science/" target="_blank" rel="noopener noreferrer">New Scientist</a>, <a href="https://theconversation.com/manu-jumping-the-physics-behind-making-humongous-splashes-in-the-pool-255837" target="_blank" rel="noopener noreferrer">The Conversation</a>, and <a href="https://www.sciencenews.org/article/biggest-splash-pool-manu-science" target="_blank" rel="noopener noreferrer">Science News</a>, and recognized with honors including the Eckert Postdoctoral Fellowship and the Horn Distinguished Professors Graduate Achievement Award.</p>
+
+      <p>Born and raised in Yamunanagar, India, Pankaj currently lives in Atlanta, Georgia.</p>
     </main>
 
     <!-- Right: Image -->
@@ -233,9 +242,17 @@ His research contributions have been recognized through numerous honors, includi
 	</div>
     
 
+  <!-- Skin lab: Projects/skin_lab.js -->
+  <section class="lab main" aria-label="Skin lab: try four ways to deliver a drug through skin">
+    <div class="bar"><button type="button" data-t="jet">Jet injector</button><button type="button" data-t="ink">Tattoo needle</button><button type="button" data-t="zap">Electroporator</button><button type="button" data-t="mn">Microneedle patch</button></div>
+    <canvas></canvas>
+    <p></p>
+  </section>
+
   <footer>
     &copy; 2026 Pankaj Rohilla. All rights reserved.  
   </footer>
 
+<script defer src="Projects/skin_lab.js?v=1"></script>
 </body>
 </html>
