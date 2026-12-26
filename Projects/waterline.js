@@ -1,10 +1,10 @@
-/* Research page header: the divider under the intro is a thin water surface. Every few seconds a drop falls from the full stop of the headline; the pointer makes ripples.
+/* Research page header: the divider under the intro is a thin water surface. Every few seconds a drop falls from the last full stop of the intro; the pointer makes ripples.
    Still for people who ask for reduced motion. To remove it, delete this file, its script tag and the canvas in .opener. */
 (function () {
-  var hd = document.querySelector('.opener'), big = hd && hd.querySelector('h1'), cv = hd && hd.querySelector('canvas'); if (!cv) return;
+  var hd = document.querySelector('.opener'), text = hd && hd.querySelector('.research-intro'), cv = hd && hd.querySelector('canvas'); if (!cv) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, c = cv.getContext('2d'), hits = [], W = 0, H = 0, L = 0, drops = [], ball = null, wait = 1.2, on = false, last = 0, px = 0, sx = 0, sy = 0;
-  var stop = document.createElement('span'); big.innerHTML = big.textContent.replace(/\.$/, ''); stop.textContent = '.'; big.appendChild(stop);
-  function size() { var d = Math.min(2, devicePixelRatio || 1), b = hd.getBoundingClientRect(), s = stop.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); L = H - 24; sx = s.left + s.width * .5 - b.left; sy = s.bottom - b.top - s.height * .24; var sub = hd.querySelector('.research-intro').getBoundingClientRect(); if (sx < sub.width + 8 && innerWidth <= 900) { sx = W * .72; sy = L - 26; } }
+  var stop = document.createElement('span'); text.textContent = text.textContent.trim().replace(/\.$/, ''); stop.textContent = '.'; text.appendChild(stop);
+  function size() { var d = Math.min(2, devicePixelRatio || 1), b = hd.getBoundingClientRect(), s = stop.getBoundingClientRect(); W = b.width; H = b.height; cv.width = W * d; cv.height = H * d; c.setTransform(d, 0, 0, d, 0, 0); L = H - 24; sx = s.left + s.width * .5 - b.left; sy = s.bottom - b.top - s.height * .24; }
   /* one impact: a small cavity, then a pointed jet, and a packet of ripples that spreads and fades */
   function shape(q, x) {
     var d = Math.abs(x - q.x), t = q.t, y = 0, u, w, r;
