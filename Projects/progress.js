@@ -4,10 +4,13 @@
 (function () {
   'use strict';
   var NAMES = ['Electroporation', 'Microneedles', 'Jet injection', 'Eye drops, tattoos', 'Living systems', 'Earlier work'];
+  var AWAY = 114,   // px from the text to the line: the same as from the menu to the text, so the page is balanced
+      RIM = 24,     // in narrower windows the line moves in, but stays this far from the window's edge
+      ROOM = 64;    // with less free space than this beside the text, the line is left out
   var story = document.querySelector('.article'), secs = [].slice.call(document.querySelectorAll(story ? '.article h1, .article h2' : 'section.theme')); if (secs.length < 2) return;
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, n = secs.length;
   var css = document.createElement('style'); css.textContent = [
-    '.prog{position:fixed;z-index:6;opacity:.75;transition:opacity .3s}.prog:hover,.prog:focus-within{opacity:1}',
+    '.prog[hidden]{display:none}.prog{position:fixed;z-index:6;opacity:.75;transition:opacity .3s}.prog:hover,.prog:focus-within{opacity:1}',
     '.prog .rail,.prog .fill{position:absolute;border-radius:2px}.prog .rail{background:#e7e4e0}.prog .fill{background:#b9b5b0}',
     '.prog a{position:absolute;display:block}',
     '.prog i{position:absolute;box-sizing:border-box;width:9px;height:9px;border-radius:50%;background:#fff;border:1.5px solid #d6d2cd;transition:background .25s,border-color .25s,box-shadow .25s}',
@@ -27,8 +30,8 @@
   // Where the circles are drawn: true positions, with close neighbors eased apart by at least g
   function apart(p, g) { var v = p.slice(), k, i, d; g = Math.min(g, .95 / (n - 1)); for (k = 0; k < 400; k++) { for (i = 1; i < n; i++) { d = g - (v[i] - v[i - 1]); if (d > 1e-5) { v[i] += d / 2; v[i - 1] -= d / 2; } } v[0] = 0; v[n - 1] = 1; } return v; }
   function build() {
-    var vw = document.documentElement.clientWidth, vh = innerHeight, edge = (story || secs[0]).getBoundingClientRect().right, gap = vw - edge; tall = vw > 900 && gap > 40; H = Math.max(1, document.documentElement.scrollHeight - vh);
-    nav.className = 'prog ' + (tall ? 'tall' : 'bar'); document.body.classList.toggle('with-bar', !tall); nav.style.left = tall ? Math.round(edge + Math.min(48, (gap - 22) / 2)) + 'px' : '';
+    var vw = document.documentElement.clientWidth, vh = innerHeight, edge = (story || secs[0]).getBoundingClientRect().right, gap = vw - edge; tall = vw > 900; H = Math.max(1, document.documentElement.scrollHeight - vh);
+    nav.className = 'prog ' + (tall ? 'tall' : 'bar'); document.body.classList.toggle('with-bar', !tall); nav.hidden = tall && gap < ROOM; nav.style.left = tall ? Math.round(Math.min(edge + AWAY, vw - RIM) - 11) + 'px' : '';
     P = secs.map(function (s, i) { return i ? spot(s.getBoundingClientRect().top + scrollY, vh) : 0; });
     end = P[n - 1] || 1; P = P.map(function (q) { return q / end; });   // the line ends at the last stop
     V = apart(P, (tall ? 19 : 17) / (tall ? vh * .56 : vw - 40));
