@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spreading of oil drops on soapy water | Pankaj Rohilla</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="people/people.css?v=2">
+
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Libre Baskerville', Baskerville, Georgia, serif;
+      background-color: #fff;
+      color: #000;
+    }
+	  
+
+
+    h1, h2, h3 {
+      font-family: 'Libre Baskerville', Baskerville, Georgia, serif;
+      font-size: 1.8rem;
+    }
+	
+	.writing-sidebar {
+	  float: right;
+	  width: 100%; max-width: 1000px;
+	  padding: 0 1rem;
+	}
+	.writing-sidebar h2 {
+	  font-size: 1.5rem;
+	  margin-top: 0;
+	}
+	.writing-sidebar h3 {
+	  margin-top: 0rem;
+	  font-size: 1.2rem;
+	}
+	.writing-sidebar ul {
+	  list-style: none;
+	  padding-left: 0;
+	}
+	.writing-sidebar li {
+	  margin-bottom: 0.5rem;
+	}
+	.writing-sidebar a {
+	  text-decoration: none;
+	  color: #0066cc;
+	}
+	.writing-sidebar a:hover {
+	  text-decoration: underline;
+	}
+	
+	.highlight {
+	  color: #3D13F5; /* blue */
+	}
+	
+	
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-img-wrapper {
+      padding: 2rem 3rem 0rem;
+    }
+
+    .header-img {
+      height: 57px;
+      width: 206px;
+      display: block;
+      margin: 3px 0 -25px;
+    }
+
+    .main-wrapper {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 0rem 2rem 2rem; /* top, horizontal, bottom */
+      max-width: 100%;
+      margin: 0 auto;
+      gap: 1rem;
+    }
+
+    .link-box {
+	  width: 200px;
+      padding: 2rem 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .link-box a {
+      display: block;
+      text-decoration: none;
+      color: #000;
+      padding: 0.5rem 0rem;
+      font-size: 1.1rem;
+    }
+
+    .content {
+      flex: 1;
+      max-width: 1000px;
+	  margin-top: -1.5rem;
+    }
+	
+	.content a {
+	  text-decoration: none;   /* removes underline */
+	  font-style: italic;      /* italic text */
+	  color: #3D13F5;          /* blue hyperlink color (Google-style blue) */
+	}
+	
+
+    .bio-image {
+      width: 200px;
+      flex-shrink: 0;
+    }
+
+    .bio-image img {
+		width: 400px;             /* Set fixed size */
+		  height: 400px;            /* Make it square */
+		  object-fit: cover;        /* Crop the image cleanly */
+		  border-radius: 50%;       /* Make it circular */
+		  display: block;
+    }
+	
+	
+	.image-pair {
+	  display: flex;
+	  gap: 1rem;
+	  margin-top: 1rem;
+	  flex-wrap: wrap;
+	  justify-content: flex-start;
+	}
+
+	.image-pair img {
+	  width: 40%;           /* Reduced from 48% to 30% */
+	  height: auto;
+	  object-fit: cover;
+	  border-radius: 4px;
+	}
+	
+	
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    @media (max-width: 900px) {
+      .main-wrapper {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .link-box, .bio-image {
+        width: 100%;
+        max-width: 450px;
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+
+      .content {
+        max-width: 100%;
+      }
+
+      .header-img-wrapper {
+        display: flex; justify-content: center;
+      }
+    }
+    /* ---------- Phone layout: fit content to the screen ---------- */
+    @media (max-width: 900px) {
+      .main-wrapper { box-sizing: border-box; width: 100%; }
+      .writing-sidebar { box-sizing: border-box; float: none; width: 100%; max-width: 100%; padding: 0; overflow-wrap: break-word; }
+      .writing-sidebar img { max-width: 100%; }
+      .writing-sidebar iframe { max-width: 100%; }
+    }
+    /* ---------- end Phone layout ---------- */
+    /* ---------- Article: text and pictures share one 600 px column ---------- */
+    .article { max-width: 600px; }
+    .article p { line-height: 1.5; margin: 0 0 0.75em; }
+    .article h1 { font-size: 1.5rem; line-height: 28px; margin: 0 0 0.5rem; }
+    .article h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.8rem 0 0.6em; }
+    .article .deck { color: #5a5a5a; margin-bottom: 1.1rem; }
+    .article .opening::first-letter { float: left; font-size: 2.95em; line-height: 0.83; padding: 0.06em 0.1em 0 0; margin-bottom: -0.05em; color: #800020; }
+    .article figure { position: relative; margin: 2rem 0; }
+    .article figcaption, .article .note { margin: 0.6em 0 0; font-size: 12px; line-height: 1.45; color: #5a5a5a; }
+    .article .ct { font-weight: 700; margin: 0 0 0.6rem; }
+    .cutfig canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #f2b632; }
+    .cut-btn { position: absolute; right: 10px; top: 10px; padding: 0.25rem 0.7rem; font: 12px 'Libre Baskerville', Georgia, serif; color: #2a211c; background: rgba(255,252,244,0.9); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+    /* opening picture */
+    .hero { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #f3ead9; }
+    .hero > * { position: absolute; will-change: transform; }
+    .hero img { max-width: none; height: auto; filter: drop-shadow(3px 5px 4px rgba(30,18,10,0.35)); }
+    .hero .sun { width: 58%; aspect-ratio: 1; border-radius: 50%; background: #f0b9a0; left: 24%; top: 9%; }
+    .hero .dots { inset: -20%; background: radial-gradient(rgba(200,110,60,0.35) 28%, transparent 30%) 0 0 / 11px 11px; -webkit-mask: linear-gradient(transparent 45%, #000); mask: linear-gradient(transparent 45%, #000); }
+    /* sticky scenes */
+    .stick { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 8px; }
+    .stick::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 34px; background: linear-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
+    .step { min-height: 42vh; padding-top: 40px; }
+    .step .tx { position: sticky; top: calc(var(--sh, 300px) + 40px); padding-bottom: 24px; opacity: 0; transition: opacity 0.25s; }
+    .step.on .tx { opacity: 1; }
+    .step:last-child { min-height: 24vh; }
+    .dive canvas { display: block; width: 100%; height: min(60vh, 540px); }
+    .dive .step { min-height: 62vh; } .dive .step:nth-child(4) { min-height: 100vh; } .dive .step:last-child { min-height: 48vh; }
+    .roto .parts { aspect-ratio: 895 / 215; margin: 14px 0; }
+    .roto .parts svg, .roto .parts img { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
+    .roto .part { transition: opacity 0.35s, transform 0.12s linear; transform-box: fill-box; transform-origin: 100% 50%; }
+    /* charts */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+    .article button { font-family: 'Libre Baskerville', Georgia, serif; }
+    .tabs button, .race button, .guess button { font-size: 13px; line-height: 1.3; padding: 0 14px; min-height: 40px; color: #1d1713; background: #fff; border: 1px solid #b9b2aa; border-radius: 6px; cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: #800020; border-color: #800020; color: #fff; }
+    .article button:focus-visible, .guess input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .row { display: grid; grid-template-columns: 8.6rem 1fr; align-items: center; gap: 0 10px; margin: 0 0 9px; font-size: 13px; }
+    .row b { font-weight: 400; } .row.ours b { font-weight: 700; }
+    .row .track { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 6.4rem; }
+    .row .bar { flex: none; height: 20px; min-width: 1px; background: #a39b92; transform-origin: 0 50%; transition: width 0.6s; }
+    .row.ours .bar { background: #800020; }
+    .row .val { white-space: nowrap; }
+    .grow .bar { transform: scaleX(0); transition: transform 0.9s, width 0.6s; } .grow.in .bar { transform: none; }
+    .row[hidden] { display: none; }
+    .race .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .race .two > div { background: #f7f5f2; padding: 14px; }
+    .race h3, .people h3 { font-size: 14px; margin: 0 0 10px; }
+    .race button { width: 100%; background: #800020; border-color: #800020; color: #fff; } .race button:disabled { background: #cbbfc2; border-color: #cbbfc2; color: #4b3a3f; cursor: default; }
+    .race .do-0 { width: auto; margin-top: 10px; background: #fff; color: #1d1713; border-color: #b9b2aa; }
+    .dots10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 12px 0; } .dots10 i { aspect-ratio: 1; border-radius: 50%; background: #ddd6cd; } .dots10 i.on { background: #f2b632; box-shadow: 0 0 0 2px #d6771c; }
+    .race output { display: block; font-size: 12px; line-height: 1.45; min-height: 4.4em; }
+    .guess { background: #f7f5f2; padding: 16px; }
+    .guess label { display: block; }
+    .scale { position: relative; height: 46px; } .scale input { position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; margin: 0; accent-color: #800020; cursor: pointer; }
+    .ends { display: flex; justify-content: space-between; font-size: 12px; color: #5a5a5a; margin-bottom: 12px; }
+    .guess output { font-weight: 700; } .guess .msg { font-weight: 700; margin: 12px 0; }
+    .guess button { background: #800020; border-color: #800020; color: #fff; }
+    .pain div { display: grid; grid-template-columns: 9.4rem 1fr; gap: 10px; align-items: center; font-size: 13px; line-height: 1.3; margin-bottom: 8px; }
+    .pain .ax { position: relative; height: 28px; background: linear-gradient(#c9c2ba, #c9c2ba) 0 50% / 100% 1px no-repeat; }
+    .pain .sd { position: absolute; top: 12px; height: 4px; background: rgba(120,110,100,0.4); left: calc((var(--m) - var(--s)) * 10%); width: calc(var(--s) * 20%); }
+    .pain .pt { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6d655d; left: 0; transition: left 0.9s; } .pain.in .pt { left: calc(var(--m) * 10%); }
+    .pain .hot .pt { background: #800020; } .pain .hot { font-weight: 700; }
+    .pain em { position: absolute; top: 5px; font-style: normal; font-weight: 400; left: calc((var(--m) + var(--s)) * 10% + 8px); }
+    .people .grp { margin-bottom: 14px; } .people h3 { margin: 0 0 6px; } .people h3 span { font-weight: 400; }
+    .heads { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; max-width: 460px; } .heads i { aspect-ratio: 0.62; background: #ddd6cd; clip-path: path('M0 0'); clip-path: polygon(50% 0, 72% 6%, 76% 20%, 68% 34%, 92% 42%, 100% 60%, 92% 100%, 8% 100%, 0 60%, 8% 42%, 32% 34%, 24% 20%, 28% 6%); transition: background 0.3s; } .heads i.on { background: #800020; }
+    .days .row .track { padding-right: 7.4rem; }
+    .papers { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.4rem; margin: 2.8rem 0 1rem; }
+    .papers h2 { margin: 0 0 0.8rem; font-size: 1.1rem; } .papers p { margin-bottom: 0.9rem; } .papers small { font-size: 12px; color: #444; line-height: 1.45; display: block; }
+    @media (max-width: 480px) { .row { grid-template-columns: 6.9rem 1fr; } .row .track { padding-right: 5.9rem; } .days .row .track { padding-right: 8.2rem; } .pain div { grid-template-columns: 7.4rem 1fr; } .race .two { grid-template-columns: 1fr; } .race output { min-height: 0; } .guess { padding: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .article * { transition: none !important; } }
+    /* pictures on this page */
+    .hero canvas { position: static; display: block; width: 100%; aspect-ratio: 3 / 2; }
+    .scene canvas { display: block; width: 100%; height: min(46vh, 340px, 80vw); }
+    .scene .step { min-height: 56vh; } .scene .step:first-of-type { min-height: 42vh; } .scene .step:last-child { min-height: 46vh; }
+    .volt input, .toy input { width: 100%; height: 34px; margin: 0; accent-color: #800020; cursor: pointer; } .volt input:focus-visible, .toy input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .vv { font-weight: 700; } .msg { min-height: 3em; }
+    .toy canvas { display: block; width: 100%; height: auto; } .toy .ctl { display: grid; grid-template-columns: 1fr auto; gap: 0 18px; align-items: center; margin-top: 12px; } .toy .fire { font-size: 13px; min-height: 40px; padding: 0 16px; border: 1px solid #800020; border-radius: 6px; background: #800020; color: #fff; cursor: pointer; } .toy .note { min-height: 3em; }
+    .cmp { width: 100%; border-collapse: collapse; font-size: 13px; line-height: 1.35; } .cmp th, .cmp td { text-align: right; padding: 8px 6px; border-bottom: 1px solid #ddd6cd; } .cmp th:first-child { text-align: left; font-weight: 400; } .cmp thead th { font-weight: 700; vertical-align: bottom; } .cmp .o { color: #800020; font-weight: 700; }
+    .pure .row { grid-template-columns: 9rem 1fr; } .pure .row .track { padding-right: 3rem; } @media (max-width: 480px) { .pure .row { grid-template-columns: 6.6rem 1fr; } .cmp { font-size: 12px; } .cmp th, .cmp td { padding: 8px 3px; } }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Top-left logo -->
+ <div class="header-img-wrapper">
+   <a href="https://pankajrohilla.com/About.html" target="_self" rel="noopener noreferrer">
+     <img src="/name_pankaj.webp" width="820" height="227" alt="Pankaj Rohilla" class="header-img" />
+   </a>
+ </div>
+ 
+ <!-- ✅ Main 3-column layout below the logo -->
+ <div class="main-wrapper">
+   <!-- Left: Link box -->
+   <nav class="link-box">
+     <a href="https://pankajrohilla.com/About.html">About</a>
+     <a href="https://pankajrohilla.com/Research.html">Research</a>
+     <a href="https://pankajrohilla.com/Publications.html">Publications</a>
+     <a href="https://pankajrohilla.com/CV.html">CV</a>
+     <a href="https://pankajrohilla.com/Misc.html">Miscellaneous</a>
+   </nav>
+
+    <!-- Center: Bio text -->
+	<aside class="writing-sidebar"><article class="article">
+	  <h1>What a drop of oil can tell you about soap</h1>
+	  <p class="deck">Put a drop of oil on soapy water and it spreads. How far it gets shows when the soap starts to form clumps.</p>
+
+	  <figure class="open"><div class="hero"><canvas role="img" aria-label="Paper cutout of a round dish of water seen from above. A drop of golden oil falls from a dropper and spreads"></canvas></div></figure>
+
+	  <p class="opening">Soaps belong to a family called surfactants. Each molecule has one end that likes water and one that avoids it. The first few in water mostly head for the surface. Add enough and they start to gather below it in tiny clumps, called micelles. Those clumps are how soap carries grease away, and how some medicines carry drugs that don&rsquo;t dissolve.</p>
+	  <p>The amount at which clumps first form is a number that makers of detergents, cosmetics and medicines need to know. We found a way to measure it with a dish, a drop of oil and a webcam.</p>
+
+	  <h2>One drop, two dishes</h2>
+	  <section class="two-dish scene"><div class="stick"><canvas role="img" aria-label="Two dishes from above. On clean water the oil drop stays small. On soapy water it spreads wide, then breaks up and disappears"></canvas></div>
+	    <div class="step"><div class="tx"><p>Here are two dishes seen from above. One holds clean water. The other has a little soap in it. Each gets the same tiny drop of oil.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The first seconds.</strong> On clean water, the oil sits in a small bead. On soapy water, it races outward.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>As wide as it gets.</strong> After about a minute, the drop on soapy water covers a quarter of the dish. That widest point is what we measure.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Gone.</strong> All along, the soap has been pulling oil down into the water. Now that wins, and the film breaks up and disappears.</p><p class="note">Sizes follow our measurements for a 5 microliter drop of decane in a dish 12.6 centimeters wide. The soap is AOT at 2.6 millimolar. Deodhar and colleagues, 2020.</p></div></div>
+	  </section>
+
+	  <h2>Try it: find the tipping point</h2>
+	  <p>Change how much soap is in the water. Each new amount drops some oil and adds a point to the graph. Look for the bend.</p>
+	  <figure class="toy"><canvas role="img" aria-label="A dish from above, the same liquid from the side, and a graph of widest spread against the amount of soap"></canvas>
+	    <div class="ctl"><label for="cs">Soap: <span class="vv"></span></label><button class="fire" type="button">Show all points</button></div><input id="cs" type="range" min="0" max="11" step="1" value="0"><div class="ends"><span>Less soap</span><span>More soap</span></div>
+	    <p class="note" aria-live="polite"></p><figcaption>The soap is CTAB, which is used in some hair conditioners. Spreads were read from our published graph. The side view is a sketch. Deodhar and colleagues, 2020.</figcaption></figure>
+	  <p>We saw the same bend with five different soaps. It also stayed put, or very nearly, when we changed the size of the dish, the depth of the water and the size of the drop.</p>
+
+	  <h2>Does it agree with the usual tests?</h2>
+	  <figure><p class="ct">Where clumps start to form, in millimolar</p><table class="cmp"><thead><tr><th>Soap</th><th>Oil drop</th><th>Surface tension</th><th>Published values</th></tr></thead><tbody><tr><th>SDS</th><td class="o">7.00</td><td>7.89</td><td>7.4&ndash;8.7</td></tr><tr><th>AOT</th><td class="o">2.40</td><td>2.51</td><td>2.50&ndash;2.66</td></tr><tr><th>CTAB</th><td class="o">1.07</td><td>1.00</td><td>0.93&ndash;1.00</td></tr><tr><th>Triton X-100</th><td class="o">0.20</td><td>0.25</td><td>0.15&ndash;0.28</td></tr><tr><th>Tween 80</th><td class="o">0.011</td><td>0.010</td><td>0.012&ndash;0.018</td></tr></tbody></table><figcaption>SDS here is 99 percent pure. Deodhar and colleagues, 2020.</figcaption></figure>
+	  <p>The numbers are close, though not identical. The oil drop is most useful where the usual tests struggle. For AOT, electrical conductivity rises in a straight line, with no bend to find. For SDS with some impurity in it, surface tension falls and then rises again, so it&rsquo;s hard to say where the bend is. The oil drop gave one clear bend both times.</p>
+	  <figure class="pure grow"><p class="ct">Purity moves the tipping point (SDS, in millimolar)</p><div class="row ours"><b>99 percent pure</b><div class="track"><span class="bar" style="width:76.3%"></span><span class="val">7.0</span></div></div><div class="row ours"><b>90 percent pure</b><div class="track"><span class="bar" style="width:100%"></span><span class="val">9.2</span></div></div></figure>
+
+	  <h2>What we still need to learn</h2>
+	  <p>The method isn&rsquo;t instant. We let each dish settle for six hours before adding oil, although one hour gave the same answer. It also needs an oil that beads up on clean water. Bigger drops, 10 microliters instead of 5, gave cleaner lines.</p>
+	  <p>We can see that the bend lines up with the first clumps. Why the drop spreads so much more beyond that point isn&rsquo;t settled. Spreading, dissolving and soap moving along the surface all happen at once.</p>
+
+	  <div class="papers"><h2>The paper</h2>
+	    <p><a href="https://doi.org/10.1021/acs.langmuir.0c00908" target="_blank" rel="noopener noreferrer">Robust method to determine critical micelle concentration via spreading oil drops on surfactant solutions</a><small>Swaraj Deodhar, Pankaj Rohilla, M. Manivannan, Sumesh P. Thampi and Madivala G. Basavaraj. <em>Langmuir</em> <strong>36</strong>, 8100&ndash;8110 (2020)</small></p>
+	    <p><small>The authors declared no competing financial interest.</small></p></div>
+
+	  <section class="people-credits"><h2>People who made this work possible</h2>
+	    <ul>
+	      <li><span class="face"><img src="people/swaraj-deodhar.webp" width="288" height="288" loading="lazy" alt=""></span><b>Swaraj Deodhar</b><strong class="lead">Led the study</strong></li>
+	      <li><span class="face"><img src="people/pankaj-rohilla.webp" width="288" height="288" loading="lazy" alt=""></span><b>Pankaj Rohilla</b><small>Co-author</small></li>
+	      <li><span class="face"><img src="people/m-manivannan.webp" width="288" height="288" loading="lazy" alt=""></span><b>M. Manivannan</b><small>Co-author</small></li>
+	      <li><span class="face"><img src="people/sumesh-p-thampi.webp" width="288" height="288" loading="lazy" alt=""></span><b>Sumesh P. Thampi</b><small>Co-author</small></li>
+	      <li><span class="face"><img src="people/madivala-g-basavaraj.webp" width="288" height="288" loading="lazy" alt=""></span><b>Madivala G. Basavaraj</b><small>Co-author</small></li>
+	    </ul>
+	  </section>
+	</article></aside>
+  <script src="spreading/story.js" defer></script>
+</body>
+</html>

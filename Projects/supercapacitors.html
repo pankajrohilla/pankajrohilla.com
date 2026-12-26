@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Charge storage in supercapacitors | Pankaj Rohilla</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="../fonts/fonts.css?v=2">
+  <link rel="stylesheet" href="people/people.css?v=2">
+
+
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Libre Baskerville', Baskerville, Georgia, serif;
+      background-color: #fff;
+      color: #000;
+    }
+	  
+
+
+    h1, h2, h3 {
+      font-family: 'Libre Baskerville', Baskerville, Georgia, serif;
+      font-size: 1.8rem;
+    }
+	
+	.writing-sidebar {
+	  float: right;
+	  width: 100%; max-width: 1000px;
+	  padding: 0 1rem;
+	}
+	.writing-sidebar h2 {
+	  font-size: 1.5rem;
+	  margin-top: 0;
+	}
+	.writing-sidebar h3 {
+	  margin-top: 0rem;
+	  font-size: 1.2rem;
+	}
+	.writing-sidebar ul {
+	  list-style: none;
+	  padding-left: 0;
+	}
+	.writing-sidebar li {
+	  margin-bottom: 0.5rem;
+	}
+	.writing-sidebar a {
+	  text-decoration: none;
+	  color: #0066cc;
+	}
+	.writing-sidebar a:hover {
+	  text-decoration: underline;
+	}
+	
+	.highlight {
+	  color: #3D13F5; /* blue */
+	}
+	
+	
+    p {
+      font-size: 1rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+
+    .header-img-wrapper {
+      padding: 2rem 3rem 0rem;
+    }
+
+    .header-img {
+      height: 57px;
+      width: 206px;
+      display: block;
+      margin: 3px 0 -25px;
+    }
+
+    .main-wrapper {
+      display: flex;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 0rem 2rem 2rem; /* top, horizontal, bottom */
+      max-width: 100%;
+      margin: 0 auto;
+      gap: 1rem;
+    }
+
+    .link-box {
+	  width: 200px;
+      padding: 2rem 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .link-box a {
+      display: block;
+      text-decoration: none;
+      color: #000;
+      padding: 0.5rem 0rem;
+      font-size: 1.1rem;
+    }
+
+    .content {
+      flex: 1;
+      max-width: 1000px;
+	  margin-top: -1.5rem;
+    }
+	
+	.content a {
+	  text-decoration: none;   /* removes underline */
+	  font-style: italic;      /* italic text */
+	  color: #3D13F5;          /* blue hyperlink color (Google-style blue) */
+	}
+	
+
+    .bio-image {
+      width: 200px;
+      flex-shrink: 0;
+    }
+
+    .bio-image img {
+		width: 400px;             /* Set fixed size */
+		  height: 400px;            /* Make it square */
+		  object-fit: cover;        /* Crop the image cleanly */
+		  border-radius: 50%;       /* Make it circular */
+		  display: block;
+    }
+	
+	
+	.image-pair {
+	  display: flex;
+	  gap: 1rem;
+	  margin-top: 1rem;
+	  flex-wrap: wrap;
+	  justify-content: flex-start;
+	}
+
+	.image-pair img {
+	  width: 40%;           /* Reduced from 48% to 30% */
+	  height: auto;
+	  object-fit: cover;
+	  border-radius: 4px;
+	}
+	
+	
+
+    footer {
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    @media (max-width: 900px) {
+      .main-wrapper {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .link-box, .bio-image {
+        width: 100%;
+        max-width: 450px;
+        margin-bottom: 2rem;
+        text-align: center;
+      }
+
+      .content {
+        max-width: 100%;
+      }
+
+      .header-img-wrapper {
+        display: flex; justify-content: center;
+      }
+    }
+    /* ---------- Phone layout: fit content to the screen ---------- */
+    @media (max-width: 900px) {
+      .main-wrapper { box-sizing: border-box; width: 100%; }
+      .writing-sidebar { box-sizing: border-box; float: none; width: 100%; max-width: 100%; padding: 0; overflow-wrap: break-word; }
+      .writing-sidebar img { max-width: 100%; }
+      .writing-sidebar iframe { max-width: 100%; }
+    }
+    /* ---------- end Phone layout ---------- */
+    /* ---------- Article: text and pictures share one 600 px column ---------- */
+    .article { max-width: 600px; }
+    .article p { line-height: 1.5; margin: 0 0 0.75em; }
+    .article h1 { font-size: 1.5rem; line-height: 28px; margin: 0 0 0.5rem; }
+    .article h2 { font-size: 1.3rem; line-height: 1.25; margin: 2.8rem 0 0.6em; }
+    .article .deck { color: #5a5a5a; margin-bottom: 1.1rem; }
+    .article .opening::first-letter { float: left; font-size: 2.95em; line-height: 0.83; padding: 0.06em 0.1em 0 0; margin-bottom: -0.05em; color: #800020; }
+    .article figure { position: relative; margin: 2rem 0; }
+    .article figcaption, .article .note { margin: 0.6em 0 0; font-size: 12px; line-height: 1.45; color: #5a5a5a; }
+    .article .ct { font-weight: 700; margin: 0 0 0.6rem; }
+    .cutfig canvas { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; background: #f2b632; }
+    .cut-btn { position: absolute; right: 10px; top: 10px; padding: 0.25rem 0.7rem; font: 12px 'Libre Baskerville', Georgia, serif; color: #2a211c; background: rgba(255,252,244,0.9); border: 1px solid rgba(42,33,28,0.35); border-radius: 999px; cursor: pointer; }
+    /* opening picture */
+    .hero { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #f3ead9; }
+    .hero > * { position: absolute; will-change: transform; }
+    .hero img { max-width: none; height: auto; filter: drop-shadow(3px 5px 4px rgba(30,18,10,0.35)); }
+    .hero .sun { width: 58%; aspect-ratio: 1; border-radius: 50%; background: #f0b9a0; left: 24%; top: 9%; }
+    .hero .dots { inset: -20%; background: radial-gradient(rgba(200,110,60,0.35) 28%, transparent 30%) 0 0 / 11px 11px; -webkit-mask: linear-gradient(transparent 45%, #000); mask: linear-gradient(transparent 45%, #000); }
+    /* sticky scenes */
+    .stick { position: sticky; top: 0; z-index: 2; background: #fff; padding-top: 8px; }
+    .stick::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 34px; background: linear-gradient(#fff, rgba(255,255,255,0)); pointer-events: none; }
+    .step { min-height: 42vh; padding-top: 40px; }
+    .step .tx { position: sticky; top: calc(var(--sh, 300px) + 40px); padding-bottom: 24px; opacity: 0; transition: opacity 0.25s; }
+    .step.on .tx { opacity: 1; }
+    .step:last-child { min-height: 24vh; }
+    .dive canvas { display: block; width: 100%; height: min(60vh, 540px); }
+    .dive .step { min-height: 62vh; } .dive .step:nth-child(4) { min-height: 100vh; } .dive .step:last-child { min-height: 48vh; }
+    .roto .parts { aspect-ratio: 895 / 215; margin: 14px 0; }
+    .roto .parts svg, .roto .parts img { display: block; width: 100%; height: 100%; object-fit: contain; overflow: visible; }
+    .roto .part { transition: opacity 0.35s, transform 0.12s linear; transform-box: fill-box; transform-origin: 100% 50%; }
+    /* charts */
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 1rem; }
+    .article button { font-family: 'Libre Baskerville', Georgia, serif; }
+    .tabs button, .race button, .guess button { font-size: 13px; line-height: 1.3; padding: 0 14px; min-height: 40px; color: #1d1713; background: #fff; border: 1px solid #b9b2aa; border-radius: 6px; cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: #800020; border-color: #800020; color: #fff; }
+    .article button:focus-visible, .guess input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .row { display: grid; grid-template-columns: 8.6rem 1fr; align-items: center; gap: 0 10px; margin: 0 0 9px; font-size: 13px; }
+    .row b { font-weight: 400; } .row.ours b { font-weight: 700; }
+    .row .track { display: flex; align-items: center; gap: 8px; min-width: 0; padding-right: 6.4rem; }
+    .row .bar { flex: none; height: 20px; min-width: 1px; background: #a39b92; transform-origin: 0 50%; transition: width 0.6s; }
+    .row.ours .bar { background: #800020; }
+    .row .val { white-space: nowrap; }
+    .grow .bar { transform: scaleX(0); transition: transform 0.9s, width 0.6s; } .grow.in .bar { transform: none; }
+    .row[hidden] { display: none; }
+    .race .two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .race .two > div { background: #f7f5f2; padding: 14px; }
+    .race h3, .people h3 { font-size: 14px; margin: 0 0 10px; }
+    .race button { width: 100%; background: #800020; border-color: #800020; color: #fff; } .race button:disabled { background: #cbbfc2; border-color: #cbbfc2; color: #4b3a3f; cursor: default; }
+    .race .do-0 { width: auto; margin-top: 10px; background: #fff; color: #1d1713; border-color: #b9b2aa; }
+    .dots10 { display: grid; grid-template-columns: repeat(10, 1fr); gap: 4px; margin: 12px 0; } .dots10 i { aspect-ratio: 1; border-radius: 50%; background: #ddd6cd; } .dots10 i.on { background: #f2b632; box-shadow: 0 0 0 2px #d6771c; }
+    .race output { display: block; font-size: 12px; line-height: 1.45; min-height: 4.4em; }
+    .guess { background: #f7f5f2; padding: 16px; }
+    .guess label { display: block; }
+    .scale { position: relative; height: 46px; } .scale input { position: absolute; left: 0; bottom: 0; width: 100%; height: 30px; margin: 0; accent-color: #800020; cursor: pointer; }
+    .ends { display: flex; justify-content: space-between; font-size: 12px; color: #5a5a5a; margin-bottom: 12px; }
+    .guess output { font-weight: 700; } .guess .msg { font-weight: 700; margin: 12px 0; }
+    .guess button { background: #800020; border-color: #800020; color: #fff; }
+    .pain div { display: grid; grid-template-columns: 9.4rem 1fr; gap: 10px; align-items: center; font-size: 13px; line-height: 1.3; margin-bottom: 8px; }
+    .pain .ax { position: relative; height: 28px; background: linear-gradient(#c9c2ba, #c9c2ba) 0 50% / 100% 1px no-repeat; }
+    .pain .sd { position: absolute; top: 12px; height: 4px; background: rgba(120,110,100,0.4); left: calc((var(--m) - var(--s)) * 10%); width: calc(var(--s) * 20%); }
+    .pain .pt { position: absolute; top: 7px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #6d655d; left: 0; transition: left 0.9s; } .pain.in .pt { left: calc(var(--m) * 10%); }
+    .pain .hot .pt { background: #800020; } .pain .hot { font-weight: 700; }
+    .pain em { position: absolute; top: 5px; font-style: normal; font-weight: 400; left: calc((var(--m) + var(--s)) * 10% + 8px); }
+    .people .grp { margin-bottom: 14px; } .people h3 { margin: 0 0 6px; } .people h3 span { font-weight: 400; }
+    .heads { display: grid; grid-template-columns: repeat(14, 1fr); gap: 4px; max-width: 460px; } .heads i { aspect-ratio: 0.62; background: #ddd6cd; clip-path: path('M0 0'); clip-path: polygon(50% 0, 72% 6%, 76% 20%, 68% 34%, 92% 42%, 100% 60%, 92% 100%, 8% 100%, 0 60%, 8% 42%, 32% 34%, 24% 20%, 28% 6%); transition: background 0.3s; } .heads i.on { background: #800020; }
+    .days .row .track { padding-right: 7.4rem; }
+    .papers { background: #f7f5f2; border-left: 3px solid #800020; padding: 1rem 1.1rem 0.4rem; margin: 2.8rem 0 1rem; }
+    .papers h2 { margin: 0 0 0.8rem; font-size: 1.1rem; } .papers p { margin-bottom: 0.9rem; } .papers small { font-size: 12px; color: #444; line-height: 1.45; display: block; }
+    @media (max-width: 480px) { .row { grid-template-columns: 6.9rem 1fr; } .row .track { padding-right: 5.9rem; } .days .row .track { padding-right: 8.2rem; } .pain div { grid-template-columns: 7.4rem 1fr; } .race .two { grid-template-columns: 1fr; } .race output { min-height: 0; } .guess { padding: 14px; } }
+    @media (prefers-reduced-motion: reduce) { .article * { transition: none !important; } }
+    /* pictures on this page */
+    .hero canvas { position: static; display: block; width: 100%; aspect-ratio: 3 / 2; }
+    .scene canvas { display: block; width: 100%; height: min(46vh, 340px, 80vw); }
+    .scene .step { min-height: 56vh; } .scene .step:first-of-type { min-height: 42vh; } .scene .step:last-child { min-height: 46vh; }
+    .volt input, .toy input { width: 100%; height: 34px; margin: 0; accent-color: #800020; cursor: pointer; } .volt input:focus-visible, .toy input:focus-visible { outline: 2px solid #1f6f78; outline-offset: 2px; }
+    .vv { font-weight: 700; } .msg { min-height: 3em; }
+    .volt { background: #f7f5f2; padding: 16px; } .volt .row { grid-template-columns: 9.6rem 1fr; } .volt .row .track { padding-right: 7.4rem; } .volt .bar { transition: width .2s; } .liq .row { grid-template-columns: 9.6rem 1fr; } .liq .row .track { padding-right: 3.6rem; } .made .row { grid-template-columns: 11rem 1fr; } .made .row .track { padding-right: 2.6rem; }
+    @media (max-width: 480px) { .volt .row, .liq .row, .made .row { grid-template-columns: 6.6rem 1fr; } .volt .row .track { padding-right: 6.6rem; } }
+  </style>
+</head>
+<body>
+
+  <!-- ✅ Top-left logo -->
+ <div class="header-img-wrapper">
+   <a href="https://pankajrohilla.com/About.html" target="_self" rel="noopener noreferrer">
+     <img src="/name_pankaj.webp" width="820" height="227" alt="Pankaj Rohilla" class="header-img" />
+   </a>
+ </div>
+ 
+ <!-- ✅ Main 3-column layout below the logo -->
+ <div class="main-wrapper">
+   <!-- Left: Link box -->
+   <nav class="link-box">
+     <a href="https://pankajrohilla.com/About.html">About</a>
+     <a href="https://pankajrohilla.com/Research.html">Research</a>
+     <a href="https://pankajrohilla.com/Publications.html">Publications</a>
+     <a href="https://pankajrohilla.com/CV.html">CV</a>
+     <a href="https://pankajrohilla.com/Misc.html">Miscellaneous</a>
+   </nav>
+
+    <!-- Center: Bio text -->
+	<aside class="writing-sidebar"><article class="article">
+	  <h1>Storing charge in a carbon sponge</h1>
+	  <p class="deck">Supercapacitors charge fast and last for many cycles. How well they work depends on whether ions can get into very small holes.</p>
+
+	  <figure class="open"><div class="hero"><canvas role="img" aria-label="Paper cutout of a dark slab of carbon with branching holes. Blue ions move from the liquid above into the holes"></canvas></div></figure>
+
+	  <p class="opening">A battery stores energy with chemical reactions. A supercapacitor mostly skips them. It holds charge on the surface of an electrode, so it can fill and empty quickly. The catch is that it stores less energy than a battery.</p>
+	  <p>To hold more charge, you need more surface. That is why the electrodes are made of activated carbon, which is full of tiny holes. One gram of the powder we used had about 900 square meters of surface, more than three tennis courts.</p>
+
+	  <h2>Inside one electrode</h2>
+	  <section class="inside scene"><div class="stick"><canvas role="img" aria-label="Close-up of carbon with branching holes. Blue positive ions move in as it charges and out as it discharges"></canvas></div>
+	    <div class="step"><div class="tx"><p>The dark part is carbon. The holes start wide and branch into narrower ones. The liquid above is full of ions: positive ones in blue, negative ones in orange.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Charging.</strong> Electrons fill the carbon. Positive ions are drawn in and line up along the walls. Charge now sits on both sides of the surface.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>The hard part.</strong> Most of the surface is in the narrowest holes, less than 2 nanometers wide. Ions have to work their way down there, and each level adds resistance.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Discharging.</strong> The electrons leave to do work, and the ions drift back out. After 1,000 rounds, our electrodes still held 93 to 96 percent of their charge.</p><p class="note">Drawn for explanation, not to scale. This is the negative electrode. In the other one, the negative ions move in.</p></div></div>
+	  </section>
+
+	  <h2>Three liquids, one carbon</h2>
+	  <p>We kept the carbon the same and changed the liquid. All three were potassium compounds dissolved in water, so the positive ion never changed.</p>
+	  <figure class="liq"><div class="tabs"><button type="button" data-v="f">Charge stored</button><button type="button" data-v="c">Conductivity</button><button type="button" data-v="v">Voltage</button></div><p class="ct"></p><div class="row ours"><b>Potassium hydroxide</b><div class="track"><span class="bar" style="width:90%"></span><span class="val">71.7</span></div></div><div class="row ours"><b>Potassium chloride</b><div class="track"><span class="bar" style="width:74%"></span><span class="val">59.3</span></div></div><div class="row ours"><b>Potassium sulfate</b><div class="track"><span class="bar" style="width:60%"></span><span class="val">47.6</span></div></div><figcaption>Charge stored was measured with two matching electrodes at 10 millivolts per second. Rohilla and colleagues, 2017.</figcaption></figure>
+	  <p>Potassium hydroxide conducts best and has the smallest negative ion. It also stored the most charge. But deep in the smallest holes, that lead went away: potassium hydroxide met about as much resistance there as potassium sulfate did. In a hole that tight, how well the liquid conducts outside matters less.</p>
+
+	  <h2>Try it: turn up the voltage</h2>
+	  <p>Charge is only half of the story. Energy also depends on voltage, and each liquid has a limit.</p>
+	  <figure class="volt"><label for="vs">Voltage: <span class="vv"></span></label><input id="vs" type="range" min="1" max="17" step="1" value="9"><div class="ends"><span>0.1 V</span><span>1.7 V</span></div><p class="ct">Energy stored, in watt-hours per kilogram</p><div class="row"><b>Potassium hydroxide</b><div class="track"><span class="bar" style="width:40%"></span><span class="val"></span></div></div><div class="row"><b>Potassium chloride</b><div class="track"><span class="bar" style="width:40%"></span><span class="val"></span></div></div><div class="row"><b>Potassium sulfate</b><div class="track"><span class="bar" style="width:40%"></span><span class="val"></span></div></div><p class="msg" aria-live="polite"></p><figcaption>Worked out from our measured capacitance at 0.1 amps per gram, counting the carbon in one electrode only. A finished device would store less per kilogram.</figcaption></figure>
+
+	  <h2>A better way to make the electrode</h2>
+	  <p>The usual recipe mixes carbon powder with a plastic glue. In a second study, led by Madhav Chavhan, we tried to do without it.</p>
+	  <section class="spray scene"><div class="stick"><canvas role="img" aria-label="Making an electrode: glued powder, then spraying droplets, freeze-drying and baking"></canvas></div>
+	    <div class="step"><div class="tx"><p><strong>The usual way.</strong> Powder and glue are spread on carbon paper. The glue holds it together, but it also blocks holes. In our powder it cut the surface by almost half.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Spray.</strong> We started with a liquid that sets into a gel. A high voltage pulled it into a cone and broke it into fine droplets, which landed on the carbon paper.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Freeze-dry.</strong> The coating was frozen, and the ice was drawn off as vapor. Drying it this way helps keep the holes open.</p></div></div>
+	    <div class="step"><div class="tx"><p><strong>Bake.</strong> At 800 degrees Celsius, the gel turned into carbon right where it sat. No glue needed.</p></div></div>
+	  </section>
+	  <figure class="made grow"><p class="ct">Charge stored per volt when charged quickly, in farads per gram</p><div class="row"><b>Store-bought powder, glued</b><div class="track"><span class="bar" style="width:12.5%"></span><span class="val">10</span></div></div><div class="row"><b>Our gel powder, glued</b><div class="track"><span class="bar" style="width:37.5%"></span><span class="val">30</span></div></div><div class="row ours"><b>Our gel, sprayed</b><div class="track"><span class="bar" style="width:100%"></span><span class="val">80</span></div></div><figcaption>Approximate values at 100 millivolts per second in potassium chloride. Chavhan, Rohilla and Ganguly, 2018.</figcaption></figure>
+	  <p>The sprayed electrode also had less than half the internal resistance of the other two. Its holes seemed to be more even and less branched, so ions had a simpler path. In potassium hydroxide it held 160 farads per gram, and it still did after 2,000 cycles.</p>
+
+	  <h2>What we still need to learn</h2>
+	  <p>These were small lab electrodes, 1 to 2 centimeters across. The sprayed layers were also light, 4 milligrams or less, and light layers often look better per gram than thick ones do. The next test is whether a thicker coating works as well.</p>
+	  <p>We inferred the shape of the holes from electrical measurements and a model. We didn&rsquo;t see ions move through them.</p>
+
+	  <div class="papers"><h2>The papers</h2>
+	    <p><a href="https://doi.org/10.1007/s11581-017-2048-3" target="_blank" rel="noopener noreferrer">Charge transport in activated carbon electrodes: the behaviour of three electrolytes vis-&agrave;-vis their specific conductance</a><small>Pankaj Rohilla, Madhav P. Chavhan and Somenath Ganguly. <em>Ionics</em> <strong>23</strong>, 2037&ndash;2044 (2017)</small></p>
+	    <p><a href="https://doi.org/10.1007/s10008-018-3903-5" target="_blank" rel="noopener noreferrer">Charge transport in carbon electrodes made by electrospray of precursor sol and subsequent carbonization in situ</a><small>Madhav P. Chavhan, Pankaj Rohilla and Somenath Ganguly. <em>Journal of Solid State Electrochemistry</em> <strong>22</strong>, 2149&ndash;2157 (2018)</small></p></div>
+
+	  <section class="people-credits"><h2>People who made this work possible</h2>
+	    <ul>
+	      <li><span class="face"><img src="people/pankaj-rohilla.webp" width="288" height="288" loading="lazy" alt=""></span><b>Pankaj Rohilla</b><strong class="lead">Led the 2017 study</strong><small>Co-author, 2018 study</small></li>
+	      <li><span class="face"><img src="people/madhav-p-chavhan.webp" width="288" height="288" loading="lazy" alt=""></span><b>Madhav P. Chavhan</b><strong class="lead">Led the 2018 study</strong><small>Co-author, 2017 study</small></li>
+	      <li><span class="face"><img src="people/somenath-ganguly.webp" width="288" height="288" loading="lazy" alt=""></span><b>Somenath Ganguly</b><small>Co-author, both studies</small></li>
+	    </ul>
+	  </section>
+	</article></aside>
+  <script src="supercapacitors/story.js" defer></script>
+</body>
+</html>
