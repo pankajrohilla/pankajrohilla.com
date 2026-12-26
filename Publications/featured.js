@@ -1,19 +1,15 @@
-/* Featured strip on Publications.html: the logos drift past in their own colours. The one under the pointer stops and shows its story below.
+/* Featured strip on Publications.html: the logos drift past in their own colours. The one under the pointer stops; clicking or tapping it opens the article in a new window.
    A moving pointer breaks it into droplets; when the pointer rests, the droplets pull back together.
    The plain links in the HTML stay in place for keyboards, screen readers, reduced motion and no JavaScript.
    To remove the effect, delete this file and its <script> tag: the row of logos still works. To add a logo, add a link in the HTML. */
 (function () {
-  var root = document.querySelector('.featured-press-light'), row = root && root.querySelector('.press-logos'), cap = root && root.querySelector('.press-story');
-  if (!row || !cap) return;
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, links = [].slice.call(row.querySelectorAll('a')), hint = cap.innerHTML;
-  function tell(i) {
-    if (i < 0) return; var a = links[i], b = document.createElement('b'), l = document.createElement('a');
-    b.textContent = a.querySelector('img').alt; l.textContent = a.dataset.story; l.href = a.href; l.target = a.target; l.rel = a.rel; cap.textContent = ''; cap.appendChild(b); cap.appendChild(document.createElement('br')); cap.appendChild(l);
-  }
-  if (calm) { links.forEach(function (a, i) { a.addEventListener('pointerenter', function () { tell(i); }); a.addEventListener('focus', function () { tell(i); }); }); return; }
+  var root = document.querySelector('.featured-press-light'), row = root && root.querySelector('.press-logos');
+  if (!row) return;
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches, links = [].slice.call(row.querySelectorAll('a'));
+  if (calm) return;
 
   var SPEED = 40, REACH = 48, PUSH = 7200, SPARE = 240;          // drift in px/s, size of the hole the pointer makes, its force, room to leave and re-enter out of sight
-  var DP = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, T = 1, scroll = 0, speed = 1, hot = -1, mx = -999, my = -999, stir = 0, on = false, last = 0, cv, c, hit, logos;
+  var DP = Math.min(2, window.devicePixelRatio || 1), W = 0, H = 0, T = 1, scroll = -SPARE - 20, speed = 1, hot = -1, mx = -999, my = -999, stir = 0, on = false, last = 0, cv, c, hit, logos;
   function rnd(a, b) { return a + Math.random() * (b - a); }
 
   /* droplets of one logo: one for every half-pixel sample that is inked */
@@ -27,7 +23,7 @@
     var sum = logos.reduce(function (s, o) { return s + o.w; }, 0), gap = Math.max(W < 600 ? 56 : 76, (W + SPARE - sum) / logos.length), x = 0; logos.forEach(function (o) { o.x0 = x; x += o.w + gap; }); T = x;
   }
   function find(x, y) { for (var i = 0; i < logos.length; i++) if (Math.abs(x - logos[i].x - logos[i].w / 2) < logos[i].w / 2 + 16 && Math.abs(y - H / 2) < 38) return i; return -1; }
-  function choose(i) { if (i === hot) return; hot = i; tell(i); }
+  function choose(i) { hot = i; }
 
   function draw(dt) {
     var q = Math.exp(-dt * 6.5), m = H / 2; speed += ((hot >= 0 ? 0 : 1) - speed) * (1 - Math.exp(-dt * 7)); scroll += SPEED * speed * dt; stir *= Math.exp(-dt * 5);
@@ -60,7 +56,9 @@
     row.addEventListener('pointerdown', function (e) { move(e); if (e.pointerType !== 'mouse') stir = 1; });
     row.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { away(); choose(-1); } });
     ['pointerup', 'pointercancel'].forEach(function (n) { row.addEventListener(n, function (e) { if (e.pointerType !== 'mouse') setTimeout(away, 350); }); });
+    row.addEventListener('click', function (e) { if (e.target !== cv) return; var r = cv.getBoundingClientRect(), i = find(e.clientX - r.left, e.clientY - r.top); if (i >= 0) links[i].click(); });   // a tap lands on the canvas
     document.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse' && !root.contains(e.target)) choose(-1); });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) { away(); choose(-1); } });   // drifting again after a visit to an article
     links.forEach(function (a, i) {                                // keyboard: bring the focused logo to the middle and hold it
       a.addEventListener('focus', function () { if (!a.matches(':focus-visible')) return; choose(i); scroll = logos[i].x0 - (W - logos[i].w) / 2 - SPARE + 4; }); a.addEventListener('blur', function () { choose(-1); });
     });
