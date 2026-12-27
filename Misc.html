@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Pankaj Rohilla</title>
+  <title>Pankaj Rohilla | The Good Internet</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="fonts/fonts.css?v=2">
   <link rel="stylesheet" href="/nav.css?v=2">
@@ -167,6 +167,23 @@
       .writing-sidebar iframe { max-width: 100%; }
     }
     /* ---------- end Phone layout ---------- */
+    /* ---------- The Good Internet ---------- */
+    .gi { max-width: 860px; }
+    .gi header { display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; margin-bottom: 34px; }
+    .writing-sidebar.gi h2 { font-size: 34px; line-height: 1.2; margin: 0 0 10px; }
+    .gi header p { font-size: 14px; line-height: 1.6; color: #666; margin: 0; max-width: 460px; }
+    #surprise { flex: none; font: 13px 'Libre Baskerville', Baskerville, Georgia, serif; color: #800020; background: none; border: 1px solid #800020; border-radius: 6px; padding: 9px 16px; cursor: pointer; transition: background .2s, color .2s; }
+    #surprise:hover { background: #800020; color: #fff; }
+    .gi-list { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; gap: 34px 64px; }
+    .gi-list section { border-top: 1px solid #1c1c1c; padding-top: 12px; }
+    .gi-list section:first-child { grid-row: 1 / 4; }
+    .writing-sidebar.gi h3 { font-size: 13px; font-weight: normal; font-style: italic; color: #800020; margin: 0 0 14px; }
+    .writing-sidebar .gi-list a { display: block; margin-bottom: 15px; color: #1c1c1c; text-decoration: none; }
+    .gi-list b { font-size: 15.5px; font-weight: normal; padding-bottom: 2px; background: linear-gradient(#800020, #800020) 0 100%/0 1px no-repeat; transition: background-size .35s, color .2s; }
+    .gi-list span { display: block; font-size: 13px; line-height: 1.5; color: #777; margin-top: 3px; }
+    .gi-list a:hover b, .gi-list a:focus-visible b, .gi-list a.pick b { color: #800020; background-size: 100% 1px; }
+    @media (max-width: 700px) { .gi header { display: block; } #surprise { margin-top: 18px; } .writing-sidebar.gi h2 { font-size: 28px; } .gi-list { grid-template-columns: 1fr; grid-template-rows: none; gap: 26px; } .gi-list section:first-child { grid-row: auto; } }
+    /* ---------- end The Good Internet ---------- */
   </style>
 </head>
 <body>
@@ -186,55 +203,58 @@
      <a href="https://pankajrohilla.com/Research.html">Research</a>
      <a href="https://pankajrohilla.com/Publications.html">Publications</a>
      <a href="https://pankajrohilla.com/CV.html">CV</a>
-     <a href="https://pankajrohilla.com/Misc.html">Miscellaneous</a>
+     <a href="https://pankajrohilla.com/Misc.html">Misc.</a>
    </nav>
 
     <!-- Center: Bio text -->
-	<aside class="writing-sidebar">
+    <aside class="writing-sidebar gi">
+      <header>
+        <div>
+          <h2>The Good Internet</h2>
+          <p>A growing collection of things I find useful, fascinating, or simply worth sharing.</p>
+        </div>
+        <button type="button" id="surprise">Surprise me</button>
+      </header>
+      <!-- To add a link, copy one <a> line into the right section. -->
+      <div class="gi-list">
+        <section>
+          <h3>Writing and figures</h3>
+          <a href="https://www.americanscientist.org/blog/the-long-view/the-science-of-scientific-writing" target="_blank" rel="noopener noreferrer"><b>The Science of Scientific Writing</b><span>How readers read, and how to write for them.</span></a>
+          <a href="https://hemingwayapp.com/" target="_blank" rel="noopener noreferrer"><b>Hemingway</b><span>Marks sentences that are too long or hard to read.</span></a>
+          <a href="https://docs.google.com/document/u/0/d/1TXmbltzBPcApCcuJ9HLOIQgWPqKylrFRWRudrN-5vBE" target="_blank" rel="noopener noreferrer"><b>Raj Lab’s Illustrator Guide</b><span>Make clean paper figures in Adobe Illustrator.</span></a>
+          <a href="https://automeris.io/" target="_blank" rel="noopener noreferrer"><b>Automeris</b><span>Pull the numbers back out of a published graph.</span></a>
+          <a href="https://www.phylopic.org/" target="_blank" rel="noopener noreferrer"><b>PhyloPic</b><span>Free silhouettes of living things, for figures and talks.</span></a>
+        </section>
+        <section>
+          <h3>Biology</h3>
+          <a href="https://www2.mrc-lmb.cam.ac.uk/research/scientific-training/biophysics-lectures/" target="_blank" rel="noopener noreferrer"><b>Biophysics Lectures</b><span>Lectures from the MRC lab in Cambridge.</span></a>
+          <a href="https://explorebiology.org/bio-dictionary" target="_blank" rel="noopener noreferrer"><b>XBio Biodictionary</b><span>Biology terms, explained.</span></a>
+        </section>
+        <section>
+          <h3>Focus</h3>
+          <a href="https://pomofocus.io/" target="_blank" rel="noopener noreferrer"><b>Pomofocus</b><span>Work in short bursts with a break after each.</span></a>
+        </section>
+        <section>
+          <h3>Breaks</h3>
+          <a href="https://everynoise.com/" target="_blank" rel="noopener noreferrer"><b>Every Noise at Once</b><span>A map of music genres. Courtesy of Johnathan O’Neil, Ph.D.</span></a>
+          <a href="https://tv.garden/" target="_blank" rel="noopener noreferrer"><b>TV Garden</b><span>Spin a globe and watch live TV from almost anywhere.</span></a>
+        </section>
+      </div>
+    </aside>
+  </div>
 
-	<aside class="writing-sidebar">
-  <h3>A collection of useful links…</h3>
- 
-  
-  <h3>Work:</h3>
-  <ul>
-    <li><a href="https://docs.google.com/document/u/0/d/1TXmbltzBPcApCcuJ9HLOIQgWPqKylrFRWRudrN-5vBE">Raj Lab’s Illustrator Guide</a>  </li> 
-    <li><a href="https://pomofocus.io/">Pomodoro clock</a> </li> 
-    <li><a href="https://hemingwayapp.com/">Hemingway writing app</a> </li> 
-    <li><a href="https://automeris.io/">Extracting data from figures</a> </li> 
-    <li><a href="https://www2.mrc-lmb.cam.ac.uk/research/scientific-training/biophysics-lectures/">Biohysics Lectures </a> </li>
-    <li><a href="https://www.americanscientist.org/blog/the-long-view/the-science-of-scientific-writing">Science of Scientific Writing</a> </li>
-    <li><a href="https://www.phylopic.org/">Silhouette images of living beings!</a> </li>
-    <li><a href="https://explorebiology.org/bio-dictionary">XBio - Biodictionary</a> </li>
-
-	 
-	  
-	  
-
-
-  </ul>
-  
-  <br><br>
-  <h3>Music:</h3>
-  <ul>
-    <li><a href="https://everynoise.com/">Every Noise at once</a>  (Courtesy - Johnathan O’Neil, Ph.D.)</li> 
-  </ul>
-  
-
-<br><br>
-  <h3>Others:</h3>
-  <ul>
-    <li><a href="https://tv.garden/">Global TV!</a> </li> 
-  </ul>
-
-
-		
-
-		
- 
-   	</aside>
-
-</aside></div>
 <footer class="site-foot">&copy; 2026 Pankaj Rohilla. All rights reserved.</footer>
+<script>
+/* Surprise me: runs down the list, settles on one link and opens it. */
+(function () {
+  var b = document.getElementById('surprise'), A = [].slice.call(document.querySelectorAll('.gi-list a')), last = -1, busy = false;
+  function mark(n) { A.forEach(function (a, i) { a.classList.toggle('pick', i === n); }); }
+  b.addEventListener('click', function () {
+    if (busy) return; busy = true; var n; do { n = Math.floor(Math.random() * A.length); } while (n === last); last = n;
+    var k = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 7;
+    (function step() { mark((n + A.length * 2 - k) % A.length); if (k-- > 0) return setTimeout(step, 75); setTimeout(function () { var w = window.open(A[n].href, '_blank'); if (w) w.opener = null; busy = false; }, 200); })();
+  });
+})();
+</script>
 </body>
 </html>
