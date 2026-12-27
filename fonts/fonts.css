@@ -1,3 +1,21 @@
+/* Menu and project bar */
+@font-face {
+  font-family: 'Libre Franklin';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/libre-franklin-latin-ext-400-normal.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C0;
+}
+@font-face {
+  font-family: 'Libre Franklin';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/libre-franklin-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212;
+}
+
 /* Libre Baskerville, self-hosted (SIL Open Font License) */
 @font-face {
   font-family: 'Libre Baskerville';
@@ -67,11 +85,10 @@
 /* Text size for the whole site: Libre Baskerville runs large, so scale it down. Change this one number to adjust. */
 html { font-size: 87.5%; }
 
-/* Page width for the whole site: menu and text stay together and centered on any screen.
-   Text column is at most 900px; narrower windows shrink it, phones stack it.
-   To change the width, edit 1237px (menu + gaps + 900px of text). */
+/* Page width for the whole site: the text is centered on any screen.
+   Text column is at most 900px; narrower windows shrink it, phones stack it. */
 @media (min-width: 901px) {
-  .header-img-wrapper, .main-wrapper {
+  .main-wrapper {
     box-sizing: border-box;
     width: 100%;
     max-width: 1237px !important;
@@ -82,20 +99,15 @@ html { font-size: 87.5%; }
   .writing-sidebar iframe { max-width: 100%; }
 }
 
-/* Header, menu and headline: sizes and positions for the whole site.
-   The name's top, the menu's first line and the headline's first line are set here. */
+/* Name and headline: sizes for the whole site. The menu is in nav.css. */
 .header-img { width: 176px !important; height: 49px !important; margin: 0 !important; }
-.link-box a { font-size: 1.2rem !important; line-height: 36px !important; padding: 0 !important; }
 .content > h2, .writing-sidebar > h1 { font-size: 1.5rem !important; line-height: 28px !important; }
 .content > h2 { margin-top: 0 !important; margin-bottom: 1.5rem !important; }
 .content p, .writing-sidebar p { line-height: 1.83; }
 .writing-sidebar .theme h2 { font-size: 1.3rem !important; }
 @media (min-width: 901px) {
-  .header-img-wrapper { height: 49px; padding: 31px 48px 0 !important; justify-content: flex-start !important; text-align: left !important; }
-  .header-img { margin-left: -6px !important; }
   .main-wrapper { padding-top: 9.5px !important; }
-  .link-box { width: 200px !important; padding: 34px 1.4rem 2rem 1.25rem !important; }
   .content { margin-top: 0 !important; }
-  .writing-sidebar { position: relative; left: -12px; }   /* same left edge as the home page text */
-  .writing-sidebar .writing-sidebar { left: 0; padding: 0; }
+  .writing-sidebar { position: relative; }
+  .writing-sidebar .writing-sidebar { padding: 0; }
 }
