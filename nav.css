@@ -1,4 +1,5 @@
-/* Menu across the top of every page, name in the left corner.
+/* Name in the left corner. Wide screens: the menu starts as a list under the name, and its items glide into a row across the top
+   as soon as you scroll (nav.js), then back when you return to the top. Phones: always a row.
    Main pages: the menu row stays at the top while you scroll.
    Project and paper pages: the menu scrolls away, and a slim bar shows the name, the section and the title (built by nav.js). */
 html { scroll-padding-top: 68px; }
@@ -10,14 +11,21 @@ body .link-box a:hover, body .link-box a[aria-current] { color: #800020; }
 body .link-box.stuck { box-shadow: 0 1px 6px rgba(0, 0, 0, .18); }
 body .main-wrapper { justify-content: center; }
 @media (min-width: 901px) {
-  /* name and menu on one line */
-  body .header-img-wrapper { position: relative; z-index: 21; height: 49px; pointer-events: none; }
+  body .header-img-wrapper { position: relative; z-index: 21; height: 49px; margin-bottom: 44px; pointer-events: none; }
   body .header-img-wrapper a { pointer-events: auto; }
-  body .link-box { margin-top: -47px; margin-bottom: 3.2rem; }
+  /* the list at the start: first item level with the headline */
+  body .link-box, body.story .link-box { position: absolute; top: 117px; left: 28px; width: auto; margin: 0; padding: 0; flex-direction: column; align-items: flex-start; gap: 0; background: none; }
+  body .link-box a { padding: 8px 0; }
+  /* the row once you scroll */
+  body .link-box.stuck, body.story .link-box.stuck { position: fixed; top: 0; left: 0; width: 100%; padding: 0 1rem; flex-direction: row; justify-content: center; gap: 46px; box-shadow: none; }
+  body .link-box.stuck a { padding: 13px 0; }
+  .link-box::before { content: ''; position: fixed; z-index: -1; top: 0; left: 0; right: 0; height: 46px; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .18); opacity: 0; pointer-events: none; transition: opacity .4s; }
+  .link-box.stuck::before { opacity: 1; }
   body .main-wrapper > .writing-sidebar { flex: 0 1 900px; }
   body .writing-sidebar > .article, body .writing-sidebar > .cv, body .writing-sidebar.gi { margin-left: auto; margin-right: auto; }
 }
-body.story .link-box { position: static; }
+/* leave room for the list beside the text */
+@media (min-width: 901px) and (max-width: 1239px) { body .main-wrapper { justify-content: flex-start; padding-left: 150px !important; } }
 
 .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; box-sizing: border-box; height: 48px; padding: 0 22px; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 24px; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .18); font-family: 'Libre Franklin', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 15px; transform: translateY(-120%); visibility: hidden; transition: transform .25s, visibility .25s; }
 .topbar.show { transform: none; visibility: visible; }
@@ -33,6 +41,7 @@ body.story .link-box { position: static; }
 /* Pinned pictures on project pages sit just under the bar */
 body.story .stick { top: 48px; }
 @media (max-width: 900px) {
+  body.story .link-box { position: static; }
   body .link-box { gap: clamp(12px, 4.4vw, 40px); margin-bottom: 1.4rem; }
   body .main-wrapper > .content { padding-top: 1rem; }
   body .link-box a { font-size: 15px; padding: 12px 0; }
