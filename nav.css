@@ -29,7 +29,7 @@ body .main-wrapper { justify-content: center; }
 /* leave room for the list beside the text */
 @media (min-width: 901px) and (max-width: 1239px) { body .main-wrapper { justify-content: flex-start; padding-left: 150px !important; } }
 
-.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; box-sizing: border-box; height: 48px; padding: 0 22px; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 24px; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .18); font-family: 'Libre Franklin', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 15px; transform: translateY(-120%); visibility: hidden; transition: transform .25s, visibility .25s; }
+.topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; box-sizing: border-box; height: 48px; padding: 0 150px; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 24px; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .18); font-family: 'Libre Franklin', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 15px; transform: translateY(-120%); visibility: hidden; transition: transform .25s, visibility .25s; }
 .topbar.show { transform: none; visibility: visible; }
 .topbar a { color: #000; text-decoration: none; }
 .topbar p { grid-column: 2; grid-row: 1; }
@@ -37,6 +37,17 @@ body .main-wrapper { justify-content: center; }
 .topbar p a { flex: none; font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: .8px; text-transform: uppercase; }
 .topbar p a:hover { color: #800020; }
 .topbar p span { min-width: 0; margin-left: 12px; padding-left: 12px; border-left: 1px solid #c8c8c8; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Share and LinkedIn, top right, once you scroll */
+.quick { position: fixed; top: 7px; right: 22px; z-index: 32; display: flex; gap: 10px; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+html.moved .quick { opacity: 1; visibility: visible; }
+.quick a, .quick button { box-sizing: border-box; width: 33px; height: 33px; margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid #d5d5d5; border-radius: 50%; background: #fff; color: #000; cursor: pointer; }
+@media (hover: hover) { .quick:hover a, .quick:hover button { border-color: #800020; color: #800020; } }   /* pointing at either one turns both burgundy */
+.quick svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.quick a { border-radius: 8px; }   /* LinkedIn: empty rounded square, solid "in" */
+.quick a svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+.quick span { position: absolute; top: 42px; right: 0; padding: 7px 11px; border-radius: 4px; background: #222; color: #fff; font: 400 13px/1.2 'Libre Franklin', Helvetica, Arial, sans-serif; white-space: nowrap; opacity: 0; transition: opacity .2s; pointer-events: none; }
+.quick span.on { opacity: 1; }
 
 /* Pinned pictures on project pages sit just under the bar */
 body.story .stick { top: 48px; }
@@ -52,6 +63,7 @@ body.story .stick { top: 48px; }
   body .header-img { width: 130px !important; height: 36px !important; }
   body .link-box { top: 46px; }
   .topbar { top: 46px; }
+  .quick { top: 7px; right: 14px; }
   body .prog.bar { top: 90px; z-index: 19; }
   body .prog.bar:not(.show) { transform: translateY(-150px); visibility: hidden; }
   body.story .prog.bar { top: 94px; }
@@ -60,7 +72,7 @@ body.story .stick { top: 48px; }
   body.story.with-bar .step .tx { top: calc(var(--sh, 300px) + 156px); }
 }
 @media (prefers-reduced-motion: reduce) { .topbar, body .header-img-wrapper { transition: none; } }
-@media print { .topbar, .link-box { display: none !important; } body .header-img-wrapper { position: static; transform: none; } body .main-wrapper { margin-top: 0; } }
+@media print { .quick, .topbar, .link-box { display: none !important; } body .header-img-wrapper { position: static; transform: none; } body .main-wrapper { margin-top: 0; } }
 
 /* Copyright line at the end of every page */
 .site-foot { clear: both; text-align: center; padding: 2rem; font-family: 'Libre Baskerville', Baskerville, Georgia, serif; font-size: 0.9rem; line-height: 1.5; color: #555; }
