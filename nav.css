@@ -1,7 +1,7 @@
-/* Name in the left corner. Wide screens: the menu starts as a list under the name, and its items glide into a row across the top
+/* The name stays in the left corner of every page, however far you scroll. Wide screens: the menu starts as a list under the name, and its items glide into a row across the top
    as soon as you scroll (nav.js), then back when you return to the top. Phones: always a row.
    Main pages: the menu row stays at the top while you scroll.
-   Project and paper pages: the menu scrolls away, and a slim bar shows the name, the section and the title (built by nav.js). */
+   Project and paper pages: the menu scrolls away, and a slim bar shows the section and the title beside the name (built by nav.js). */
 html { scroll-padding-top: 68px; }
 body .header-img-wrapper { display: flex; justify-content: flex-start; padding: 18px 22px 0; }
 body .header-img { margin: 0; }
@@ -11,7 +11,9 @@ body .link-box a:hover, body .link-box a[aria-current] { color: #800020; }
 body .link-box.stuck { box-shadow: 0 1px 6px rgba(0, 0, 0, .18); }
 body .main-wrapper { justify-content: center; }
 @media (min-width: 901px) {
-  body .header-img-wrapper { position: relative; z-index: 21; height: 49px; margin-bottom: 44px; pointer-events: none; }
+  body .header-img-wrapper { position: fixed; top: 0; left: 0; z-index: 31; pointer-events: none; transform-origin: 22px 18px; transition: transform .45s cubic-bezier(.4, 0, .2, 1); }
+  html.up .header-img-wrapper { transform: translateY(-12px) scale(.7); }   /* a little smaller, to fit the bar */
+  body .main-wrapper { margin-top: 111px; }
   body .header-img-wrapper a { pointer-events: auto; }
   /* the list at the start: first item level with the headline */
   body .link-box, body.story .link-box { position: absolute; top: 117px; left: 28px; width: auto; margin: 0; padding: 0; flex-direction: column; align-items: flex-start; gap: 0; background: none; }
@@ -30,9 +32,7 @@ body .main-wrapper { justify-content: center; }
 .topbar { position: fixed; top: 0; left: 0; right: 0; z-index: 30; box-sizing: border-box; height: 48px; padding: 0 22px; display: grid; grid-template-columns: 1fr minmax(0, auto) 1fr; align-items: center; gap: 24px; background: #fff; box-shadow: 0 1px 6px rgba(0, 0, 0, .18); font-family: 'Libre Franklin', Helvetica, Arial, sans-serif; font-weight: 400; font-size: 15px; transform: translateY(-120%); visibility: hidden; transition: transform .25s, visibility .25s; }
 .topbar.show { transform: none; visibility: visible; }
 .topbar a { color: #000; text-decoration: none; }
-.topbar .nm { grid-column: 1; grid-row: 1; justify-self: start; }
 .topbar p { grid-column: 2; grid-row: 1; }
-.topbar .nm img { display: block; width: 123px; height: 34px; }
 .topbar p { margin: 0; display: flex; align-items: center; min-width: 0; line-height: 1.4; }
 .topbar p a { flex: none; font-family: inherit; font-size: 13px; font-weight: 400; letter-spacing: .8px; text-transform: uppercase; }
 .topbar p a:hover { color: #800020; }
@@ -45,18 +45,22 @@ body.story .stick { top: 48px; }
   body .link-box { gap: clamp(12px, 4.4vw, 40px); margin-bottom: 1.4rem; }
   body .main-wrapper > .content { padding-top: 1rem; }
   body .link-box a { font-size: 15px; padding: 12px 0; }
-  .topbar { display: flex; gap: 14px; padding: 0 14px; }
+  .topbar { transform: translateY(-220%); display: flex; gap: 14px; padding: 0 14px; }
   .topbar p { flex: 1; }
-  body .header-img-wrapper { padding: 14px 14px 0; }
-  body .prog.bar { top: 44px; z-index: 19; }
-  body .prog.bar:not(.show) { transform: translateY(-100px); visibility: hidden; }
-  body.story .prog.bar { top: 48px; }
-  body.story.with-bar .stick { top: 70px; }
-  body.story.with-bar .step .tx { top: calc(var(--sh, 300px) + 110px); }
+  html { scroll-padding-top: 122px; }
+  body .header-img-wrapper { position: sticky; top: 0; z-index: 31; box-sizing: border-box; height: 46px; padding: 7px 14px 0; background: #fff; }
+  body .header-img { width: 130px !important; height: 36px !important; }
+  body .link-box { top: 46px; }
+  .topbar { top: 46px; }
+  body .prog.bar { top: 90px; z-index: 19; }
+  body .prog.bar:not(.show) { transform: translateY(-150px); visibility: hidden; }
+  body.story .prog.bar { top: 94px; }
+  body.story .stick { top: 94px; }
+  body.story.with-bar .stick { top: 116px; }
+  body.story.with-bar .step .tx { top: calc(var(--sh, 300px) + 156px); }
 }
-@media (max-width: 600px) { .topbar .nm { display: none; } }
-@media (prefers-reduced-motion: reduce) { .topbar { transition: none; } }
-@media print { .topbar, .link-box { display: none !important; } }
+@media (prefers-reduced-motion: reduce) { .topbar, body .header-img-wrapper { transition: none; } }
+@media print { .topbar, .link-box { display: none !important; } body .header-img-wrapper { position: static; transform: none; } body .main-wrapper { margin-top: 0; } }
 
 /* Copyright line at the end of every page */
 .site-foot { clear: both; text-align: center; padding: 2rem; font-family: 'Libre Baskerville', Baskerville, Georgia, serif; font-size: 0.9rem; line-height: 1.5; color: #555; }
