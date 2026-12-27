@@ -1,4 +1,4 @@
-/* CV page: small cards that open when you point at (or tap) a dotted word: paper pictures, co-author faces, places, plain-word notes.
+/* CV page: small cards that open when you point at (or tap) a word: paper pictures, co-author faces, places, plain-word notes.
    Also shows Google Scholar counts from scholar.json, which is refreshed every week. To remove, delete this file, its script tag and the CV hover block in CV.html. */
 (function () {
   'use strict';
