@@ -76,3 +76,6 @@ body.story .stick { top: 48px; }
 
 /* Copyright line at the end of every page */
 .site-foot { clear: both; text-align: center; padding: 2rem; font-family: 'Libre Baskerville', Baskerville, Georgia, serif; font-size: 0.9rem; line-height: 1.5; color: #555; }
+
+/* Keyboard users can see where they are */
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 2px solid #800020; outline-offset: 3px; }

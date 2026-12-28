@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Pankaj Rohilla</title>
+  <title>Pankaj Rohilla | Drug delivery and fluid mechanics, Georgia Tech</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
   <link rel="stylesheet" href="fonts/fonts.css?v=3">
-  <link rel="stylesheet" href="/nav.css?v=7">
+  <link rel="stylesheet" href="/nav.css?v=8">
 
 	<!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-2NKPF79E0W"></script>
@@ -178,6 +178,17 @@
     @media (max-width: 900px) {
       .bio-image { box-sizing: border-box; padding: 2rem 0; }
     }
+
+    /* Name line and featured research */
+    .content > .me { margin: 0 0 1.1rem; font-size: 1.05rem; line-height: 1.5; font-weight: 700; color: #800020; } .me span { display: block; font-weight: 400; font-size: .95rem; color: #555; }
+    .feat { position: relative; box-sizing: border-box; width: 100%; max-width: 928px; margin: 1.5rem auto 1rem; } .feat h2 { margin: 0 0 1.1rem; padding-top: 1.4rem; border-top: 1px solid #ddd; font-size: 1.3rem; }
+    .fgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .fcard { display: block; color: #000; text-decoration: none; } .fcard video { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #f3ead9; }
+    .fcard b { display: block; margin: .8rem 0 .3rem; font-size: 1.05rem; line-height: 1.4; } .fcard span { font-size: .93rem; line-height: 1.6; color: #444; } .fcard:hover b { color: #800020; }
+    .fplay { position: absolute; right: 0; top: 1.3rem; padding: 4px 12px; border: 1px solid #ccc; border-radius: 14px; background: #fff; color: #444; font: 400 12.5px 'Libre Franklin', Helvetica, Arial, sans-serif; cursor: pointer; }
+    .fmore { margin: 1.2rem 0 0; } .fmore a { color: #800020; text-decoration: none; } .fmore a:hover { text-decoration: underline; }
+    @media (min-width: 901px) and (max-width: 1239px) { .feat { width: auto; margin-left: 150px; margin-right: 32px; } }
+    @media (max-width: 900px) { .fplay { right: 2rem; } .feat { padding: 0 2rem; } .fgrid { grid-template-columns: 1fr; gap: 30px; } }
   </style>
 </head>
 <body>
@@ -203,6 +214,7 @@
 
     <!-- Center: Bio text -->
     <main class="content">
+     <h1 class="me">Pankaj Rohilla, Ph.D.<span>Research Scientist, Georgia Institute of Technology</span></h1>
      <h2>Developing tools for drug delivery/diagnostics &amp; deciphering the physics of living systems.</h2>
 		
       <p>Pankaj develops low-cost technologies for drug delivery and diagnostics with <a href="https://drugdelivery.chbe.gatech.edu/" target="_blank" rel="noopener noreferrer">Mark Prausnitz</a> at the Georgia Institute of Technology, where he has also studied the physics of living systems with <a href="https://bhamla.com/people" target="_blank" rel="noopener noreferrer">Saad Bhamla</a>. He earned his Ph.D. in Chemical Engineering from Texas Tech University under the guidance of <a href="https://www.depts.ttu.edu/che/faculty/jeremy_marston/index.php" target="_blank" rel="noopener noreferrer">Jeremy Marston</a>.</p>
@@ -216,12 +228,12 @@
 
     <!-- Right: Image -->
 	<div class="bio-image">
-	  <img src="IMG_0964-Enhanced-NR.jpg" alt="Pankaj Rohilla" /> <br> 
+	  <img src="/Images/pankaj_rohilla.webp" width="720" height="722" alt="Portrait of Pankaj Rohilla" /> <br> 
 	  <div class="social-icons">
-		<a href="https://www.linkedin.com/in/pankajrohilla/" target="_blank" rel="noopener noreferrer">
+		<a href="https://www.linkedin.com/in/pankajrohilla/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
 	      <i class="fab fa-linkedin-in"></i>
 	    </a>
-	    <a href="https://scholar.google.com/citations?user=rTeuJmkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
+	    <a href="https://scholar.google.com/citations?user=rTeuJmkAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">
 	      <i class="fas fa-graduation-cap"></i>
 	    </a>
 		<a href="mailto:pankajrohilla@gatech.edu" title="Email" aria-label="Email Pankaj Rohilla">
@@ -232,6 +244,17 @@
 	</div>
 	
 	</div>
+  <!-- Featured research: three project films. To swap one, change its link, film (Images/featured) and text. -->
+  <section class="feat" aria-labelledby="feat-h">
+    <h2 id="feat-h">Featured research</h2><button type="button" class="fplay" hidden>Pause</button>
+    <div class="fgrid">
+    <a class="fcard" href="/Projects/ePatch.html"><video src="/Images/featured/epatch.mp4" poster="/Images/featured/epatch.webp" width="640" height="426" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Low-cost electroporators</b><span>A handheld device, inspired by a barbecue lighter, that helps mRNA and DNA get into skin cells.</span></a>
+    <a class="fcard" href="/Projects/Manu.html"><video src="/Images/featured/manu.mp4" poster="/Images/featured/manu.webp" width="640" height="426" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>How to make the biggest splash</b><span>The physics behind Manu, the Māori art of splash jumping.</span></a>
+    <a class="fcard" href="/Projects/Flamingoes.html"><video src="/Images/featured/flamingo.mp4" poster="/Images/featured/flamingo.webp" width="640" height="426" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Flamingos make their own tornadoes</b><span>How a feeding flamingo spins the water to trap its prey.</span></a>
+    </div>
+    <p class="fmore"><a href="/Research.html">All research <span aria-hidden="true">&rarr;</span></a></p>
+  </section>
+
     
 
   <footer>
@@ -239,5 +262,6 @@
   </footer>
 
 <script defer src="/nav.js?v=4"></script>
+<script defer src="/featured_home.js?v=1"></script>
 </body>
 </html>
