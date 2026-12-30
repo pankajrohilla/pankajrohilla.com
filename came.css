@@ -1,0 +1,24 @@
+/* "I came for" on the home page: three ink drawings and a globe that fill with color when picked. See came.js and globe.js. Light and dark are both written here, so theme.js leaves this file alone (data-theme on its link).
+   Sizes to tune: heading = .came h2 (1.5rem, like the other section headings), pictures = .came .two (max-width), page names = .came b (13px, menu font). */
+.came { --red: #800020; --ink: #000; --on: #fff; --pap: #fff; --line: #3b4650; text-align: center; }
+html.dark .came { --red: rgb(232, 143, 160); --ink: #ebe8e3; --on: #14171b; --pap: #14171b; --line: #c9ced3; }
+.hs.came { margin-top: 3.2rem; margin-bottom: 3.4rem; } .came, .came * { box-sizing: border-box; } .came .defs { position: absolute; }
+.hs.came h2 { margin: 0 0 1.2rem; padding: 0; border: 0; font-size: 1.5rem; font-weight: 400; font-style: italic; line-height: 1.4; color: var(--ink); }
+.came .say { display: inline-grid; vertical-align: baseline; text-align: left; font-style: normal; }
+.came .say > span { grid-area: 1/1; position: relative; justify-self: start; padding: 1px 14px; opacity: 0; transition: opacity .25s; } .came .say > .on { opacity: 1; }
+.came .say svg { position: absolute; inset: -3px 0 -5px; width: 100%; height: calc(100% + 8px); overflow: visible; pointer-events: none; }
+.came .say path { fill: none; stroke: var(--red); stroke-width: 1.4; stroke-linecap: round; }
+.came .wall { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; max-width: 820px; margin: 0 auto; }
+.came .it { display: block; min-width: 0; color: var(--red); }
+.came .two { position: relative; display: block; max-width: 160px; margin: 0 auto 16px; color: var(--line); }
+.came .two svg { display: block; width: 100%; height: auto; overflow: visible; }
+.came .two .co { position: absolute; inset: 0; opacity: 0; clip-path: circle(0 at 50% 95%); transition: clip-path .9s cubic-bezier(.3, .6, .3, 1), opacity .3s; } .came .on .co { opacity: 1; clip-path: circle(125% at 50% 95%); }
+.came .globe canvas { display: block; width: 100%; aspect-ratio: 240/236; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; } .came .globe canvas:active { cursor: grabbing; }
+.came .hint { position: absolute; right: -14px; top: 0; font: 23px/1 'Reenie Beanie', cursive; color: var(--red); transform: rotate(9deg); pointer-events: none; transition: opacity .4s; } .came .used .hint { opacity: 0; }
+.hs.came b { display: inline-block; padding: 5px 13px; border: 1px solid var(--red); border-radius: 9px; font: 400 13px/1.4 'Libre Franklin', Helvetica, Arial, sans-serif; color: var(--red); white-space: nowrap; transition: background .3s, color .3s; }
+.hs.came .on b { background: var(--red); color: var(--on); }
+.came a:focus-visible, .came canvas:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 12px; }
+@media (max-width: 719px) { .hs.came { padding: 0 1.2rem; } .came .wall { grid-template-columns: 1fr 1fr; max-width: 420px; gap: 30px 16px; } .hs.came b { padding: 6px 10px; } .came .two { margin-bottom: 12px; } .came .hint { right: 0; top: -13px; } }
+@media (max-width: 350px) { .hs.came b { padding: 6px 7px; font-size: 12.5px; } }
+@media (prefers-reduced-motion: no-preference) { .came .say path { stroke-dasharray: 1; stroke-dashoffset: 1; } .came .say .on path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s .1s ease-out; } }
+@media (prefers-reduced-motion: reduce) { .came * { transition: none !important; } }
