@@ -27,7 +27,7 @@
     '.stage:active{cursor:grabbing}.stage.over{cursor:pointer}.stage.drag{cursor:grabbing}' +
     'canvas{display:block;width:100%;aspect-ratio:1}' +
     '.note{position:absolute;right:0;top:0;font:23px/.85 "Reenie Beanie",cursive;color:var(--red);transform:rotate(8deg);transition:opacity .35s;pointer-events:none}' +
-    ':host([href]) .note{top:auto;bottom:-3px;right:-16px;font-size:21px;transform:rotate(-6deg)}' + // small, inside a row: the note sits beside the stand, clear of what is above
+    ':host([href]) .note{top:-5px;right:-58px;transform:rotate(9deg)}@media(max-width:719px){:host([href]) .note{top:-14px}}' + // small, inside a row: top right like the other notes, just past the objects' reach
     '.name{opacity:0}.used .hint,.over .hint{opacity:0}.over .name{opacity:1}' +
     '::slotted(a){display:inline-block!important;margin-top:12px!important;padding:5px 13px!important;border:1px solid var(--red)!important;border-radius:9px!important;font:400 13px/1.4 "Libre Franklin",Helvetica,Arial,sans-serif!important;color:var(--red)!important;background:transparent!important;text-decoration:none!important;white-space:nowrap;transition:background .3s,color .3s}' +
     '::slotted(a:hover),::slotted(a:focus-visible){background:var(--red)!important;color:var(--on)!important}' +
