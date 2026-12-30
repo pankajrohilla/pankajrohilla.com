@@ -200,13 +200,25 @@
 .sel img{width:100%;aspect-ratio:3/2;height:auto;margin-bottom:.8rem}.sel .t:first-child img{aspect-ratio:2.4/1}
 .sel b{font-size:1.08rem;margin-bottom:.25rem}
 .hs h3{margin:2.4rem 0 .4rem;font-size:1.1rem}
-.rw{display:flex;gap:1.1rem;align-items:center;padding:.7rem 0;border-bottom:1px solid #eee;color:#000!important}
 .rw img{width:72px;height:54px;flex:none}.rw b{flex:1;font-weight:400}.rw em{color:#666;font-size:.88rem;text-align:right}.rw:hover b{color:#800020}
 .hs .ab p{max-width:680px}.hs .ab a{font-style:italic}
 .btn{display:inline-block;padding:.6rem 1.2rem;border:1px solid #800020;border-radius:4px;margin:0 .7rem .7rem 0}.hs .btn.f{background:#800020;color:#fff}.hs .btn.f i{color:#fff}.btn i{margin-right:.55rem}
-@media(max-width:900px){.sel{display:block}.sel .t{display:block;margin-bottom:1.8rem}.sel .t:first-child img{aspect-ratio:3/2}.rw{flex-wrap:nowrap}.rw em{display:none}}
+@media(max-width:900px){.sel{display:block}.sel .t{display:block;margin-bottom:1.8rem}.sel .t:first-child img{aspect-ratio:3/2}}
 .cf{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:1.4rem}.cf .t{text-align:center}.cf video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-sizing:border-box;border:1px solid #d9d4d0;margin-bottom:1rem}.cf b{margin-bottom:.3rem}.cf .t span{font-size:.88rem}@media(max-width:900px){.cf{grid-template-columns:1fr 1fr;gap:28px 20px}}
 .hs.feat{position:relative}.fplay{position:absolute;right:0;top:1.9rem;padding:4px 12px;border:1px solid #ccc;border-radius:14px;background:#fff;color:#444;font:400 12.5px 'Libre Franklin',Helvetica,Arial,sans-serif;cursor:pointer}@media(max-width:900px){.fplay{right:2rem}}
+/* Home: menu that follows the sections, links to the other pages, contact form */
+html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+#about,#research,#contact{scroll-margin-top:0}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:1.1rem}.pg .t{padding:1rem 1.2rem 1.1rem;border:1px solid #ddd;border-radius:6px;transition:border-color .2s}.pg .t:hover{border-color:#800020}.pg b i{font-style:normal;color:#800020;margin-left:.2rem}
+.cform{display:grid;gap:1.1rem;max-width:560px;padding:1.5rem 4px .4rem}.cform label{font-size:.93rem;font-weight:700}.cform .hp{position:absolute;left:-9999px}
+.cform input,.cform textarea{display:block;box-sizing:border-box;width:100%;margin-top:.4rem;padding:.65rem .8rem;border:1px solid #8a817b;border-radius:5px;background:#fff;color:#000;font:400 1rem/1.5 'Libre Baskerville',Baskerville,Georgia,serif}.cform textarea{resize:vertical;min-height:8.5rem}
+.cform input:focus,.cform textarea:focus{outline:2px solid #800020;outline-offset:1px;border-color:#800020}
+.cform .btn{font:400 1rem 'Libre Baskerville',Baskerville,Georgia,serif;cursor:pointer;margin:0}.cform .btn:disabled{opacity:.6;cursor:default}.cform .send{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}.cform .send p{flex:1 1 260px;margin:0;font-size:.93rem;color:#444}
+.hs .mail{margin:0 0 1.3rem;font-size:1.1rem}.mail i{margin-right:.65rem}
+.ways .btn{font:400 1rem 'Libre Baskerville',Baskerville,Georgia,serif;line-height:1.5;cursor:pointer;box-sizing:border-box;margin-bottom:.4rem}
+.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s ease,visibility .45s}.fold>div{overflow:hidden;min-height:0}.fold.shut{grid-template-rows:0fr;visibility:hidden}@media(prefers-reduced-motion:reduce){.fold{transition:none}}
+@media(max-width:900px){body .link-box.home{gap:clamp(7px,2.7vw,36px);padding:0 .5rem}body .link-box.home a{font-size:clamp(12px,3.6vw,15px)}}
+@media(max-width:600px){.pg{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="/theme.css?v=1">
   <script src="/theme.js?v=1"></script>
@@ -221,21 +233,31 @@
  </div>
  
 
-  <nav class="link-box">
-     <a href="https://pankajrohilla.com/About.html">About</a>
-     <a href="https://pankajrohilla.com/Research.html">Research</a>
+  <nav class="link-box home" aria-label="Main">
+     <a href="#about">About</a>
+     <a href="#research">Research</a>
+     <a href="#contact">Contact me</a>
      <a href="https://pankajrohilla.com/Publications.html">Publications</a>
      <a href="https://pankajrohilla.com/CV.html">CV</a>
      <a href="https://pankajrohilla.com/Misc.html">Misc.</a>
    </nav>
 
  <!-- ✅ Main 3-column layout below the logo -->
- <div class="main-wrapper">
+ <div class="main-wrapper" id="about">
 
     <!-- Center: Bio text -->
     <main class="content">
      <h1 class="me">Pankaj Rohilla, Ph.D.<span>Research Scientist, Georgia Institute of Technology</span></h1>
-     <h2>Developing tools for drug delivery/diagnostics &amp; deciphering the physics of living systems.</h2><p>From hair-thin microjets and fluidic tattooing to a barbecue lighter–inspired electroporator, his research combines fluid mechanics, creativity, and engineering to develop new approaches for drug delivery across the skin. Driven by curiosity, he also explores how living organisms interact with fluids, both at and beneath the water surface.</p></main>
+     <h2>Developing tools for drug delivery/diagnostics &amp; deciphering the physics of living systems.</h2>
+
+      <p>Pankaj develops low-cost technologies for drug delivery and diagnostics with <a href="https://drugdelivery.chbe.gatech.edu/" target="_blank" rel="noopener noreferrer">Mark Prausnitz</a> at the Georgia Institute of Technology, where he has also studied the physics of living systems with <a href="https://bhamla.com/people" target="_blank" rel="noopener noreferrer">Saad Bhamla</a>. He earned his Ph.D. in Chemical Engineering from Texas Tech University under the guidance of <a href="https://www.depts.ttu.edu/che/faculty/jeremy_marston/index.php" target="_blank" rel="noopener noreferrer">Jeremy Marston</a>.</p>
+
+      <p>From hair-thin microjets and fluidic tattooing to a barbecue lighter–inspired electroporator, his research combines fluid mechanics, creativity, and engineering to develop new approaches for drug delivery across the skin. Driven by curiosity, he also explores how living organisms interact with fluids, both at and beneath the water surface.</p>
+
+      <p>He has published 18 peer-reviewed research articles and 2 preprints spanning drug delivery, fluid dynamics, and biophysics, with publications in journals including <em>PNAS</em>, <em>International Journal of Pharmaceutics</em>, <em>Langmuir</em>, and <em>Journal of Drug Delivery Science and Technology</em>. His research has been featured in <a href="https://www.wsj.com/science/physics/big-splash-water-jump-3279a015" target="_blank" rel="noopener noreferrer">The Wall Street Journal</a>, <a href="https://www.newscientist.com/article/2461030-how-to-make-the-biggest-splash-in-a-pool-according-to-science/" target="_blank" rel="noopener noreferrer">New Scientist</a>, <a href="https://theconversation.com/manu-jumping-the-physics-behind-making-humongous-splashes-in-the-pool-255837" target="_blank" rel="noopener noreferrer">The Conversation</a>, and <a href="https://www.sciencenews.org/article/biggest-splash-pool-manu-science" target="_blank" rel="noopener noreferrer">Science News</a>, and recognized with honors including the Eckert Postdoctoral Fellowship and the Horn Distinguished Professors Graduate Achievement Award.</p>
+
+      <p>Born and raised in Yamunanagar, India, Pankaj currently lives in Atlanta, Georgia.</p>
+    </main>
 
     <!-- Right: Image -->
 	<div class="bio-image">
@@ -258,12 +280,34 @@
 
     
 
-  <section class="hs feat" id="research"><h2>Featured research</h2><button type="button" class="fplay" hidden>Pause</button><div class="cf"><a class="t" href="/Projects/ePatch.html"><video src="/Images/featured/round/epo.mp4" poster="/Images/featured/round/epo.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Electroporation</b><span>Handheld, low-cost devices that help mRNA and DNA get into skin cells.</span></a><a class="t" href="/Projects/Manu.html"><video src="/Images/featured/round/manu.mp4" poster="/Images/featured/round/manu.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Manu splash</b><span>How a V-shaped jump makes the biggest splash.</span></a><a class="t" href="/Projects/NFJI.html"><video src="/Images/featured/round/jet.mp4" poster="/Images/featured/round/jet.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Jet injections</b><span>A hair-thin liquid jet carries a drug into the skin without a needle.</span></a><a class="t" href="/Research.html"><video src="/Images/featured/round/patch.mp4" poster="/Images/featured/round/patch.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Microneedle patches</b><span>Tiny needles dissolve in the skin and leave the vaccine behind.</span></a></div><p class="in" style="margin:1.2rem 0 0;font-size:.85rem">Illustrations, not to scale.</p><h3>More research</h3><a class="rw" href="/Projects/Flamingoes.html"><img src="/Images/featured/flamingo.webp" style="object-position:30% 50%" alt=""><b>Water bending in flamingos</b><em>Living systems</em></a><a class="rw" href="/Projects/eyedrop.html"><img src="/Projects/eyedrop.webp" style="object-position:50% 50%" alt=""><b>Fluid mechanics of eye drops</b><em>Drug delivery</em></a><a class="rw" href="/Projects/tattooing.html"><img src="/Projects/tattooing.webp" style="object-position:50% 50%" alt=""><b>Tattooing drugs</b><em>Drug delivery</em></a><a class="rw" href="/Projects/fluid_ejections.html"><img src="/Projects/Living_systems_scene.webp" style="object-position:95% 50%" alt=""><b>Fluid ejections in nature</b><em>Living systems</em></a><p class="more"><a href="/Research.html">All research &rarr;</a></p></section><section class="hs" id="about-me"><h2>About me</h2><div class="ab"><p>Pankaj develops low-cost technologies for drug delivery and diagnostics with <a href="https://drugdelivery.chbe.gatech.edu/" target="_blank" rel="noopener noreferrer">Mark Prausnitz</a> at the Georgia Institute of Technology, where he has also studied the physics of living systems with <a href="https://bhamla.com/people" target="_blank" rel="noopener noreferrer">Saad Bhamla</a>. He earned his Ph.D. in Chemical Engineering from Texas Tech University under the guidance of <a href="https://www.depts.ttu.edu/che/faculty/jeremy_marston/index.php" target="_blank" rel="noopener noreferrer">Jeremy Marston</a>.</p><p>He has published 18 peer-reviewed research articles and 2 preprints spanning drug delivery, fluid dynamics, and biophysics, with publications in journals including <em>PNAS</em>, <em>International Journal of Pharmaceutics</em>, <em>Langmuir</em>, and <em>Journal of Drug Delivery Science and Technology</em>. His research has been featured in <a href="https://www.wsj.com/science/physics/big-splash-water-jump-3279a015" target="_blank" rel="noopener noreferrer">The Wall Street Journal</a>, <a href="https://www.newscientist.com/article/2461030-how-to-make-the-biggest-splash-in-a-pool-according-to-science/" target="_blank" rel="noopener noreferrer">New Scientist</a>, <a href="https://theconversation.com/manu-jumping-the-physics-behind-making-humongous-splashes-in-the-pool-255837" target="_blank" rel="noopener noreferrer">The Conversation</a>, and <a href="https://www.sciencenews.org/article/biggest-splash-pool-manu-science" target="_blank" rel="noopener noreferrer">Science News</a>, and recognized with honors including the Eckert Postdoctoral Fellowship and the Horn Distinguished Professors Graduate Achievement Award.</p><p>Born and raised in Yamunanagar, India, Pankaj currently lives in Atlanta, Georgia.</p></div></section><section class="hs" id="contact"><h2>Contact me</h2><p class="in">Have a question or an idea to work on together? Send me an email.</p><a class="btn f" href="mailto:pankajrohilla@gatech.edu"><i class="fas fa-envelope"></i>pankajrohilla@gatech.edu</a><a class="btn" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/pankajrohilla/"><i class="fab fa-linkedin-in"></i>LinkedIn</a><a class="btn" href="https://scholar.google.com/citations?user=rTeuJmkAAAAJ&hl=en"><i class="fas fa-graduation-cap"></i>Google Scholar</a></section>
+  <section class="hs feat" id="research"><h2>Featured research</h2><button type="button" class="fplay" hidden>Pause</button><div class="cf"><a class="t" href="/Projects/ePatch.html"><video src="/Images/featured/round/epo.mp4" poster="/Images/featured/round/epo.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Electroporation</b><span>Handheld, low-cost devices that help mRNA and DNA get into skin cells.</span></a><a class="t" href="/Projects/Manu.html"><video src="/Images/featured/round/manu.mp4?v=2" poster="/Images/featured/round/manu.webp?v=2" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Manu splash</b><span>How a V-shaped jump makes the biggest splash.</span></a><a class="t" href="/Projects/NFJI.html"><video src="/Images/featured/round/jet.mp4" poster="/Images/featured/round/jet.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Jet injections</b><span>A hair-thin liquid jet carries a drug into the skin without a needle.</span></a><a class="t" href="/Research.html"><video src="/Images/featured/round/patch.mp4" poster="/Images/featured/round/patch.webp" width="480" height="480" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video><b>Microneedle patches</b><span>Tiny needles dissolve in the skin and leave the vaccine behind.</span></a></div><p class="in" style="margin:1.2rem 0 0;font-size:.85rem">Illustrations, not to scale.</p><p class="more"><a class="btn" href="/Research.html" aria-label="More research">More</a></p></section>
+<section class="hs" id="pages"><h2>Explore the site</h2>
+  <div class="pg">
+    <a class="t" href="/Research.html"><b>Full research page <i aria-hidden="true">&rarr;</i></b><span>Every project, with figures, papers and the people behind them.</span></a>
+    <a class="t" href="/Publications.html"><b>Publications <i aria-hidden="true">&rarr;</i></b><span>Journal articles, preprints and citations.</span></a>
+    <a class="t" href="/CV.html"><b>CV <i aria-hidden="true">&rarr;</i></b><span>Education, employment, awards and talks.</span></a>
+    <a class="t" href="/Misc.html"><b>Miscellaneous <i aria-hidden="true">&rarr;</i></b><span>A growing collection of useful, fascinating things online.</span></a>
+  </div>
+</section><section class="hs" id="contact"><h2>Contact me</h2><p class="in">Have a question or an idea to work on together? I would be glad to hear from you.</p>
+  <p class="mail"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:pankajrohilla@gatech.edu">pankajrohilla@gatech.edu</a></p>
+  <div class="ways"><button type="button" class="btn f" id="msg" aria-expanded="true" aria-controls="fold">Message me</button></div>
+  <!-- Contact form: unfolds from the "Message me" button or the menu. With data-endpoint empty, "Send" opens the visitor's own email app with the message filled in.
+       To have messages delivered straight from the page, put the address given by a form service (for example Formspree) in data-endpoint. -->
+  <div class="fold" id="fold"><div>
+  <form class="cform" data-endpoint="" data-to="pankajrohilla@gatech.edu">
+    <label>Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
+    <label>What are you working on?<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
+    <label class="hp" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
+    <div class="send"><button type="submit" class="btn f">Send</button><p role="status"></p></div>
+  </form>
+  </div></div>
+</section>
 <footer>
     &copy; 2026 Pankaj Rohilla. All rights reserved.  
   </footer>
 
 <script defer src="/nav.js?v=4"></script>
 <script defer src="/featured_home.js?v=2"></script>
+<script defer src="/home.js?v=1"></script>
 </body>
 </html>
