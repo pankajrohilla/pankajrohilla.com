@@ -4,9 +4,9 @@ import { stage, tint, grid, lathe, disc } from './stage.src.js';
 const TEXTS = [
   [['*Of Needles,', 'Jets, Sparks', '& Splashes'], 'xviii papers'],
   [['*How Humans', 'Make the', 'Largest Splash'], 'Interface Focus, mmxxv'],
-  [['*How Flamingos', 'Trap their', 'Supper'], 'pnas, mmxxv'],
-  [['*How a Spark', 'Carries Genes', 'into the Skin'], 'mmxxvi'],
-  [['*How Termites', 'Throw Sticky', 'Lassos'], 'bioRxiv, mmxxvi']
+  [['*How Needles', 'Melt in Skin &', 'Leave the Drug'], 'dissolving microneedles'],
+  [['*How to Draw', 'the Fluid from', 'within the Skin'], 'interstitial fluid'],
+  [['*How a Spark', 'Carries Genes', 'into the Skin'], 'mmxxvi']
 ];
 const box = document.querySelector('.came .scroll'), cv = box && box.querySelector('canvas');
 const W = 190, H = 190, PW = 104, HM = 62, REST = 35, OPEN = 60, SHUT = .6;
