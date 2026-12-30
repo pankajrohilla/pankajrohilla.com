@@ -1,4 +1,4 @@
-/* Home page: the three project films play only while on screen. They start paused for visitors who ask for less motion. */
+/* Home page: the project films play only while on screen. They start paused for visitors who ask for less motion. */
 (function () {
   'use strict';
   var box = document.querySelector('.feat'), v = box && [].slice.call(box.querySelectorAll('video')), btn = box && box.querySelector('.fplay'), on = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = [];

@@ -1,0 +1,27 @@
+/* Theme button, and the few things that need a hand in dark. Everything else is worked out by theme.js. */
+/* The button is the last in the group with Share and LinkedIn. It is always there; the other two join it once you scroll. */
+.theme-btn { box-sizing: border-box; width: 33px; height: 33px; margin: 0; padding: 0; display: grid; place-items: center; border: 1px solid #d5d5d5; border-radius: 50%; background: #fff; color: #000; cursor: pointer; }
+body > .theme-btn { position: fixed; top: 7px; right: 22px; z-index: 33; }
+.theme-btn svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.theme-btn .sun, html.dark .theme-btn .moon { display: none; } html.dark .theme-btn .sun { display: block; }
+@media (hover: hover) { .theme-btn:hover { border-color: #800020; color: #800020; } }
+body .quick { opacity: 1; visibility: visible; pointer-events: none; }
+.quick > a, .quick > button { pointer-events: auto; }
+.quick > a, .quick > button:not(.theme-btn) { opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; }
+html.moved .quick > a, html.moved .quick > button { opacity: 1; visibility: visible; }
+@media print { .theme-btn { display: none !important; } }
+@media screen {
+  html.dark, html.dark body { background-color: rgb(20, 23, 27); color: rgb(230, 230, 230); }
+  /* signature and logos: dark ink becomes light ink, colours stay recognisable */
+  html.dark .header-img, html.dark .press-logos img, html.dark .press-logos canvas { filter: invert(1) hue-rotate(180deg); }
+  html.dark [style*="0066cc"] { color: rgb(126, 184, 240) !important; }
+  html.dark [style*="3F7752"] { color: rgb(134, 200, 158) !important; }
+  /* journal and news logos on paper pages: their own colours, on a white tile */
+  html.dark img[alt="Example Image"] { box-sizing: content-box; padding: 7px 9px; border-radius: 6px; background: #fff; }
+  /* drawings that sit straight on the page */
+  html.dark .net canvas { filter: brightness(2.1) saturate(.65); }
+  html.dark .opener canvas { opacity: .55; }
+  /* text placed on artwork stays dark, because the artwork stays light */
+  html.dark .hero, html.dark .tank .dv { color: #1d1713; } html.dark .tank .gap { color: rgb(230, 230, 230); }
+  html.dark .cf video { border-color: rgb(58, 64, 71); }
+}

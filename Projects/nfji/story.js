@@ -75,7 +75,7 @@
   })();
 
   /* 4. Distance from the surface */
-  var far = $('.far');
+  var far = $('.standoff');
   if (far) { var G = { water: [[38.4, 3], [56.6, 1.5], [61.3, 1]], g50: [[28.9, 1.2], [43.2, 6.7], [53.1, 6.6]], g80: [[24.5, 2.3], [32, 14.6], [55.6, .7]] }, cols = $$('.col', far), S0 = [0, 15, 30]; tabs(far, function (v) { cols.forEach(function (c, i) { var d = G[v][i]; $('.shot', c).style.height = d[0] / 70 * 100 + '%'; $('.dv', c).textContent = d[0].toFixed(0) + ' mm'; $('.dv', c).style.top = 'calc(' + d[0] / 70 * 100 + '% - 12px)'; $('.er', c).style.top = (d[0] - d[1]) / 70 * 100 + '%'; $('.er', c).style.height = d[1] * 2 / 70 * 100 + '%'; }); }); }
 
   /* 5. Pressing force */
