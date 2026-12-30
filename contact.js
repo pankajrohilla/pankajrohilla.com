@@ -53,7 +53,7 @@
   /* ---- the plane: five points and a nose. They slide to the outline of the half-folded note, so the wings simply open out ---- */
   var OX = 14, OY = 40, PL = [[186, 6], [4, 62], [78, 84], [88, 122], [104, 92], [152, 112]].map(function (q) { return [q[0] + OX, q[1] + OY]; });
   function size() {
-    WIDE = Math.min(520, p.clientWidth - 8); TALL = WIDE < 420 ? 292 : 268; p.style.setProperty('--tall', TALL + 38 + 'px'); CX = WIDE / 2 + 4; SX = WIDE / (2 * B); SY = TALL / H; f.style.width = WIDE + 'px'; f.style.height = TALL + 'px'; f.style.left = '4px'; f.style.top = TOP + 'px';
+    WIDE = Math.min(480, p.clientWidth - 8); TALL = WIDE < 420 ? 262 : 246; p.style.setProperty('--tall', TALL + 38 + 'px'); CX = WIDE / 2 + 4; SX = WIDE / (2 * B); SY = TALL / H; f.style.width = WIDE + 'px'; f.style.height = TALL + 'px'; f.style.left = '4px'; f.style.top = TOP + 'px';
     note.setAttribute('transform', 'translate(' + CX + ' ' + TOP + ') scale(' + SX + ' ' + SY + ')'); KT = [[0, 0], [-B, H], [-B * .2, H], [0, H], [B * .2, H], [B, H]].map(function (q) { return [q[0] * SX + CX, q[1] * SY + TOP]; });
   }
   size(); addEventListener('resize', function () { size(); draw(state === 'open' ? END : 0); });
