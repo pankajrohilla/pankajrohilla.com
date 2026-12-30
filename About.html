@@ -206,22 +206,16 @@
 @media(max-width:900px){.sel{display:block}.sel .t{display:block;margin-bottom:1.8rem}.sel .t:first-child img{aspect-ratio:3/2}}
 .cf{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:1.4rem}.cf .t{text-align:center}.cf video{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;box-sizing:border-box;border:1px solid #d9d4d0;margin-bottom:1rem}.cf b{margin-bottom:.3rem}.cf .t span{font-size:.88rem}@media(max-width:900px){.cf{grid-template-columns:1fr 1fr;gap:28px 20px}}
 .hs.feat{position:relative}.fplay{position:absolute;right:0;top:1.9rem;padding:4px 12px;border:1px solid #ccc;border-radius:14px;background:#fff;color:#444;font:400 12.5px 'Libre Franklin',Helvetica,Arial,sans-serif;cursor:pointer}@media(max-width:900px){.fplay{right:2rem}}
-/* Home: menu that follows the sections, links to the other pages, contact form */
+/* Home: menu that follows the sections, links to the other pages */
 html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 #about,#research,#contact{scroll-margin-top:0}
 .pg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:1.1rem}.pg .t{padding:1rem 1.2rem 1.1rem;border:1px solid #ddd;border-radius:6px;transition:border-color .2s}.pg .t:hover{border-color:#800020}.pg b i{font-style:normal;color:#800020;margin-left:.2rem}
-.cform{display:grid;gap:1.1rem;max-width:560px;padding:1.5rem 4px .4rem}.cform label{font-size:.93rem;font-weight:700}.cform .hp{position:absolute;left:-9999px}
-.cform input,.cform textarea{display:block;box-sizing:border-box;width:100%;margin-top:.4rem;padding:.65rem .8rem;border:1px solid #8a817b;border-radius:5px;background:#fff;color:#000;font:400 1rem/1.5 'Libre Baskerville',Baskerville,Georgia,serif}.cform textarea{resize:vertical;min-height:8.5rem}
-.cform input:focus,.cform textarea:focus{outline:2px solid #800020;outline-offset:1px;border-color:#800020}
-.cform .btn{font:400 1rem 'Libre Baskerville',Baskerville,Georgia,serif;cursor:pointer;margin:0}.cform .btn:disabled{opacity:.6;cursor:default}.cform .send{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}.cform .send p{flex:1 1 260px;margin:0;font-size:.93rem;color:#444}
-.hs .mail{margin:0 0 1.3rem;font-size:1.1rem}.mail i{margin-right:.65rem}
-.ways .btn{font:400 1rem 'Libre Baskerville',Baskerville,Georgia,serif;line-height:1.5;cursor:pointer;box-sizing:border-box;margin-bottom:.4rem}
-.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .45s ease,visibility .45s}.fold>div{overflow:hidden;min-height:0}.fold.shut{grid-template-rows:0fr;visibility:hidden}@media(prefers-reduced-motion:reduce){.fold{transition:none}}
 @media(max-width:900px){body .link-box.home{gap:clamp(7px,2.7vw,36px);padding:0 .5rem}body .link-box.home a{font-size:clamp(12px,3.6vw,15px)}}
 @media(max-width:600px){.pg{grid-template-columns:1fr}}
 </style>
   <link rel="stylesheet" href="/theme.css?v=1">
   <script src="/theme.js?v=1"></script>
+  <link rel="stylesheet" href="/contact.css?v=1" data-theme>
 </head>
 <body>
 
@@ -288,19 +282,21 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
     <a class="t" href="/CV.html"><b>CV <i aria-hidden="true">&rarr;</i></b><span>Education, employment, awards and talks.</span></a>
     <a class="t" href="/Misc.html"><b>Miscellaneous <i aria-hidden="true">&rarr;</i></b><span>A growing collection of useful, fascinating things online.</span></a>
   </div>
-</section><section class="hs" id="contact"><h2>Contact me</h2><p class="in">Have a question or an idea to work on together? I would be glad to hear from you.</p>
-  <p class="mail"><i class="fas fa-envelope" aria-hidden="true"></i><a href="mailto:pankajrohilla@gatech.edu">pankajrohilla@gatech.edu</a></p>
-  <div class="ways"><button type="button" class="btn f" id="msg" aria-expanded="true" aria-controls="fold">Message me</button></div>
-  <!-- Contact form: unfolds from the "Message me" button or the menu. With data-endpoint empty, "Send" opens the visitor's own email app with the message filled in.
+</section><section class="hs" id="contact"><h2>Contact me</h2><p class="in">Have a question or an idea to work on together? <a href="mailto:pankajrohilla@gatech.edu">pankajrohilla@gatech.edu</a></p>
+  <!-- The paper plane: contact.css and contact.js. With data-endpoint empty, sending opens the visitor's own email app with the message filled in.
        To have messages delivered straight from the page, put the address given by a form service (for example Formspree) in data-endpoint. -->
-  <div class="fold" id="fold"><div>
-  <form class="cform" data-endpoint="" data-to="pankajrohilla@gatech.edu">
-    <label>Your email<input name="email" type="email" autocomplete="email" maxlength="200" required></label>
-    <label>What are you working on?<textarea name="message" rows="5" maxlength="4000" required></textarea></label>
-    <label class="hp" aria-hidden="true">Leave this empty<input name="_gotcha" tabindex="-1" autocomplete="off"></label>
-    <div class="send"><button type="submit" class="btn f">Send</button><p role="status"></p></div>
-  </form>
-  </div></div>
+  <div class="pp"><svg aria-hidden="true"></svg>
+    <button type="button" class="pp-hit" aria-expanded="false" aria-label="Unfold the paper plane and write to me"></button>
+    <div class="pp-way" aria-hidden="true"><svg viewBox="0 0 100 92"><path pathLength="1" d="M84 90C98 66 92 38 72 36 56 35 54 54 67 55 86 56 74 14 14 12"/><path pathLength="1" d="M28 1 13 12 27 25"/></svg><span>press here to write</span></div>
+    <form data-endpoint="" data-to="pankajrohilla@gatech.edu">
+      <svg class="q-way" viewBox="0 0 400 46" aria-hidden="true"><path class="dots" d="M10 38C70 2 128 4 176 24 226 45 282 44 326 22 350 10 370 8 388 12"/><path class="trail" pathLength="1" d="M10 38C70 2 128 4 176 24 226 45 282 44 326 22 350 10 370 8 388 12"/><g class="tiny"><path d="M14 0-10-10-4.500 0-10 10Z"/><path d="M14 0-4.500 0-10 10Z"/></g></svg>
+      <div class="q q1"><label for="qa">What are you working on?</label><textarea id="qa" name="message" maxlength="4000" required></textarea></div>
+      <div class="q q2" hidden><button type="button" class="said" aria-label="Change your message"></button><label for="qb">Where should I write back?</label><div class="mailbox"><input id="qb" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@email.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 13l5 5L20 6"/></svg></div></div>
+      <div class="foot"><button type="button" class="hi">or just say hi</button><button class="next" aria-label="Next question"><svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg><svg class="pln" viewBox="0 0 24 24" aria-hidden="true"><path d="M1.500 11 22.500 2 17 21.500 11.300 15.600 8.600 20.500 8 13.300 17.500 6.500 6 12.600Z"/></svg></button></div>
+      <input class="pp-hp" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="button" class="pp-x" aria-label="Fold it up again">&times;</button>
+    </form></div>
+  <p class="pp-say" role="status"></p>
 </section>
 <footer>
     &copy; 2026 Pankaj Rohilla. All rights reserved.  
@@ -308,6 +304,7 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 
 <script defer src="/nav.js?v=4"></script>
 <script defer src="/featured_home.js?v=2"></script>
-<script defer src="/home.js?v=1"></script>
+<script defer src="/contact.js?v=1"></script>
+<script defer src="/home.js?v=2"></script>
 </body>
 </html>
