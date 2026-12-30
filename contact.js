@@ -82,23 +82,29 @@
   new IntersectionObserver(function (e) { var s = e[e.length - 1].isIntersecting; if (s) p.classList.add('seen'); if (s && !live) { live = true; requestAnimationFrame(hover); } else if (!s) live = false; }, { threshold: .15 }).observe(p);
   function play(ms, step) { return new Promise(function (ok) { if (calm) { step(1); ok(); return; } var t0 = performance.now(); (function go() { var u = cl((performance.now() - t0) / ms); step(u); if (u < 1) requestAnimationFrame(go); else ok(); })(); }); }
   function move(x, y, r, s) { fly.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(1) + ' 110 100) translate(110 100) scale(' + s.toFixed(3) + ') translate(-110 -100)'); }
-  function open() { if (state !== 'idle') return; state = 'move'; say.textContent = ''; p.classList.add('open'); hit.setAttribute('aria-expanded', 'true'); move(0, 0, 0, 1); setTimeout(function () { var b = p.getBoundingClientRect().bottom - innerHeight + 14; if (b > 0) scrollBy({ top: b, behavior: calm ? 'auto' : 'smooth' }); }, 430); return play(END, function (u) { draw(u * END); }).then(function () { state = 'open'; p.classList.add('write'); p.letter.start(); }); }
+  function open() { if (state !== 'idle') return; state = 'move'; say.innerHTML = '<small>Delivered to my inbox by <a href="https://formsubmit.co/" target="_blank" rel="noopener noreferrer">FormSubmit</a>.</small>'; p.classList.add('open'); hit.setAttribute('aria-expanded', 'true'); move(0, 0, 0, 1); setTimeout(function () { var b = p.getBoundingClientRect().bottom - innerHeight + 14; if (b > 0) scrollBy({ top: b, behavior: calm ? 'auto' : 'smooth' }); }, 430); return play(END, function (u) { draw(u * END); }).then(function () { state = 'open'; p.classList.add('write'); p.letter.start(); }); }
   function shut() { state = 'move'; p.classList.remove('write'); return play(END * .9, function (u) { draw((1 - u) * END); }); }
   function rest() { state = 'idle'; p.classList.remove('open', 'away'); hit.setAttribute('aria-expanded', 'false'); }
   hit.addEventListener('click', open); p.unfold = open;
-  function cancel() { if (state === 'open') shut().then(function () { rest(); hit.focus({ preventScroll: true }); }); } p.querySelector('.pp-x').addEventListener('click', cancel); f.addEventListener('keydown', function (e) { if (e.key === 'Escape') cancel(); });
+  function cancel() { if (state === 'open') say.textContent = ''; if (state === 'open') shut().then(function () { rest(); hit.focus({ preventScroll: true }); }); } p.querySelector('.pp-x').addEventListener('click', cancel); f.addEventListener('keydown', function (e) { if (e.key === 'Escape') cancel(); });
   f.addEventListener('submit', function (e) {
-    e.preventDefault(); if (state !== 'open' || f.elements._gotcha.value || !p.letter.ready()) return; var q = p.letter.read(), m = q.email, t = q.text, W = document.documentElement.clientWidth; document.activeElement.blur(); state = 'move';
-    play(calm ? 0 : 420, function () {}).then(shut).then(function () { p.classList.add('away'); p.classList.remove('open'); return play(230, function (u) { u = ease(u); move(-26 * u, 10 * u, -6 * u, 1); }); })
-      .then(function () { send(m, t); return play(1000, function (u) { var k = u * (.35 + .65 * u); move(mix(-26, W, k), 10 - 130 * Math.sin(k * 1.9), -6 - 12 * Math.sin(k * 3) + 16 * k, mix(1, .6, k)); }); })
+    e.preventDefault(); if (state !== 'open' || f.elements._gotcha.value || !p.letter.ready()) return; var q = p.letter.read(); document.activeElement.blur(); state = 'sending'; p.classList.add('sending'); say.textContent = 'Sending\u2026';
+    send(q.email, q.text).then(function (ok) { p.classList.remove('sending'); say.textContent = ok; leave(); }, function (why) { p.classList.remove('sending'); state = 'open'; say.textContent = why; });   // the plane only leaves once the message has been accepted; otherwise the letter stays as it was
+  });
+  function leave() {
+    var W = document.documentElement.clientWidth;
+    play(calm ? 0 : 250, function () {}).then(shut).then(function () { p.classList.add('away'); p.classList.remove('open'); return play(230, function (u) { u = ease(u); move(-26 * u, 10 * u, -6 * u, 1); }); })
+      .then(function () { return play(1000, function (u) { var k = u * (.35 + .65 * u); move(mix(-26, W, k), 10 - 130 * Math.sin(k * 1.9), -6 - 12 * Math.sin(k * 3) + 16 * k, mix(1, .6, k)); }); })
       .then(function () { f.reset(); p.letter.clear(); fly.style.visibility = 'hidden'; return play(600, function () {}); })
       .then(function () { fly.style.visibility = ''; return play(1000, function (u) { var k = 1 - Math.pow(1 - u, 3); move(mix(-W * .6 - 200, 0, k), -70 * (1 - k) + 18 * Math.sin(k * Math.PI), 10 * (1 - k), 1); }); }).then(rest);
-  });
+  }
 
+  /* Hands the message to the form service in data-endpoint. Resolves with a thank you, rejects with what to tell the visitor.
+     FormSubmit answers { success: "true" or "false", message: "..." }, also with status 200 when the form has not been activated yet. */
   function send(from, msg) {
-    if (p.hasAttribute('data-preview')) { say.textContent = 'That is how sending looks. This is a preview, so nothing was sent.'; return; }
-    var to = f.dataset.to;
-    if (!f.dataset.endpoint) { location.href = 'mailto:' + to + '?subject=' + encodeURIComponent('Message from your website') + '&body=' + encodeURIComponent(msg + '\n\n' + from); say.textContent = 'Your email app should open with this message. Press send there. If nothing opens, please write to ' + to + '.'; return; }
-    fetch(f.dataset.endpoint, { method: 'POST', body: new URLSearchParams({ email: from, message: msg }), headers: { Accept: 'application/json' } }).then(function (r) { if (!r.ok) throw 0; say.textContent = 'Thank you. Your message is on its way.'; }).catch(function () { say.textContent = 'The message could not be sent. Please write to ' + to + '.'; });
+    var to = f.dataset.to, bad = 'Sorry, that did not go through. Your message is still here. You can try again, or write to ' + to + '.', stop = window.AbortController && new AbortController(), wait = setTimeout(function () { if (stop) stop.abort(); }, 20000);
+    return fetch(f.dataset.endpoint, { method: 'POST', signal: stop ? stop.signal : undefined, headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email: from, message: msg, _replyto: from, _subject: 'Website message from ' + from, _template: 'box', _captcha: 'false' }) })
+      .then(function (r) { return r.json().then(function (a) { if (r.ok && String(a.success) === 'true') return 'Thank you! Your message has been sent.'; throw /activat/i.test(a.message || '') ? 'Almost: this form still has to be switched on by its owner. Until then, please write to ' + to + '.' : bad; }); })
+      .then(function (t) { clearTimeout(wait); return t; }, function (e) { clearTimeout(wait); throw typeof e === 'string' ? e : bad; });
   }
 })();

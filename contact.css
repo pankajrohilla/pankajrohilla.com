@@ -44,6 +44,8 @@ html.dark .q-way .dots { stroke: #5b6773; } html.dark .q-way .trail { stroke: #e
 html.dark .q .said { background: #43313a; color: #f8c9d3; } html.dark .q .said:hover { background: #513a45; } html.dark .mailbox svg { stroke: #74d3a0; } html.dark .pp .pp-x { color: #a3adb6; } html.dark .foot .hi { color: #f0a0b1; }
 html.dark .foot .next { background: #414b56; color: #a3adb6; } html.dark .full .foot .next { background: #a62f4d; color: #fff; }
 .pp .pp-hp { position: absolute; left: -9999px; }
+.pp-say small { font-size: .82rem; opacity: .85; }
+.pp.sending .next { background: #800020; animation: pp-busy .9s infinite alternate ease-in-out !important; pointer-events: none; } html.dark .pp.sending .next { background: #a62f4d; color: #fff; } @keyframes pp-busy { to { transform: translate(3px, -3px) scale(1.08); } }
 .pp-say { min-height: 1.6em; margin: 4px 0 0; font-size: .93rem; }
 @media (max-width: 400px) { .pp .pp-way { left: 199px; width: 100px; } .pp .pp-way span { margin-left: -14px; white-space: normal; width: 110px; font-size: 28px; line-height: .85; } .pp .pp-way svg { width: 74px; height: 68px; } }
 @media (prefers-reduced-motion: reduce) { .pp { transition: none; } .pp.seen .pp-way path, .pp.seen .pp-way path + path, .pp.seen .pp-way svg { animation: none; stroke-dashoffset: 0; } }

@@ -215,7 +215,7 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 </style>
   <link rel="stylesheet" href="/theme.css?v=1">
   <script src="/theme.js?v=1"></script>
-  <link rel="stylesheet" href="/contact.css?v=2" data-theme>
+  <link rel="stylesheet" href="/contact.css?v=3" data-theme>
 </head>
 <body>
 
@@ -283,12 +283,12 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
     <a class="t" href="/Misc.html"><b>Miscellaneous <i aria-hidden="true">&rarr;</i></b><span>A growing collection of useful, fascinating things online.</span></a>
   </div>
 </section><section class="hs" id="contact"><h2>Contact me</h2><p class="in">Have a question or an idea to work on together? <a href="mailto:pankajrohilla@gatech.edu">pankajrohilla@gatech.edu</a></p>
-  <!-- The paper plane: contact.css and contact.js. With data-endpoint empty, sending opens the visitor's own email app with the message filled in.
-       To have messages delivered straight from the page, put the address given by a form service (for example Formspree) in data-endpoint. -->
+  <!-- The paper plane: contact.css and contact.js. Messages go to the form service in data-endpoint (FormSubmit), which emails them on.
+       The first message ever sent triggers an activation email: click the link in it once. FormSubmit then also gives a code that can replace the email address in data-endpoint. -->
   <div class="pp"><svg aria-hidden="true"></svg>
     <button type="button" class="pp-hit" aria-expanded="false" aria-label="Unfold the paper plane and write to me"></button>
     <div class="pp-way" aria-hidden="true"><svg viewBox="0 0 100 92"><path pathLength="1" d="M84 90C98 66 92 38 72 36 56 35 54 54 67 55 86 56 74 14 14 12"/><path pathLength="1" d="M28 1 13 12 27 25"/></svg><span>press here to write</span></div>
-    <form data-endpoint="" data-to="pankajrohilla@gatech.edu">
+    <form data-endpoint="https://formsubmit.co/ajax/pankajrohilla@gatech.edu" data-to="pankajrohilla@gatech.edu">
       <svg class="q-way" viewBox="0 0 400 46" aria-hidden="true"><path class="dots" d="M10 38C70 2 128 4 176 24 226 45 282 44 326 22 350 10 370 8 388 12"/><path class="trail" pathLength="1" d="M10 38C70 2 128 4 176 24 226 45 282 44 326 22 350 10 370 8 388 12"/><g class="tiny"><path d="M14 0-10-10-4.500 0-10 10Z"/><path d="M14 0-4.500 0-10 10Z"/></g></svg>
       <div class="q q1"><label for="qa">What are you working on?</label><textarea id="qa" name="message" maxlength="4000" required></textarea></div>
       <div class="q q2" hidden><button type="button" class="said" aria-label="Change your message"></button><label for="qb">Where should I write back?</label><div class="mailbox"><input id="qb" name="email" type="email" autocomplete="email" maxlength="200" placeholder="you@email.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4 13l5 5L20 6"/></svg></div></div>
@@ -304,7 +304,7 @@ html{scroll-behavior:smooth}@media(prefers-reduced-motion:reduce){html{scroll-be
 
 <script defer src="/nav.js?v=4"></script>
 <script defer src="/featured_home.js?v=2"></script>
-<script defer src="/contact.js?v=2"></script>
+<script defer src="/contact.js?v=3"></script>
 <script defer src="/home.js?v=3"></script>
 </body>
 </html>
