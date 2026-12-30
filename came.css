@@ -1,5 +1,5 @@
 @font-face { font-family: 'Kings'; src: url('/fonts/kings-latin-400-normal.woff2') format('woff2'); font-display: swap; } /* the scroll: SIL Open Font License */
-/* "I came for" on the home page: ink drawings and a globe that fill with color when picked, and a turntable that stays in ink. See came.js, globe.js, scroll.js and journey-carousel.js. Light and dark are both written here, so theme.js leaves this file alone (data-theme on its link).
+/* "I came for" on the home page: ink drawings, a globe and a turntable that fill with color when picked. See came.js, globe.js, scroll.js and journey-carousel.js. Light and dark are both written here, so theme.js leaves this file alone (data-theme on its link).
    Sizes to tune: heading = .came h2 (1.5rem, like the other section headings), pictures = .came .two (max-width), page names = .came b (13px, menu font). */
 .came { --red: #800020; --ink: #000; --on: #fff; --pap: #fff; --line: #3b4650; text-align: center; }
 html.dark .came { --red: rgb(232, 143, 160); --ink: #ebe8e3; --on: #14171b; --pap: #14171b; --line: #c9ced3; }
@@ -16,7 +16,7 @@ html.dark .came { --red: rgb(232, 143, 160); --ink: #ebe8e3; --on: #14171b; --pa
 .came .two .co { position: absolute; inset: 0; opacity: 0; clip-path: circle(0 at 50% 95%); transition: clip-path .9s cubic-bezier(.3, .6, .3, 1), opacity .3s; } .came .on .co { opacity: 1; clip-path: circle(125% at 50% 95%); }
 .came .globe canvas, .came .scroll canvas { display: block; width: 100%; aspect-ratio: 240/236; cursor: grab; touch-action: pan-y; -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; } .came canvas:active { cursor: grabbing; }
 .came .scroll canvas { display: none; position: absolute; left: -11%; top: 50%; width: 122%; aspect-ratio: 1; transform: translateY(-50%); } .came .scroll.gl canvas { display: block; } .came .scroll.gl svg { visibility: hidden; } .came .scroll:not(.gl) .hint { display: none; } .came .scroll .hint { top: 0; right: -22px; } .came .on .scroll .hint { opacity: 0; }
-.came .journey { aspect-ratio: 240/236; } .came .journey journey-carousel { position: absolute; left: -7%; bottom: 3%; width: 114%; max-width: none; } /* the turntable: a little wider than its slot, like the scroll */
+.came .journey { aspect-ratio: 240/236; } .came .journey journey-carousel { position: absolute; left: 2%; bottom: 3%; width: 96%; max-width: none; } /* the turntable: width is its size; keep it under 100% so the microscope stays clear of the heading */
 .came .hint { position: absolute; right: -14px; top: 0; font: 23px/1 'Reenie Beanie', cursive; color: var(--red); transform: rotate(9deg); pointer-events: none; transition: opacity .4s; } .came .used .hint { opacity: 0; }
 .hs.came b { display: inline-block; padding: 5px 13px; border: 1px solid var(--red); border-radius: 9px; font: 400 13px/1.4 'Libre Franklin', Helvetica, Arial, sans-serif; color: var(--red); white-space: nowrap; transition: background .3s, color .3s; }
 .hs.came .on b { background: var(--red); color: var(--on); }
