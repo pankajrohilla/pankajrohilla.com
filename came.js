@@ -1,4 +1,4 @@
-/* "I came for" on the home page (came.css): the picture you point at fills with color and finishes the sentence. On a phone, the first tap on a drawing picks it and the second opens the page; its button always opens the page. The globe and the scroll never open a page, only their buttons do. */
+/* "I came for" on the home page (came.css): the picture you point at fills with color and finishes the sentence. On a phone, the first tap on a drawing picks it and the second opens the page; its button always opens the page. The globe and the scroll never open a page, only their buttons do; a tap on the turntable opens the CV. */
 (function () {
   'use strict';
   var s = document.querySelector('.came'); if (!s) return;
