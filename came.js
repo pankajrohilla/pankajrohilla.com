@@ -1,4 +1,4 @@
-/* "I came for" on the home page (came.css). At rest the four drawings are black and burgundy. The one you point at fills with color and finishes the sentence; when you leave, it goes back to ink and its note returns. On a phone a tap picks a drawing and a tap elsewhere lets go; the button under it always opens the page. The globe and the scroll never open a page, only their buttons do; a tap on the turntable opens the CV. */
+/* "I came for" on the home page (came.css). At rest the four drawings move by themselves in black and burgundy. The one you point at fills with color and finishes the sentence; when you leave, it goes back to ink and its note returns. On a phone a tap picks a drawing and a tap elsewhere lets go; the button under it always opens the page. The globe and the scroll never open a page, only their buttons do; a tap on the turntable opens the CV. */
 (function () {
   'use strict';
   var s = document.querySelector('.came'); if (!s) return;

@@ -42,7 +42,7 @@ if (cv && cv.getContext) {
     if (fill !== want) { fill = calm ? want : Math.max(0, Math.min(1, fill + (want ? dt / 900 : -dt / 300))); go = true; }
     if (!drag) {
       if (Math.abs(vx) + Math.abs(vy) > .002) { lon += vx * dt; lat = Math.max(-75, Math.min(75, lat + vy * dt)); const f = Math.pow(.9965, dt); vx *= f; vy *= f; go = true; }
-      else if (want && !calm && !fly) { lon += dt * .006; go = true; }
+      else if (!calm && !fly) { lon += dt * .009; go = true; } // turns by itself, in ink at rest and in color when picked
     }
     if (fly) { fly.t = calm ? 1 : Math.min(1, fly.t + dt / fly.ms); if (fly.t >= 1) { at = fly.to; pins.push(at); if (pins.length > 9) pins.splice(1, 1); fly = null; } go = true; }
     draw(); if (go && seen) wake(); else last = 0;

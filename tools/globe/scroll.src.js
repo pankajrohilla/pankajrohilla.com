@@ -9,7 +9,7 @@ const TEXTS = [
   [['*How a Spark', 'Carries Genes', 'into the Skin'], 'mmxxvi']
 ];
 const box = document.querySelector('.came .scroll'), cv = box && box.querySelector('canvas');
-const W = 190, H = 190, PW = 104, HM = 62, REST = 35, OPEN = 60, SHUT = .6;
+const W = 190, H = 190, PW = 104, HM = 62, REST = 35, OPEN = 60, SHUT = .6, HOLD = 5200;
 const st = cv && stage(cv, W, H, 2, .04);
 if (st) {
   box.classList.add('gl'); const item = box.closest('.it'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -39,14 +39,15 @@ if (st) {
   function tick(now) {
     raf = 0; const dt = Math.min(50, now - (last || now)), want = on() ? 1 : 0; last = now; let go = false; clock += dt;
     if (fill !== want) { fill = calm ? want : Math.max(0, Math.min(1, fill + (want ? dt / 900 : -dt / 300))); go = true; }
-    if (!(drag && drag.pull)) { const to = want ? (open ? OPEN : SHUT) : REST, d = to - half; if (Math.abs(d) > .05) { half = calm ? to : half + d * (1 - Math.exp(-dt / 210)); go = true; } else half = to; if (want && !open && half < 1.6 && turn) { turn = false; n = (n + 1) % TEXTS.length; write(); } }
+    if (!calm && !drag && !want) { go = true; restT += dt; if (restT > HOLD) rolling = true; if (rolling && half < 1.6) { rolling = false; restT = 0; n = (n + 1) % TEXTS.length; write(); } } else { rolling = false; restT = 0; } // by itself: sways, and every HOLD ms rolls shut and opens on the next text
+    if (!(drag && drag.pull)) { const to = want ? (open ? OPEN : SHUT) : rolling ? SHUT : REST, d = to - half; if (Math.abs(d) > .05) { half = calm ? to : half + d * (1 - Math.exp(-dt / 210)); go = true; } else half = to; if (want && !open && half < 1.6 && turn) { turn = false; n = (n + 1) % TEXTS.length; write(); } }
     if (!drag) {
       if (Math.abs(vy) + Math.abs(vp) > .0002) { yaw += vy * dt; pitch = Math.max(-.9, Math.min(.9, pitch + vp * dt)); const f = Math.pow(.9965, dt); vy *= f; vp *= f; idle = 0; go = true; }
-      else { idle += dt; if (want || idle < 9000) go = true; if (idle > (want ? 2200 : 300)) { const home = Math.round((yaw + .28) / 6.28319) * 6.28319 - .28 + (want && !calm ? .12 * Math.sin(clock / 1500) : 0), k = 1 - Math.exp(-dt / 600); yaw += (home - yaw) * k; pitch += (.1 - pitch) * k; } }
+      else { idle += dt; if (want || idle < 9000) go = true; if (idle > (want ? 2200 : 300)) { const home = Math.round((yaw + .28) / 6.28319) * 6.28319 - .28 + (calm ? 0 : (want ? .12 : .2) * Math.sin(clock / 1500)), k = 1 - Math.exp(-dt / 600); yaw += (home - yaw) * k; pitch += (.1 - pitch) * k; } }
     } else go = true;
     build(); st.draw(yaw, pitch, -.03, fill); if (go && seen) wake(); else last = 0;
   }
-  let turn = false; function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+  let turn = false, rolling = false, restT = 0; function wake() { if (!raf) raf = requestAnimationFrame(tick); }
   const used = () => box.classList.add('used'), flip = () => { open = !open; if (!open) turn = true; used(); idle = 0; wake(); };
   const spot = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width - W / 2, H / 2 - (e.clientY - b.top) * H / b.height]; };
   const roller = p => { const r = Math.sqrt(34 + (HM - half) * 1.45), y = half + r; return Math.abs(p[0]) < 80 && Math.abs(Math.abs(p[1] + 2) - y) < r + 3 && half > 4 ? (p[1] > 0 ? 1 : -1) : 0; };
