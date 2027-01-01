@@ -1,6 +1,6 @@
-/* The desk clock on the home page: live time in Atlanta on two cards. A new card swings over the top each minute. Drag it (or use the left and right arrow keys) to turn it; after a moment it turns back to face you.
+/* The desk clock in the lower left corner of every page: live time in Atlanta on two cards. A new card swings over the top each minute. Drag it (or use the left and right arrow keys) to turn it; after a moment it turns back to face you.
    The body is a picture (Images/clock-front.webp); the 48 views for turning (Images/clock-turn.webp) load only when someone reaches for it. The numbers are live text, set onto the cards with the positions in F.
-   Styles in clock.css; the 3D model is tools/clock/render.py. No libraries. To remove it, delete this file, clock.css, the two pictures and their two lines in index.html. */
+   Styles in clock.css; the 3D model is tools/clock/render.py. No libraries. To remove it, delete this file, clock.css, the two pictures and their two lines in each page. */
 (function () {
   var SIZE = .78, ZONE = 'America/New_York', PLACE = 'Atlanta', HOME = 2, N = 48, W = 144, H = 108;
   /* for each view: where the cards' middle is (2), then the directions across (2), down (2) and towards the viewer (2), and how far it faces us */
@@ -61,4 +61,26 @@
   turn.addEventListener('pointerup', up); turn.addEventListener('pointercancel', up);
   turn.addEventListener('keydown', function (e) { var d = e.key === 'ArrowRight' ? 2 : e.key === 'ArrowLeft' ? -2 : 0; if (d) { e.preventDefault(); fetchViews(); pos += d; pose(); wake(); } });
   pose(); tick();
+
+  /* It stays in its corner as you scroll, and steps aside only while a picture, text or a colored band passes under it */
+  var due = 0;
+  function shows(e, b) {
+    if (e === document.body || e === document.documentElement || box.contains(e)) return false;
+    if (/^(img|video|canvas|svg|iframe|button|input|textarea)$/i.test(e.tagName)) return true;
+    var c = getComputedStyle(e); if (c.visibility === 'hidden' || +c.opacity === 0) return false;
+    if (c.backgroundImage !== 'none' || (!/^(transparent|rgba\(.*, 0\))$/.test(c.backgroundColor) && c.backgroundColor !== getComputedStyle(document.body).backgroundColor)) return true;
+    for (var n = e.firstChild; n; n = n.nextSibling) if (n.nodeType === 3 && n.nodeValue.trim()) {
+      var g = document.createRange(); g.selectNodeContents(n); var q = g.getClientRects();
+      for (var i = 0; i < q.length; i++) if (q[i].right > b.left && q[i].left < b.right && q[i].bottom > b.top && q[i].top < b.bottom) return true;
+    }
+    return false;
+  }
+  function look() {
+    due = 0; var t = turn.getBoundingClientRect(), p = cap.getBoundingClientRect(); if (!t.width) return;
+    var b = { left: t.left + 16, top: t.top + 14, right: Math.max(t.left + 96, p.right) + 8, bottom: Math.max(t.top + 66, p.bottom) + 4 }, hit = false;
+    for (var x = 0; x < 6 && !hit; x++) for (var y = 0; y < 4 && !hit; y++) hit = document.elementsFromPoint(b.left + (b.right - b.left) * x / 5, b.top + (b.bottom - b.top) * y / 3).some(function (e) { return shows(e, b); });
+    box.classList.toggle('away', hit);
+  }
+  function soon() { if (!due) due = requestAnimationFrame(look); }
+  addEventListener('scroll', soon, { passive: true }); addEventListener('resize', soon); addEventListener('load', soon); setInterval(soon, 1500); soon();
 })();
