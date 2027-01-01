@@ -1,10 +1,17 @@
-/* Home page: the project films play only while on screen. They start paused for visitors who ask for less motion. */
+/* Home page: the four project films rest in gray with a burgundy ring. Pointing at one brings back its color and plays it; leaving returns it to its first picture. Touch screens have no pointer, so there the films in the middle of the screen come alive as you scroll. With "reduce motion" on, color returns but nothing plays. */
 (function () {
   'use strict';
-  var box = document.querySelector('.feat'), v = box && [].slice.call(box.querySelectorAll('video')), btn = box && box.querySelector('.fplay'), on = !matchMedia('(prefers-reduced-motion: reduce)').matches, seen = [];
-  if (!box || !('IntersectionObserver' in window)) return;
-  function go(i) { if (on && seen[i]) { var p = v[i].play(); if (p) p.catch(function () {}); } else v[i].pause(); }
-  function say() { btn.textContent = on ? 'Pause' : 'Play'; btn.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' the project films'); }
-  v.forEach(function (e, i) { new IntersectionObserver(function (x) { seen[i] = x[x.length - 1].isIntersecting; go(i); }, { threshold: .25 }).observe(e); });
-  btn.hidden = false; say(); btn.addEventListener('click', function () { on = !on; say(); v.forEach(function (e, i) { go(i); }); });
+  var box = document.querySelector('.feat'), calm = matchMedia('(prefers-reduced-motion: reduce)'); if (!box) return;
+  [].forEach.call(box.querySelectorAll('.t'), function (t) {
+    var v = t.querySelector('video'), on = false, back = 0; if (!v) return;
+    function set(x) {
+      if (x === on) return; on = x; t.classList.toggle('play', x); clearTimeout(back);
+      if (!x) { v.pause(); back = setTimeout(function () { if (v.currentTime) v.load(); }, 500); return; } // load() puts the still picture back, once the gray has returned
+      if (!calm.matches) { var p = v.play(); if (p) p.catch(function () {}); }
+    }
+    t.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') set(true); });
+    t.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') set(false); });
+    t.addEventListener('focus', function () { if (t.matches(':focus-visible')) set(true); }); t.addEventListener('blur', function () { if (!t.matches(':hover')) set(false); });
+    if (matchMedia('(hover: none)').matches && 'IntersectionObserver' in window) new IntersectionObserver(function (l) { set(l[l.length - 1].isIntersecting); }, { rootMargin: '-38% 0px -38% 0px' }).observe(v);
+  });
 })();

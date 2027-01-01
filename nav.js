@@ -3,7 +3,7 @@
   'use strict';
   var D = document, box = D.querySelector('.link-box'), path = location.pathname, part = /\/Projects\//.test(path) ? 'Research' : /\/Publications\//.test(path) ? 'Publications' : '';
   if (!box) return;
-  var here = part || (path.match(/([^\/]+)\.html$/) || [0, 'About'])[1]; if (here === 'index') here = 'About';
+  var here = part || (path.match(/([^\/]+)\.html$/) || [0, 'index'])[1];
   [].forEach.call(box.querySelectorAll('a'), function (a) { if (a.href.indexOf('/' + here + '.html') > 0) a.setAttribute('aria-current', part ? 'true' : 'page'); });
   var title = part && D.querySelector('.article h1, .writing-sidebar h1, .writing-sidebar h2'), bar;
   if (title) {

@@ -3,7 +3,7 @@
    Sizes to tune: heading = .came h2 (1.5rem, like the other section headings), pictures = .came .two (max-width), page names = .came b (13px, menu font). */
 .came { --red: #800020; --ink: #000; --on: #fff; --pap: #fff; --line: #111; --w: min(960px, 100% + 32px); text-align: center; } /* --w: width of the row; more of it means more air between the drawings */
 html.dark .came { --red: rgb(232, 143, 160); --ink: #ebe8e3; --on: #14171b; --pap: #14171b; --line: #d9dde1; }
-.hs.came { margin-top: 3.2rem; margin-bottom: 3.4rem; } .came, .came * { box-sizing: border-box; } .came .defs { position: absolute; }
+.hs.came { margin-top: .6rem; margin-bottom: 3.4rem; } .came, .came * { box-sizing: border-box; } .came .defs { position: absolute; }
 .hs.came h2 { position: relative; z-index: 3; margin: 0 0 4.3rem; text-align: left; padding: 0; border: 0; font-size: 1.5rem; font-weight: 400; font-style: italic; line-height: 1.4; color: var(--ink); }
 .came .say { display: inline-grid; vertical-align: baseline; text-align: left; font-style: normal; }
 .came .say > span { grid-area: 1/1; position: relative; justify-self: start; white-space: nowrap; padding: 1px 14px; opacity: 0; transition: opacity .25s; } .came .say > .on { opacity: 1; }
@@ -23,7 +23,7 @@ html.dark .came { --red: rgb(232, 143, 160); --ink: #ebe8e3; --on: #14171b; --pa
 .hs.came .on b { background: var(--red); color: var(--on); }
 .came a:focus-visible, .came canvas:focus-visible { outline: 2px solid var(--red); outline-offset: 6px; border-radius: 12px; }
 @media (min-width: 720px) and (max-width: 919px) { .came .wall { gap: 24px; } .came .clinic banyan-clinic { --grow-from: 30% 100%; } }
-@media (max-width: 719px) { .hs.came { padding: 0 1.2rem; } .came { --w: min(440px, 100%); } .hs.came h2 { margin-bottom: 3.4rem; } .came .clinic banyan-clinic { --note-right: -8px; --note-top: -36px; --grow-from: 6% 100%; } .came .wall { grid-template-columns: 1fr 1fr; gap: 52px 24px; } .came .two { max-width: 145px; } .hs.came b { padding: 6px 10px; } .came .two { margin-bottom: 12px; } .came .hint, .came .scroll .hint { right: 0; top: -13px; } }
+@media (max-width: 719px) { .hs.came { padding: 0 1.2rem; } .came { --w: min(440px, 100%); } .hs.came h2 { margin: 0 0 3.4rem .8rem; } .came .clinic banyan-clinic { --note-right: -8px; --note-top: -36px; --grow-from: 6% 100%; } .came .wall { grid-template-columns: 1fr 1fr; gap: 52px 24px; } .came .two { max-width: 145px; } .hs.came b { padding: 6px 10px; } .came .two { margin-bottom: 12px; } .came .hint, .came .scroll .hint { right: 0; top: -13px; } }
 @media (max-width: 350px) { .hs.came b { padding: 6px 7px; font-size: 12.5px; } }
 @media (prefers-reduced-motion: no-preference) { .came .say path { stroke-dasharray: 1; stroke-dashoffset: 1; } .came .say .on path { stroke-dashoffset: 0; transition: stroke-dashoffset .6s .1s ease-out; } }
 @media (prefers-reduced-motion: reduce) { .came * { transition: none !important; } }
