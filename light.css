@@ -1,0 +1,17 @@
+/* The workshop lamp that hangs from the top edge at the right of the home page: pull its string to switch between light and dark. See light.js (built from tools/globe/light.src.js). Light and dark are both written here, so theme.js leaves this file alone (data-theme on its link).
+   To tune: --size is its scale, --in is how far its cord is from the right edge. Where there is no room beside the photo it is not shown, and the sun/moon button does the job alone. */
+.lamp { display: none; }
+@media screen and (min-width: 1180px) { .lamp { --size: .6; --in: 108px; display: block; position: absolute; right: calc(var(--in) - 95px); top: 0; width: 190px; height: 480px; z-index: 1; pointer-events: none; transform: scale(var(--size)); transform-origin: 50% 0; } }
+.lamp canvas { position: absolute; left: 0; top: 0; width: 190px; height: 480px; }
+.lamp .glow { position: absolute; width: 240px; height: 240px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 196, 84, .5), rgba(255, 206, 110, .2) 38%, rgba(255, 214, 130, 0) 70%); }
+.lamp .beam { position: absolute; left: 0; top: 0; width: 240px; height: 330px; transform-origin: 120px 0; filter: blur(9px); }
+.lamp .beam::before { content: ''; position: absolute; inset: 0; clip-path: polygon(37% 0, 63% 0, 98% 100%, 2% 100%); background: linear-gradient(rgba(255, 200, 90, .5), rgba(255, 214, 130, 0)); }
+.lamp button { position: absolute; width: 66px; height: 66px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; pointer-events: auto; cursor: grab; touch-action: none; -webkit-tap-highlight-color: transparent; }
+.lamp button:active { cursor: grabbing; } .lamp button:focus-visible { outline: 2px solid #800020; } html.dark .lamp button:focus-visible { outline-color: rgb(232, 143, 160); }
+.lamp .note { position: absolute; left: 0; top: 0; font: 30px/1 'Reenie Beanie', cursive; color: #800020; white-space: nowrap; transition: opacity .4s; } html.dark .lamp .note { color: rgb(232, 143, 160); } .lamp .note.used { opacity: 0; }
+/* the light spreads over the page from the bulb, and draws back into it */
+.lamp-turn .lamp { view-transition-name: lamp; }
+.lamp-turn::view-transition { pointer-events: none; }
+.lamp-turn::view-transition-old(root), .lamp-turn::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+.lamp-turn.lamp-off::view-transition-old(root) { z-index: 1; }
+.lamp-turn::view-transition-group(lamp) { z-index: 2; animation: none; } .lamp-turn::view-transition-old(lamp) { display: none; } .lamp-turn::view-transition-new(lamp) { animation: none; }
