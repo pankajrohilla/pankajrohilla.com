@@ -1,4 +1,5 @@
 import { stage, tint, grid, lathe, disc } from './stage.src.js';
+import { soft } from './soft.src.js';
 // The scroll on the home page. Drag to turn it, click or tap to roll it up and again to open it on the next text, pull the rollers with a mouse. Enter and the arrow keys work too.
 // The texts: lines, then the small line below. A * makes the big burgundy first letter.
 const TEXTS = [
@@ -10,8 +11,10 @@ const TEXTS = [
 ];
 const box = document.querySelector('.came .scroll'), cv = box && box.querySelector('canvas');
 const W = 190, H = 190, PW = 104, HM = 62, REST = 35, OPEN = 60, SHUT = .6, HOLD = 5200;
-const st = cv && stage(cv, W, H, 2, .04);
-if (st) {
+// Drawn by the graphics card if the browser offers one, otherwise (or if it is taken away later) by soft.src.js, which behaves the same.
+function fresh(old) { const c = old.cloneNode(false); old.replaceWith(c); return c; }
+function go(cv, gl) {
+  let st = null, dead = false; if (gl) { try { st = stage(cv, W, H, 2, .04); } catch (e) { st = null; } if (!st) cv = fresh(cv); } if (!st) st = soft(cv, W, H, 2, .04); if (!st) return;
   box.classList.add('gl'); const item = box.closest('.it'), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
   let yaw = -.28, pitch = .1, vy = 0, vp = 0, fill = 0, half = REST, open = true, n = 0, seen = false, raf = 0, last = 0, drag = null, idle = 0, built = -1, clock = 0;
   const on = () => item.classList.contains('on');
@@ -37,7 +40,8 @@ if (st) {
     st.mesh(o);
   }
   function tick(now) {
-    raf = 0; const dt = Math.min(50, now - (last || now)), want = on() ? 1 : 0; last = now; let go = false; clock += dt;
+    raf = 0; if (dead) return; if (st.soft && last && now - last < 30) return wake(); // about 30 pictures a second are enough without a graphics card
+    const dt = Math.min(50, now - (last || now)), want = on() ? 1 : 0; last = now; let go = false; clock += dt;
     if (fill !== want) { fill = calm ? want : Math.max(0, Math.min(1, fill + (want ? dt / 900 : -dt / 300))); go = true; }
     if (!calm && !drag && !want) { go = true; restT += dt; if (restT > HOLD) rolling = true; if (rolling && half < 1.6) { rolling = false; restT = 0; n = (n + 1) % TEXTS.length; write(); } } else { rolling = false; restT = 0; } // by itself: sways, and every HOLD ms rolls shut and opens on the next text
     if (!(drag && drag.pull)) { const to = want ? (open ? OPEN : SHUT) : rolling ? SHUT : REST, d = to - half; if (Math.abs(d) > .05) { half = calm ? to : half + d * (1 - Math.exp(-dt / 210)); go = true; } else half = to; if (want && !open && half < 1.6 && turn) { turn = false; n = (n + 1) % TEXTS.length; write(); } }
@@ -47,7 +51,7 @@ if (st) {
     } else go = true;
     build(); st.draw(yaw, pitch, -.03, fill); if (go && seen) wake(); else last = 0;
   }
-  let turn = false, rolling = false, restT = 0; function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+  let turn = false, rolling = false, restT = 0; function wake() { if (!raf && !dead) raf = requestAnimationFrame(tick); }
   const used = () => box.classList.add('used'), flip = () => { open = !open; if (!open) turn = true; used(); idle = 0; wake(); };
   const spot = e => { const b = cv.getBoundingClientRect(); return [(e.clientX - b.left) * W / b.width - W / 2, H / 2 - (e.clientY - b.top) * H / b.height]; };
   const roller = p => { const r = Math.sqrt(34 + (HM - half) * 1.45), y = half + r; return Math.abs(p[0]) < 80 && Math.abs(Math.abs(p[1] + 2) - y) < r + 3 && half > 4 ? (p[1] > 0 ? 1 : -1) : 0; };
@@ -62,6 +66,7 @@ if (st) {
   new MutationObserver(() => { look(); wake(); }).observe(document.documentElement, { attributes: true, attributeFilter: ['class', 'data-theme'] });
   matchMedia('(prefers-color-scheme:dark)').addEventListener('change', () => { look(); wake(); });
   new IntersectionObserver(l => { seen = l[0].isIntersecting; if (seen) { idle = 0; wake(); } }).observe(cv); addEventListener('resize', wake);
-  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); box.classList.remove('gl'); });
+  cv.addEventListener('webglcontextlost', e => { e.preventDefault(); if (dead) return; dead = true; go(fresh(cv), false); });
   look(); write(); if (document.fonts && document.fonts.load) document.fonts.load("40px 'Kings'").then(() => { write(); idle = 0; wake(); }, () => {}); wake();
 }
+if (cv) go(cv, true);
