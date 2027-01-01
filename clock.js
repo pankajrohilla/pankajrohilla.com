@@ -41,8 +41,8 @@
   }
   var fmt = new Intl.DateTimeFormat('en-US', { timeZone: ZONE, hour: 'numeric', minute: '2-digit', hour12: true });
   function tick() {
-    var p = {}; fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); var ap = p.dayPeriod.toLowerCase(), t = p.hour + ':' + p.minute + ' ' + ap;
-    if (t !== last) { last = t; turn.setAttribute('aria-label', t + ' in ' + PLACE + '. Drag, or use the left and right arrow keys, to turn the clock.'); cap.innerHTML = ap + ' <i>in ' + PLACE + '</i>'; set(cards[0], p.hour); set(cards[1], p.minute); }
+    var p = {}; fmt.formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; }); var half = p.dayPeriod.toLowerCase(), t = p.hour + ':' + p.minute + ' ' + half;
+    if (t !== last) { last = t; turn.setAttribute('aria-label', t + ' in ' + PLACE + '. Drag, or use the left and right arrow keys, to turn the clock.'); cap.innerHTML = half + ' <i>in ' + PLACE + '</i>'; set(cards[0], p.hour); set(cards[1], p.minute); }
     setTimeout(tick, 1000 - Date.now() % 1000 + 5);
   }
 

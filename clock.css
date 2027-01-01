@@ -1,7 +1,7 @@
 /* The desk clock at the lower left of the home page: two cards in a burgundy tray, showing the time in Atlanta. Drag it to turn it. See clock.js. Light and dark are both written here, so theme.js leaves this file alone (data-theme on its link).
-   To tune: --up is how far it stands above the bottom of the first screen; its size is SIZE in clock.js. Shown only where the left margin has room for it, as with the lamp. */
+   To tune: --up is how far its top is from the bottom of the first screen; its size is SIZE in clock.js. Shown only where the left margin has room for it, as with the lamp. */
 .clock { display: none; }
-@media screen and (min-width: 1180px) { .clock { --up: 172px; display: block; position: absolute; left: 14px; top: max(340px, calc(100vh - var(--up))); z-index: 1; } }
+@media screen and (min-width: 1180px) { .clock { --up: 79px; display: block; position: absolute; left: 7px; top: max(340px, calc(100vh - var(--up))); z-index: 1; } }
 .clock .turn { position: relative; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; border-radius: 8px; }
 .clock .turn:active { cursor: grabbing; } .clock .turn:focus-visible { outline: 2px solid #800020; } html.dark .clock .turn:focus-visible { outline-color: rgb(232, 143, 160); }
 .clock .view { background-repeat: no-repeat; }
@@ -9,5 +9,7 @@
 .clock .card span { display: block; margin-left: -6px; }
 .clock .card::after { content: ''; position: absolute; inset: 0; background: #000; opacity: var(--o, 0); }
 .clock .new { background: #ece8e0; } .clock .new.back span { visibility: hidden; }
-.clock p { margin: -6px 0 0 14px; font: 14px/1.4 'Libre Baskerville', Baskerville, Georgia, serif; color: #111; } .clock p i { color: #666; }
+/* "pm in Atlanta": level with the tray, to its right; under the clock where the margin is too narrow for that */
+.clock p { position: absolute; left: 97px; top: 45px; margin: 0; white-space: nowrap; font: italic 14px/20px 'Libre Baskerville', Baskerville, Georgia, serif; color: #111; } .clock p i { color: #666; }
+@media (max-width: 1369px) { .clock { --up: 112px; } .clock p { left: 21px; top: 74px; } }
 html.dark .clock p { color: rgb(230, 230, 230); } html.dark .clock p i { color: rgb(165, 165, 165); }
