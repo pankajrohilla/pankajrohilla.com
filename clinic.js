@@ -16,15 +16,16 @@
   var FULL = 1.1;            // turns when dragged across its whole width
   var WAIT = 220;            // ms of pointing before the camera sets off
   var STORY = [[0, 0], [1700, 20], [1950, 20], [2550, 24], [3200, 24], [3800, 29]]; // the close-up: [ms, picture]. 0-20 glide in, 20-24 press, 24-29 let go
+  var GROW = 1.45;           // how much the close-up swells over its neighbours, so that the sign can be read
   var BACK = 1000;           // ms to glide back out
-  var WIDE = [15.3, 15.258, 14.99, 14.357, 13.321, 11.945, 10.359, 8.719, 7.162, 5.783, 4.628, 3.704, 2.991, 2.457, 2.068, 1.793, 1.608, 1.492, 1.429, 1.404, 1.4]; // metres across in pictures 0 to 20
-  var V = '?v=4';            // raise when the pictures change
+  var WIDE = [15.3, 15.263, 15.031, 14.478, 13.567, 12.342, 10.907, 9.391, 7.917, 6.576, 5.42, 4.467, 3.711, 3.128, 2.693, 2.38, 2.165, 2.029, 1.954, 1.925, 1.92]; // metres across in pictures 0 to 20
+  var V = '?v=5';            // raise when the pictures change
   var INK = { light: ['#3b4650', '#800020'], dark: ['#c9ced3', '#e88fa0'] }; // the line drawing: [lines, accents]
   var DIR = (document.currentScript && document.currentScript.src || '/clinic.js').replace(/clinic\.js.*$/, 'clinic/');
   var FONT = '/fonts/reenie-beanie-latin-400-normal.woff2';
   var CSS = ':host{--ink:#111;--pap:#fff;--red:#800020;display:block;width:100%;max-width:420px;margin:0 auto}:host([dark]){--ink:#d9dde1;--pap:#14171b;--red:rgb(232,143,160)}' +
     '.box{position:relative}.stage{position:relative;display:block;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;outline:0}.stage.drag{cursor:grabbing}' +
-    'canvas{display:block;width:100%;aspect-ratio:4/3}.ink{transition:opacity .3s}.lit .ink{opacity:0}.col{position:absolute;inset:0;opacity:0;clip-path:circle(0 at 50% 95%);transition:clip-path .9s cubic-bezier(.3,.6,.3,1),opacity .3s}.lit .col{opacity:1;clip-path:circle(125% at 50% 95%)}' +
+    'canvas{display:block;width:100%;aspect-ratio:4/3}.ink{transition:opacity .3s}.lit .ink{opacity:0}.col{position:absolute;inset:0;pointer-events:none;transform-origin:var(--grow-from,50% 99%);opacity:0;clip-path:circle(0 at 50% 95%);transition:clip-path .9s cubic-bezier(.3,.6,.3,1),opacity .3s}.lit .col{opacity:1;clip-path:circle(125% at 50% 95%)}' +
     '.note{position:absolute;right:var(--note-right,-30px);top:var(--note-top,6px);font:23px/.85 "Reenie Beanie",cursive;text-align:center;color:var(--red);transform:rotate(9deg);white-space:nowrap;transition:opacity .35s;pointer-events:none}.used .note,.near .note{opacity:0}' +
     '.stage:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:12px}' +
     '@media(prefers-reduced-motion:reduce){*{transition:none!important}}';
@@ -52,9 +53,9 @@
 
   // one picture of the close-up, stretched a little so that the glide between pictures is smooth, with soft edges once it fills the frame
   function lens(cv, i, k, wide, soft) {
-    var u = Math.min(i.naturalWidth, Math.max(1, Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 3)))), h = Math.round(u * i.naturalHeight / i.naturalWidth); if (cv.width !== u) { cv.width = u; cv.height = h; }
-    var c = cv.getContext('2d'), s = k < 20 ? WIDE[k] / wide : 1, x = .533 * u, y = .696 * h; c.imageSmoothingQuality = 'high'; c.clearRect(0, 0, u, h); c.drawImage(i, x - x * s, y - y * s, u * s, h * s); if (!soft) return;
-    c.save(); c.globalCompositeOperation = 'destination-in'; [[u, 0, .13], [0, h, .15]].forEach(function (d) { var g = c.createLinearGradient(0, 0, d[0], d[1]), o = 'rgba(0,0,0,' + (1 - soft) + ')', m = 'rgba(0,0,0,' + (1 - .42 * soft) + ')', e = d[2]; [[0, o], [e * .45, m], [e, '#000'], [1 - e, '#000'], [1 - e * .45, m], [1, o]].forEach(function (q) { g.addColorStop(q[0], q[1]); }); c.fillStyle = g; c.fillRect(0, 0, u, h); }); c.restore();
+    var big = 1 + ((innerWidth < 920 ? 1 + (GROW - 1) * .6 : GROW) - 1) * soft, u = Math.min(i.naturalWidth, Math.max(1, Math.round(cv.clientWidth * big * Math.min(devicePixelRatio || 1, 3)))), h = Math.round(u * i.naturalHeight / i.naturalWidth); if (cv.width !== u) { cv.width = u; cv.height = h; }
+    cv.style.transform = 'scale(' + big + ')'; var c = cv.getContext('2d'), s = k < 20 ? WIDE[k] / wide : 1, x = .534 * u, y = .678 * h; c.imageSmoothingQuality = 'high'; c.clearRect(0, 0, u, h); c.drawImage(i, x - x * s, y - y * s, u * s, h * s); if (!soft) return;
+    c.save(); c.globalCompositeOperation = 'destination-in'; [[u, 0, .09], [0, h, .09]].forEach(function (d) { var g = c.createLinearGradient(0, 0, d[0], d[1]), o = 'rgba(0,0,0,' + (1 - soft) + ')', m = 'rgba(0,0,0,' + (1 - .42 * soft) + ')', e = d[2]; [[0, o], [e * .45, m], [e, '#000'], [1 - e, '#000'], [1 - e * .45, m], [1, o]].forEach(function (q) { g.addColorStop(q[0], q[1]); }); c.fillStyle = g; c.fillRect(0, 0, u, h); }); c.restore();
   }
 
   // drag to turn, with a little glide
@@ -85,7 +86,7 @@
     function draw() {
       var k = mod(Math.round(st.a)), a = ink.near(k), b = color.near(k); if (a && (a !== was[0] || tint !== was[2])) paint(line, a, tint); was[0] = a; was[2] = tint;
       if (at > 0) { var n = Math.floor(at), i = near.get(n); if (i && i.ok) { var f = at - n, w = n < 20 ? WIDE[n] + (WIDE[n + 1] - WIDE[n]) * f : 1, e = Math.max(0, Math.min(1, (at - 1.5) / 4.5)); lens(col, i, n, w, e * e * (3 - 2 * e)); was[1] = 0; return; } }
-      if (b && b !== was[1] && !at) { paint(col, b); was[1] = b; }
+      if (b && b !== was[1] && !at) { col.style.transform = ''; paint(col, b); was[1] = b; }
     }
     function ready() { for (var n = 0; n <= 29; n++) { var i = near.get(n); if (!i || !i.ok) return n; } return 30; }
     function step(t) { // walk towards what is wanted: in along the story, or straight back out
