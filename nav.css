@@ -1,5 +1,5 @@
-/* The name stays in the left corner of every page, however far you scroll. Wide screens: the menu starts as a list under the name, and its items glide into a row across the top
-   as soon as you scroll (nav.js), then back when you return to the top. Phones: always a row.
+/* The name stays in the left corner of every page, however far you scroll. Wide screens: the menu is a list under the name and stays there too. Narrower windows (901 to 1239px): its items
+   glide into a row across the top as soon as you scroll (nav.js), then back when you return to the top. Phones: always a row.
    Main pages: the menu row stays at the top while you scroll.
    Project and paper pages: the menu scrolls away, and a slim bar shows the section and the title beside the name (built by nav.js). */
 html { scroll-padding-top: 68px; }
@@ -26,6 +26,9 @@ body .main-wrapper { justify-content: center; }
   body .main-wrapper > .writing-sidebar { flex: 0 1 900px; }
   body .writing-sidebar > .article, body .writing-sidebar > .cv, body .writing-sidebar.gi { margin-left: auto; margin-right: auto; }
 }
+/* wide screens: the list stays beside the text as you scroll, so no bar is needed at the top; project and paper pages still show their slim title bar */
+@media (min-width: 1240px) { body .link-box, body.story .link-box { position: fixed; } }
+@media (min-width: 1400px) { html.up body:not(.story) .header-img-wrapper { transform: none; } }
 /* leave room for the list beside the text */
 @media (min-width: 901px) and (max-width: 1239px) { body .main-wrapper { justify-content: flex-start; padding-left: 150px !important; } }
 

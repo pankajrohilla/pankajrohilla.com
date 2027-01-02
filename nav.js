@@ -1,4 +1,4 @@
-/* Menu. Wide screens: glides from the list on the left to the row at the top on scroll, and back. Phones, main pages: adds a shadow once the row is pinned. Project and paper pages: shows the slim bar "section | title" beside the name after the title has scrolled away. */
+/* Menu. Wide screens: a list that stays on the left. Narrower windows: glides from that list to a row at the top on scroll, and back. Phones, main pages: adds a shadow once the row is pinned. Project and paper pages: shows the slim bar "section | title" beside the name after the title has scrolled away. */
 (function () {
   'use strict';
   var D = document, box = D.querySelector('.link-box'), path = location.pathname, part = /\/Projects\//.test(path) ? 'Research' : /\/Publications\//.test(path) ? 'Publications' : '';
@@ -25,7 +25,7 @@
     else if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say('Link copied'); }, function () { say('Could not copy the link'); });
     else say('Could not copy the link');
   });
-  var due = false, wide = matchMedia('(min-width: 901px)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), items = [].slice.call(box.querySelectorAll('a')), runs = [];
+  var due = false, wide = matchMedia('(min-width: 901px)'), roomy = matchMedia('(min-width: 1240px)'), calm = matchMedia('(prefers-reduced-motion: reduce)'), items = [].slice.call(box.querySelectorAll('a')), runs = [];
   function place(up, still) {   // move the menu, then play each item from where it was to where it is now
     if (box.classList.contains('stuck') === up) return;
     var from = items.map(function (a) { return a.getBoundingClientRect(); });
@@ -47,7 +47,8 @@ var x = from[i].left - b.left, y = from[i].top + from[i].height / 2 - b.top - b.
     if (bar) bar.classList.toggle('show', title.getBoundingClientRect().bottom < 44);
     D.documentElement.classList.toggle('up', wide.matches && scrollY > 4);
     D.documentElement.classList.toggle('moved', scrollY > 4);
-    if (wide.matches) place(scrollY > 4, first === true);
+    if (roomy.matches) box.classList.remove('stuck');
+    else if (wide.matches) place(scrollY > 4, first === true);
     else if (bar) box.classList.remove('stuck');
     else box.classList.toggle('stuck', box.getBoundingClientRect().top <= 46 && scrollY > 4);
   }
