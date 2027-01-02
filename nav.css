@@ -29,6 +29,15 @@ body .main-wrapper { justify-content: center; }
 /* wide screens: the list stays beside the text as you scroll, so no bar is needed at the top; project and paper pages still show their slim title bar */
 @media (min-width: 1240px) { body .link-box, body.story .link-box { position: fixed; } }
 @media (min-width: 1400px) { html.up body:not(.story) .header-img-wrapper { transform: none; } }
+/* the name, menu and clock stand in from the edge where the left margin is wide. --in is how far: nothing at 1340px, growing to 77px at 1680px and more, so that all three share one left edge, 28 to 105px in (the clock uses it too, in clock.css) */
+:root { --in: clamp(0px, (100vw - 1340px) * .228, 77px); }
+@media (min-width: 1240px) {
+  body .header-img-wrapper { left: calc(5px + var(--in)); top: calc(var(--in) * .155); transition: transform .45s cubic-bezier(.4, 0, .2, 1), left .45s cubic-bezier(.4, 0, .2, 1), top .45s cubic-bezier(.4, 0, .2, 1); }
+  html.up body.story .header-img-wrapper { left: 0; top: 0; }   /* back in the corner, to fit the slim title bar */
+  body .header-img { width: calc(170px + var(--in) * .342) !important; height: auto !important; }
+  body .link-box, body.story .link-box { left: calc(28px + var(--in)); top: calc(112px + var(--in) * .03); }
+  body .link-box:not(.stuck) a { padding: 11px 0; }
+}
 /* leave room for the list beside the text */
 @media (min-width: 901px) and (max-width: 1239px) { body .main-wrapper { justify-content: flex-start; padding-left: 150px !important; } }
 
