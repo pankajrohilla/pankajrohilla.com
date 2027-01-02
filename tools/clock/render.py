@@ -1,6 +1,7 @@
 # The 3D model of the home page desk clock, for Blender as a Python module (pip install bpy).
 # Run: python3 render.py o3 14 all   -> out/o3/00..47.png (the views) and out/o3.json (card positions, F in clock.js).
 # The site uses o3, the cards in a tray; the other names are variations that were tried.
+# TRAY=gray python3 render.py ... gives the gray tray for light pages (the -gray pictures).
 # Images/clock-turn.webp is the 48 views in an 8 x 6 sheet, with the shadows faded at the edges; clock-front.webp is view 02.
 import bpy,math,json,sys,os,time
 from mathutils import Vector,Matrix
@@ -10,7 +11,7 @@ bpy.ops.wm.read_factory_settings(use_empty=True);S=bpy.context.scene;R=S.render
 R.engine='CYCLES';S.cycles.samples=samples;S.cycles.use_denoising=True;R.film_transparent=True;R.use_persistent_data=True;R.resolution_x=W;R.resolution_y=H;S.view_settings.view_transform='Standard'
 def mat(c,r,m=0,coat=0,sp=.5):
     x=bpy.data.materials.new('m');x.use_nodes=True;I=x.node_tree.nodes['Principled BSDF'].inputs;I['Base Color'].default_value=(*c,1);I['Roughness'].default_value=r;I['Metallic'].default_value=m;I['Coat Weight'].default_value=coat;I['Coat Roughness'].default_value=.04;I['Specular IOR Level'].default_value=sp;return x
-wine=mat((.17,.0008,.012),.34,0,.55,.18);card=mat((.88,.85,.79),.55);edge=mat((.62,.59,.53),.6);dark=mat((.006,.003,.004),.7);steel=mat((.6,.57,.53),.25,1);brass=mat((.78,.56,.29),.24,1);white=mat((.86,.84,.80),.35,0,.4,.2)
+wine=mat((.58,.58,.58) if os.environ.get('TRAY')=='gray' else (.17,.0008,.012),.34,0,.55,.18);card=mat((.88,.85,.79),.55);edge=mat((.62,.59,.53),.6);dark=mat((.006,.003,.004),.7);steel=mat((.6,.57,.53),.25,1);brass=mat((.78,.56,.29),.24,1);white=mat((.86,.84,.80),.35,0,.4,.2)
 O=[]
 def fin(o,m,bev=0,seg=10,ang=30):
     o.data.materials.append(m);O.append(o)
