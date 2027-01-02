@@ -9,7 +9,7 @@ const CAP = [[6, 13], [-3, 13], [-7, 10], [-10, 4], [-13, 2.5]], SOCKET = [[1, 2
 const SKIN = { iron: ['#2b2f35', '#6a7079', '#33373d'], wine: ['#5f1026', '#ad2c4e', '#6d142d'], wood: ['#7c4d2c', '#c38a5c', '#85532f'] };
 
 if (nav && window.PointerEvent) {
-  const box = document.createElement('div'); box.className = 'lamp'; box.innerHTML = '<i class="glow"></i><i class="beam"></i><canvas aria-hidden="true"></canvas><span class="note" aria-hidden="true">pull me</span><button type="button" aria-label="Light"></button>'; nav.after(box);
+  const box = document.createElement('div'); box.className = 'lamp'; box.innerHTML = '<i class="glow"></i><i class="beam"></i><canvas aria-hidden="true"></canvas><span class="note" aria-hidden="true">pull me</span><button type="button" aria-label="Light"></button>'; nav.after(box); document.documentElement.classList.add('has-lamp');
   const $ = s => box.querySelector(s), glow = $('.glow'), beam = $('.beam'), note = $('.note'), hit = $('button'), hook = C(W / 2, 8), dark = () => root.classList.contains('dark');
   let seen = false, raf = 0, last = 0, clock = 0, on = !dark(), lit = on ? 1 : 0, fill = 0, hover = false, drag = null, pulled = false, still = 0;
   let a = 0, va = calm ? 0 : .0003, b = 0, vb = calm ? 0 : .0002, y = .25, vy = 0, dip = 0, vd = 0; // swing sideways, swing in depth, twist, bounce

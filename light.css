@@ -15,3 +15,6 @@
 .lamp-turn::view-transition-old(root), .lamp-turn::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 .lamp-turn.lamp-off::view-transition-old(root) { z-index: 1; }
 .lamp-turn::view-transition-group(lamp) { z-index: 2; animation: none; } .lamp-turn::view-transition-old(lamp) { display: none; } .lamp-turn::view-transition-new(lamp) { animation: none; }
+/* at the top of the home page the lamp is the only switch; the sun/moon button comes in with Share and LinkedIn once you scroll (and is always there where the lamp is not) */
+.theme-btn { transition: opacity .3s, visibility .3s; }
+@media screen and (min-width: 1180px) { html.has-lamp:not(.moved) .theme-btn { opacity: 0; visibility: hidden; } }
